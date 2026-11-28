@@ -34,15 +34,23 @@ test("news preserves the team photo, date, credits and original article link", a
   await expect(source).toHaveAttribute("rel", /noopener/);
 });
 
-test("news navigation works on desktop and mobile without a duplicate hash", async ({ page }) => {
+test("news navigation from the footer works without a duplicate hash", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("footer").getByRole("link", { name: dictionaries.th.nav.news, exact: true }).click();
+  await expect(page).toHaveURL(/\/#news$/);
+  await expect(page.locator("#news-heading")).toBeInViewport();
+});
+
+test("navbar keeps six top-level items on desktop and in the mobile menu", async ({ page }) => {
   await page.goto("/");
   const header = page.locator("header").first();
   const menu = header.getByRole("button", { name: dictionaries.th.nav.menu, exact: true });
-  if (await menu.isVisible()) await menu.click();
-  await header.getByRole("link", { name: dictionaries.th.nav.news, exact: true }).filter({ visible: true }).click();
-  await expect(page).toHaveURL(/\/#news$/);
-  await expect(page.locator("#news-heading")).toBeInViewport();
-  if (await menu.isVisible()) await expect(menu).toHaveAttribute("aria-expanded", "false");
+  if (await menu.isVisible()) {
+    await menu.click();
+    await expect(header.locator("div.border-t a[href]:not([data-track-event])")).toHaveCount(6);
+  } else {
+    await expect(header.locator("nav div.xl\\:flex a")).toHaveCount(6);
+  }
 });
 
 for (const locale of ["en", "zh"] as const) {
@@ -118,4 +126,13 @@ test("ERP search starts fresh each time it is opened", async ({ page }) => {
   await expect(search).toBeHidden();
   await page.keyboard.press("ControlOrMeta+k");
   await expect(search).toHaveValue("");
+});
+
+test("without a Meta Pixel id the site shows no consent banner and sends nothing to Meta", async ({ page }) => {
+  const meta: string[] = [];
+  await page.route("**/*facebook*/**", (route) => { meta.push(route.request().url()); return route.abort(); });
+  await page.goto("/");
+  await page.waitForTimeout(500);
+  await expect(page.getByTestId("consent-banner")).toHaveCount(0);
+  expect(meta).toEqual([]);
 });

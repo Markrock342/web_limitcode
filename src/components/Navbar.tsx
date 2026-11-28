@@ -27,13 +27,10 @@ export function Navbar() {
 
   const nav = useMemo<{ href: string; label: string; sectionId?: string; isNew?: boolean }[]>(() => [
     { href: FACTORY_ERP_AI_PATH, label: aiCopy.navLabel, isNew: true },
+    // Six top-level items; Why us, Process, Clients and News live on the homepage and in the footer.
     { href: "/#services", sectionId: "services", label: t.nav.services },
-    { href: "/#pricing", sectionId: "pricing", label: t.nav.pricing },
-    { href: "/#why", sectionId: "why", label: t.nav.why },
-    { href: "/#process", sectionId: "process", label: t.nav.process },
-    { href: "/#clients", sectionId: "clients", label: t.nav.clients },
-    { href: "/#news", sectionId: "news", label: t.nav.news },
     { href: "/showcase", label: t.nav.showcase },
+    { href: "/#pricing", sectionId: "pricing", label: t.nav.pricing },
     { href: "/company-profile", label: t.nav.profile },
     { href: "/contact", label: t.nav.contact },
   ], [t.nav, aiCopy.navLabel]);

@@ -121,7 +121,7 @@ export function ContactPageView() {
         <div className="pointer-events-none absolute inset-0 sheet-wash opacity-60" />
         <Container className="relative">
           <motion.div
-            className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+            className="grid gap-4 sm:grid-cols-3"
             initial="hidden"
             animate="show"
             variants={{
@@ -176,25 +176,6 @@ export function ContactPageView() {
               </p>
               <p className="mt-1 font-display text-xl font-bold text-ink">{CONTACT.pageFacebookLabel}</p>
               <p className="mt-2 text-sm text-brand-700">{CONTACT.pageFacebookName}</p>
-            </ChannelCard>
-
-            <ChannelCard
-              href={CONTACT.facebookHref}
-              external
-              className="flex min-h-45 flex-col justify-between border border-slate-200 bg-[#f7f9fc] p-6 hover:border-brand-300"
-            >
-              <div className="flex items-center gap-3">
-                <span className="inline-flex size-10 items-center justify-center bg-[#1877F2] text-white">
-                  <FacebookGlyph className="size-5" />
-                </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
-                  {t.contact.personal}
-                </span>
-              </div>
-              <div>
-                <p className="font-display text-lg font-bold text-ink">{CONTACT.person}</p>
-                <p className="mt-1 text-sm text-brand-700">{CONTACT.facebookLabel}</p>
-              </div>
             </ChannelCard>
           </motion.div>
         </Container>

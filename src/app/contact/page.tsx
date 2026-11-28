@@ -36,8 +36,8 @@ function contactJsonLd() {
     },
     telephone: CONTACT.phoneHref.replace("tel:", ""),
     email: CONTACT.email,
-    url: CONTACT.facebookHref,
-    sameAs: [CONTACT.facebookHref, CONTACT.pageFacebookHref, LINE_URL],
+    url: CONTACT.pageFacebookHref,
+    sameAs: [CONTACT.pageFacebookHref, LINE_URL],
   };
 }
 

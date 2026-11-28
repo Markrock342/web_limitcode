@@ -10,7 +10,7 @@ export const SITE_NAME = "LIMIT CODE STUDIO";
 export const SITE_NAME_SHORT = "LIMIT CODE";
 
 export const DEFAULT_DESCRIPTION =
-  "LIMIT CODE STUDIO ทีมฟรีแลนซ์รับทำระบบ ERP ตามการทำงานของธุรกิจ เชื่อมงานขาย จัดซื้อ คลังสินค้า และ CRM พร้อมพัฒนาเว็บไซต์และระบบจอง";
+  "LIMIT CODE STUDIO ทีมพัฒนา ERP + AI รับทำระบบ ERP ตามการทำงานของธุรกิจ เชื่อมงานขาย จัดซื้อ คลังสินค้า และ CRM พร้อมพัฒนาเว็บไซต์และระบบจอง";
 
 export const SEO_KEYWORDS = [
   "รับทำ ERP",
@@ -87,7 +87,7 @@ export const defaultMetadata: Metadata = {
         url: "/brand/lcs-cover.png",
         width: 1200,
         height: 630,
-        alt: `${SITE_NAME} — ฟรีแลนซ์ Software Studio`,
+        alt: `${SITE_NAME} — ERP + AI Software Studio`,
       },
     ],
   },
@@ -198,7 +198,7 @@ export function organizationJsonLd() {
         url: LINE_URL,
       },
     ],
-    sameAs: [LINE_URL, CONTACT.facebookHref, CONTACT.pageFacebookHref],
+    sameAs: [LINE_URL, CONTACT.pageFacebookHref],
     knowsAbout: [
       "Web App Development",
       "Custom ERP Development",

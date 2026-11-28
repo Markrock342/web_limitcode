@@ -12,8 +12,7 @@ export const CONTACT = {
   emailHref: "mailto:limitcodestudio@gmail.com",
   salesEmail: "salelimitcode@gmail.com",
   salesEmailHref: "mailto:salelimitcode@gmail.com",
-  facebookHref: "https://www.facebook.com/mark.kitti.950719",
-  facebookLabel: "facebook.com/mark.kitti.950719",
+  // Personal profiles are intentionally not linked; the brand page is the only Facebook link.
   pageFacebookHref: "https://www.facebook.com/profile.php?id=61590787370304",
   pageFacebookLabel: "LIMIT CODE STUDIO",
   pageFacebookName: "เพจทางการ LIMIT CODE STUDIO",
@@ -32,7 +31,7 @@ export function isPromoActive(now = Date.now()): boolean {
 export const BRAND = {
   name: "LIMIT CODE STUDIO",
   short: "LIMIT CODE",
-  tagline: "ทีมฟรีแลนซ์ ไม่ใช่บริษัท รับทำเว็บไซต์ ระบบจอง CRM และงานที่ธุรกิจใช้จริง",
+  tagline: "ทีมพัฒนา ERP + AI สำหรับองค์กรและโรงงาน",
 };
 
 export type IconName =
@@ -118,7 +117,7 @@ export const WHY: { id: "workflow" | "real" | "modules" | "handover" | "sme"; ic
     id: "handover",
     icon: "shield",
     title: "ส่งมอบของที่ใช้ได้ ไม่ใช่แค่ไฟล์โค้ด",
-    desc: "ฟรีแลนซ์ที่ทำงานเป็นขั้นตอน — มี Demo รายสัปดาห์ UAT Handover และแพ็กเกจดูแลต่อหลังขึ้นระบบ",
+    desc: "ทำงานเป็นขั้นตอนชัดเจน — มี Demo รายสัปดาห์ UAT Handover และแพ็กเกจดูแลต่อหลังขึ้นระบบ",
   },
   {
     id: "sme",

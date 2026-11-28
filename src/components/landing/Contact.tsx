@@ -72,15 +72,6 @@ export function Contact() {
                     <FacebookGlyph className="size-4 shrink-0 text-slate-400" />
                     {CONTACT.pageFacebookName}
                   </a>
-                  <a
-                    href={CONTACT.facebookHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex min-h-11 items-center gap-2.5 text-slate-700 hover:text-brand-700"
-                  >
-                    <FacebookGlyph className="size-4 shrink-0 text-slate-400" />
-                    Facebook {CONTACT.person}
-                  </a>
                   <Link href="/contact" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand-700 hover:underline">
                     {t.contact.console}
                   </Link>

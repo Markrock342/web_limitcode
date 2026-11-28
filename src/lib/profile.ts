@@ -19,8 +19,6 @@ export const CP_CONTACT = {
   lineUrl: LINE_URL,
   websiteDisplay: "www.limitcode.shop",
   websiteHref: "https://www.limitcode.shop/",
-  facebookHref: CONTACT.facebookHref,
-  facebookLabel: CONTACT.facebookLabel,
   pageFacebookHref: CONTACT.pageFacebookHref,
   pageFacebookLabel: CONTACT.pageFacebookName,
 };

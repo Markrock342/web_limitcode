@@ -401,7 +401,6 @@ export function CompanyProfileDoc() {
                       [t.cp.salesEmail, CP_CONTACT.salesEmail],
                       ["LINE Official Account", CP_CONTACT.lineId],
                       ["Website", CP_CONTACT.websiteDisplay],
-                      [t.cp.facebookPersonal, CP_CONTACT.facebookLabel],
                       ["Facebook Page", CP_CONTACT.pageFacebookLabel],
                     ].map(([label, value]) => (
                       <tr key={label}>

@@ -19,8 +19,8 @@ export function Footer({ showVisitorCount = false }: { showVisitorCount?: boolea
     locale === "th"
       ? BRAND.tagline
       : locale === "en"
-        ? "Freelance team, not a company. Websites, booking, CRM, and the tools a business actually uses."
-        : "独立接案团队，不是公司。网站、预约、CRM，以及生意真正在用的那摊。";
+        ? "ERP + AI development team for organisations and factories."
+        : "面向企业与工厂的 ERP + AI 开发团队。";
 
   return (
     <footer className="mt-auto border-t border-line bg-white">
@@ -75,6 +75,8 @@ export function Footer({ showVisitorCount = false }: { showVisitorCount?: boolea
                     <Link href="/#news" className="hover:text-brand-700">{t.nav.news}</Link>
                   )}
                 </li>
+                <li><Link href="/#why" className="hover:text-brand-700">{t.nav.why}</Link></li>
+                <li><Link href="/#process" className="hover:text-brand-700">{t.nav.process}</Link></li>
                 <li><Link href="/demo/court-booking" className="hover:text-brand-700">SmashLane</Link></li>
                 <li><Link href="/demo/field-crm" className="hover:text-brand-700">GuardNest CRM</Link></li>
                 <li><Link href="/demo/ai-cms" className="hover:text-brand-700">NovaOracle AI</Link></li>
@@ -109,16 +111,6 @@ export function Footer({ showVisitorCount = false }: { showVisitorCount?: boolea
                     className="hover:text-brand-700"
                   >
                     {CONTACT.pageFacebookName}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={CONTACT.facebookHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-brand-700"
-                  >
-                    Facebook {CONTACT.person}
                   </a>
                 </li>
                 <li>

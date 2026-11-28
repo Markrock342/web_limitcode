@@ -4,6 +4,7 @@ import { IBM_Plex_Sans_Thai, Sora } from "next/font/google";
 import { JsonLd } from "@/components/JsonLd";
 import { LocaleProvider } from "@/components/i18n/LocaleProvider";
 import { AnalyticsTracker } from "@/components/AnalyticsTracker";
+import { MetaPixelConsent } from "@/components/MetaPixelConsent";
 import { htmlLang, LOCALE_COOKIE, parseLocale } from "@/lib/i18n/config";
 import { isPromoActive } from "@/lib/site";
 import {
@@ -66,6 +67,7 @@ export default async function RootLayout({
           <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
           {children}
           <AnalyticsTracker />
+          <MetaPixelConsent />
         </LocaleProvider>
       </body>
     </html>
