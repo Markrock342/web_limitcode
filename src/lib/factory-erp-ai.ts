@@ -11,6 +11,14 @@ export const AI_MODELS = [
   { name: "Gemini", vendor: "Google", logo: "/tech/gemini.svg", dark: false },
 ] as const;
 
+/** Live demos hosted outside this site; every one uses sample data and has its own demo sign-in. */
+export const LIVE_DEMOS = [
+  { name: "88 Outlet ERP", url: "https://lcs-88-outlet-demo.demo-agent-jum.workers.dev/" },
+  { name: "Siam Synergy Supply ERP", url: "https://erp-ice-demo.vercel.app/" },
+  { name: "ZETA Solar ERP", url: "https://zeta-solar-erp-demo.vercel.app/" },
+  { name: "ServiceFlow CRM", url: "https://serviceflowcrm.pages.dev/" },
+] as const;
+
 const th = {
   tag: "ERP + AI สำหรับโรงงาน",
   title: "รับพัฒนา ERP + AI สำหรับโรงงาน เชื่อม Claude GPT Gemini กับข้อมูลจริง",
@@ -71,6 +79,16 @@ const th = {
   closing: "ทีมจะช่วยประเมินแนวทาง เลือกตัวอย่างระบบที่ใกล้เคียงให้ดู และบอกว่าควรเริ่มจากส่วนไหนก่อน",
   erpLink: "ดูบริการ ERP สำหรับธุรกิจนำเข้าและจัดจำหน่าย",
   teaserLink: "ERP + AI สำหรับโรงงาน",
+  demosTitle: "ลองใช้ระบบตัวอย่าง",
+  demosLead: "ระบบตัวอย่างที่ทีมพัฒนาไว้ เปิดลองได้ทันที ทุกระบบใช้ข้อมูลจำลอง และมีปุ่มเข้าแบบ Demo ในหน้าแรกของระบบ",
+  demoOpen: "เปิด Demo",
+  demoNewTab: "(เปิดในแท็บใหม่)",
+  demoDescs: [
+    "ระบบ ERP ที่เชื่อมงานทุกฝ่ายเข้าเป็นระบบเดียว",
+    "ERP ธุรกิจอะไหล่เครื่องทำความเย็นและจัดจำหน่าย เชื่อมขาย สโตร์ บัญชี และการเงิน สแกนบาร์โค้ดตัดสต็อกได้ทันที",
+    "ERP ธุรกิจโซลาร์เซลล์ รวมลูกค้า โอกาสขาย และโครงการ ทำ BOQ คำนวณต้นทุน และอนุมัติที่ตรวจย้อนหลังได้",
+    "CRM สำหรับธุรกิจบริการด้านไอที ติดตามลูกค้าและงานบริการในที่เดียว",
+  ],
 };
 
 export type FactoryErpAiCopy = typeof th;
@@ -137,6 +155,16 @@ export const factoryErpAiCopy: Record<Locale, FactoryErpAiCopy> = {
     closing: "We will suggest an approach, show the closest example system and recommend where to start.",
     erpLink: "See ERP for import and distribution businesses",
     teaserLink: "ERP + AI for factories",
+    demosTitle: "Try our live demos",
+    demosLead: "Example systems built by our team that you can open right now. Every demo uses sample data and has a demo sign-in button on its first screen.",
+    demoOpen: "Open demo",
+    demoNewTab: "(opens in a new tab)",
+    demoDescs: [
+      "An ERP that connects every department in one system.",
+      "ERP for refrigeration spare parts and distribution: sales, store, accounting and finance, with barcode stock deduction in real time.",
+      "ERP for a solar business: customers, opportunities and projects, BOQ with cost calculation and auditable approvals.",
+      "CRM for IT service businesses, tracking customers and service work in one place.",
+    ],
   },
   zh: {
     tag: "工厂 ERP + AI",
@@ -198,5 +226,15 @@ export const factoryErpAiCopy: Record<Locale, FactoryErpAiCopy> = {
     closing: "我们会建议方案，展示最接近的示例系统，并说明应从哪部分开始。",
     erpLink: "查看进口与分销企业 ERP 服务",
     teaserLink: "工厂 ERP + AI",
+    demosTitle: "试用在线演示系统",
+    demosLead: "团队开发的示例系统，可立即打开试用。所有演示均使用模拟数据，首页设有演示登录按钮。",
+    demoOpen: "打开演示",
+    demoNewTab: "（在新标签页打开）",
+    demoDescs: [
+      "将各部门工作连接到一个系统中的 ERP。",
+      "制冷配件与分销 ERP：连接销售、仓库、会计与财务，条码扫描实时扣减库存。",
+      "太阳能业务 ERP：客户、销售机会与项目，BOQ 成本计算及可追溯的审批。",
+      "面向 IT 服务企业的 CRM，在一处跟踪客户与服务工作。",
+    ],
   },
 };

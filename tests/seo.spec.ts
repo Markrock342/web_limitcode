@@ -3,7 +3,7 @@ import { SITE_URL } from "../src/lib/seo";
 import { ERP_SERVICE_PATH, erpServiceCopy } from "../src/lib/erp-service";
 import { ERP_GUIDE_DATE, ERP_GUIDE_PATH, erpGuideCopy } from "../src/lib/erp-guide";
 import { ERP_CHECKLIST_PATH, erpBuyerCopy } from "../src/lib/erp-buyers";
-import { AI_MODELS, FACTORY_ERP_AI_PATH, FACTORY_ERP_AI_VIDEO, factoryErpAiCopy } from "../src/lib/factory-erp-ai";
+import { AI_MODELS, LIVE_DEMOS, FACTORY_ERP_AI_PATH, FACTORY_ERP_AI_VIDEO, factoryErpAiCopy } from "../src/lib/factory-erp-ai";
 import { CASE_STUDIES, CASE_STUDIES_PATH, caseStudyPath } from "../src/lib/case-studies";
 import { PURCHASE_ORDERS, QUOTATIONS, SALES_ORDERS, SHIPMENTS, SOURCING_PROJECTS } from "../src/components/demos/erp/data/docs";
 
@@ -51,6 +51,11 @@ test("factory ERP + AI page is indexable, plays the intro video and names the AI
   expect(file.headers()["content-type"]).toContain("video/mp4");
   for (const model of AI_MODELS) await expect(page.locator("main").getByText(model.name, { exact: true }).first()).toBeVisible();
   await expect(page.locator("details")).toHaveCount(copy.faq.length);
+  for (const demo of LIVE_DEMOS) {
+    const link = page.locator(`#factory-demos ~ ul a[href="${demo.url}"]`);
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", /noopener/);
+  }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 

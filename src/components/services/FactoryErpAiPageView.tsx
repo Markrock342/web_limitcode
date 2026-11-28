@@ -10,6 +10,7 @@ import {
   FACTORY_ERP_AI_POSTER,
   FACTORY_ERP_AI_VIDEO,
   factoryErpAiCopy,
+  LIVE_DEMOS,
 } from "@/lib/factory-erp-ai";
 
 function ModelLogo({ logo, dark, size }: { logo: string; dark: boolean; size: number }) {
@@ -40,7 +41,7 @@ export function FactoryErpAiPageView() {
             <div>
               <SectionTag>{copy.tag}</SectionTag>
               <h1 className="mt-5 font-display text-[clamp(2rem,1.3rem+2.4vw,3.25rem)] font-bold leading-tight tracking-tight text-ink">
-                {copy.heading}<span className="mt-2 block text-brand-700">{copy.headingDetail}</span>
+                {copy.heading}<span className="mt-2 block text-balance text-brand-700">{copy.headingDetail}</span>
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600">{copy.description}</p>
               <div className="mt-7 flex flex-wrap items-center gap-4">
@@ -147,6 +148,35 @@ export function FactoryErpAiPageView() {
                 <p className="font-mono text-sm text-brand-700">0{index + 1}</p>
                 <h3 className="mt-2 font-semibold text-ink">{module.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{module.body}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Live demos */}
+        <section className="border-t border-slate-200 py-14" aria-labelledby="factory-demos">
+          <h2 id="factory-demos" className="font-display text-2xl font-bold text-ink">{copy.demosTitle}</h2>
+          <p className="mt-4 max-w-3xl leading-relaxed text-slate-600">{copy.demosLead}</p>
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2">
+            {LIVE_DEMOS.map((demo, index) => (
+              <li key={demo.url}>
+                <a
+                  href={demo.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-event="work_open"
+                  data-track-source="factory-erp-ai-demos"
+                  data-track-label={demo.name}
+                  className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/30"
+                >
+                  <h3 className="text-lg font-bold text-ink">{demo.name}</h3>
+                  <p className="mt-2 flex-1 leading-relaxed text-slate-600">{copy.demoDescs[index]}</p>
+                  <span className="mt-5 inline-flex items-center gap-2 font-semibold text-brand-700">
+                    {copy.demoOpen} <span aria-hidden className="transition group-hover:translate-x-0.5">↗</span>
+                    <span className="sr-only">{copy.demoNewTab}</span>
+                  </span>
+                  <span className="mt-1 truncate font-mono text-xs text-slate-400">{new URL(demo.url).hostname}</span>
+                </a>
               </li>
             ))}
           </ul>
