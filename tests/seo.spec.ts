@@ -38,6 +38,8 @@ test("ERP service is indexable with a self canonical and truthful service schema
 });
 
 test("factory ERP + AI page is indexable, plays the intro video and names the AI models", async ({ page, request }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(FACTORY_ERP_AI_PATH);
   const copy = factoryErpAiCopy.th;
   await expect(page.locator("h1")).toContainText(copy.heading);
@@ -56,7 +58,21 @@ test("factory ERP + AI page is indexable, plays the intro video and names the AI
     await expect(link).toHaveAttribute("target", "_blank");
     await expect(link).toHaveAttribute("rel", /noopener/);
   }
+  await page.locator("#factory-ai").scrollIntoViewIfNeeded();
+  await expect(page.locator('section[aria-labelledby="factory-ai"] figure')).toBeVisible();
+  expect(errors).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("ERP + AI is reachable from the navbar, homepage spotlight and footer", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(`#erp-ai a[href="${FACTORY_ERP_AI_PATH}"]`)).toBeAttached();
+  await expect(page.locator(`footer a[href="${FACTORY_ERP_AI_PATH}"]`)).toBeAttached();
+  const menu = page.getByRole("button", { name: "เมนู" });
+  if (await menu.isVisible()) await menu.click();
+  await page.locator(`header a[href="${FACTORY_ERP_AI_PATH}"]:visible`).first().click();
+  await expect(page).toHaveURL(new RegExp(`${FACTORY_ERP_AI_PATH}$`));
+  await expect(page.locator("h1")).toContainText(factoryErpAiCopy.th.heading);
 });
 
 test("sitemap contains canonical marketing pages instead of demo accounts and forms", async ({ request }) => {

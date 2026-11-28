@@ -8,6 +8,7 @@ import { Container, LineButton, SectionTag } from "@/components/ui";
 import { erpServiceCopy } from "@/lib/erp-service";
 import { ErpBuyerResources } from "./ErpBuyerResources";
 import { CASE_STUDIES_PATH, caseStudyLabels } from "@/lib/case-studies";
+import { FACTORY_ERP_AI_PATH, factoryErpAiCopy } from "@/lib/factory-erp-ai";
 
 export function ErpServicePageView() {
   const { locale } = useLocale();
@@ -42,6 +43,22 @@ export function ErpServicePageView() {
           </div>
         </Container>
       </section>
+
+      <Container className="pt-10">
+        <Link
+          href={FACTORY_ERP_AI_PATH}
+          data-track-event="work_open"
+          data-track-source="erp-service-ai-callout"
+          data-track-label={factoryErpAiCopy[locale].spotlightCta}
+          className="group flex flex-col gap-3 rounded-2xl border border-orange-200 bg-gradient-to-r from-orange-50 via-white to-brand-50 p-5 transition hover:border-orange-300 hover:shadow-md sm:flex-row sm:items-center sm:justify-between sm:p-6"
+        >
+          <span>
+            <span className="inline-flex rounded-full bg-orange-500 px-2.5 py-0.5 text-xs font-bold text-white">{factoryErpAiCopy[locale].newBadge}</span>
+            <span className="mt-2 block font-display text-lg font-bold text-ink">{factoryErpAiCopy[locale].spotlightTitle}</span>
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-brand-700">{factoryErpAiCopy[locale].spotlightCta} <span aria-hidden className="transition group-hover:translate-x-0.5">→</span></span>
+        </Link>
+      </Container>
 
       <Container className="py-14 sm:py-20">
         <section className="grid gap-8 border-b border-slate-200 pb-14 lg:grid-cols-2">

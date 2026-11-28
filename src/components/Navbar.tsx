@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { isPromoActive, LINE_URL } from "@/lib/site";
+import { FACTORY_ERP_AI_PATH, factoryErpAiCopy } from "@/lib/factory-erp-ai";
 import { LineButton } from "./ui";
 import { BrandWordmark, Logo } from "./Logo";
 
@@ -13,7 +14,8 @@ import { BrandWordmark, Logo } from "./Logo";
 const DESKTOP_NAV = "(min-width: 1280px)";
 
 export function Navbar() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  const aiCopy = factoryErpAiCopy[locale];
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -23,7 +25,8 @@ export function Navbar() {
   const headerRef = useRef<HTMLElement | null>(null);
   const promo = isPromoActive();
 
-  const nav = useMemo(() => [
+  const nav = useMemo<{ href: string; label: string; sectionId?: string; isNew?: boolean }[]>(() => [
+    { href: FACTORY_ERP_AI_PATH, label: aiCopy.navLabel, isNew: true },
     { href: "/#services", sectionId: "services", label: t.nav.services },
     { href: "/#pricing", sectionId: "pricing", label: t.nav.pricing },
     { href: "/#why", sectionId: "why", label: t.nav.why },
@@ -33,7 +36,7 @@ export function Navbar() {
     { href: "/showcase", label: t.nav.showcase },
     { href: "/company-profile", label: t.nav.profile },
     { href: "/contact", label: t.nav.contact },
-  ], [t.nav]);
+  ], [t.nav, aiCopy.navLabel]);
 
   useEffect(() => {
     let raf = 0;
@@ -148,13 +151,18 @@ export function Navbar() {
                     href={inPage ? `#${item.sectionId}` : item.href}
                     aria-current={active ? "location" : undefined}
                     onClick={() => setActiveHref(item.href)}
-                    className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] font-medium transition-colors ${
+                    className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] transition-colors ${
                       active
-                        ? "bg-brand-50 text-brand-700"
-                        : "text-slate-600 hover:bg-slate-100 hover:text-ink"
+                        ? "bg-brand-50 font-medium text-brand-700"
+                        : item.isNew
+                          ? "font-semibold text-brand-700 hover:bg-brand-50"
+                          : "font-medium text-slate-600 hover:bg-slate-100 hover:text-ink"
                     }`}
                   >
                     {item.label}
+                    {item.isNew && (
+                      <span className="rounded-full bg-orange-500 px-1.5 py-px text-[10px] font-bold leading-4 text-white">{aiCopy.newBadge}</span>
+                    )}
                   </NavigationLink>
                 );
               })}
@@ -205,11 +213,14 @@ export function Navbar() {
                       setActiveHref(item.href);
                       setOpen(false);
                     }}
-                    className={`rounded-xl px-3 py-3 text-base font-medium transition-colors ${
-                      active ? "bg-brand-50 text-brand-700" : "text-slate-700 hover:bg-brand-50 hover:text-brand-700"
+                    className={`flex items-center gap-2 rounded-xl px-3 py-3 text-base font-medium transition-colors ${
+                      active || item.isNew ? "bg-brand-50 text-brand-700" : "text-slate-700 hover:bg-brand-50 hover:text-brand-700"
                     }`}
                   >
                     {item.label}
+                    {item.isNew && (
+                      <span className="rounded-full bg-orange-500 px-2 py-0.5 text-xs font-bold text-white">{aiCopy.newBadge}</span>
+                    )}
                   </NavigationLink>
                 );
               })}

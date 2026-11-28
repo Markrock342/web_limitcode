@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/landing/Hero";
+import { ErpAiSpotlight } from "@/components/landing/ErpAiSpotlight";
 import { Services } from "@/components/landing/Services";
 import { WhyUs } from "@/components/landing/WhyUs";
 import { Process } from "@/components/landing/Process";
@@ -19,6 +20,7 @@ export default function Home() {
       <Navbar />
       <main className="bg-canvas">
         <Hero />
+        <ErpAiSpotlight />
         <Clients />
         <PressCoverage />
         <IntroVideo />
