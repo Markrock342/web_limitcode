@@ -6,11 +6,12 @@ import {
   CropFrame,
   EmailGlyph,
   FacebookGlyph,
+  MessengerGlyph,
   LineButton,
   LineGlyph,
   PhoneGlyph,
 } from "@/components/ui";
-import { CONTACT, LINE_ID } from "@/lib/site";
+import { CONTACT, LINE_ID, MESSENGER_URL } from "@/lib/site";
 import { fill } from "@/lib/i18n/format";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { ContactMesh } from "./ContactMesh";
@@ -121,7 +122,7 @@ export function ContactPageView() {
         <div className="pointer-events-none absolute inset-0 sheet-wash opacity-60" />
         <Container className="relative">
           <motion.div
-            className="grid gap-4 sm:grid-cols-3"
+            className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
             initial="hidden"
             animate="show"
             variants={{
@@ -176,6 +177,19 @@ export function ContactPageView() {
               </p>
               <p className="mt-1 font-display text-xl font-bold text-ink">{CONTACT.pageFacebookLabel}</p>
               <p className="mt-2 text-sm text-brand-700">{CONTACT.pageFacebookName}</p>
+            </ChannelCard>
+
+            <ChannelCard
+              href={MESSENGER_URL}
+              external
+              className="border border-slate-200 bg-white p-6 hover:border-brand-300"
+            >
+              <span className="inline-flex size-12 items-center justify-center bg-gradient-to-br from-[#0866FF] to-[#8B3DFF] text-white">
+                <MessengerGlyph className="size-6" />
+              </span>
+              <p className="mt-5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-slate-500">Messenger</p>
+              <p className="mt-1 font-display text-xl font-bold text-ink">{CONTACT.pageFacebookLabel}</p>
+              <p className="mt-2 text-sm text-brand-700">m.me · Limitcode Studio</p>
             </ChannelCard>
           </motion.div>
         </Container>

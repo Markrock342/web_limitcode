@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { Reveal } from "@/components/Reveal";
 import { AiFlowDiagram } from "@/components/ai/AiFlowDiagram";
+import { FactoryPricing } from "./FactoryPricing";
 import shot88Outlet from "../../../public/showcase/demos/88-outlet.jpg";
 import shotSiamSynergy from "../../../public/showcase/demos/siam-synergy.jpg";
 import shotZetaSolar from "../../../public/showcase/demos/zeta-solar.jpg";
@@ -16,7 +17,7 @@ const DEMO_SHOTS = {
   "zeta-solar": shotZetaSolar,
   serviceflow: shotServiceflow,
 } as const;
-import { Container, LineButton, SectionTag } from "@/components/ui";
+import { Container, LineButton, MessengerButton, SectionTag } from "@/components/ui";
 import { ERP_SERVICE_PATH } from "@/lib/erp-service";
 import {
   AI_MODELS,
@@ -59,6 +60,7 @@ export function FactoryErpAiPageView() {
               <p style={{ animationDelay: "160ms" }} className="enter-up mt-6 max-w-2xl text-lg leading-relaxed text-slate-600">{copy.description}</p>
               <div style={{ animationDelay: "240ms" }} className="enter-up mt-7 flex flex-wrap items-center gap-4">
                 <LineButton trackingSource="factory-erp-ai">{copy.consult}</LineButton>
+                <MessengerButton trackingSource="factory-erp-ai">{copy.messengerCta}</MessengerButton>
                 <Link href="/demo/erp" className="inline-flex min-h-11 items-center font-semibold text-brand-700 underline underline-offset-4">{copy.demo} →</Link>
               </div>
               <div style={{ animationDelay: "320ms" }} className="enter-up mt-8 flex flex-wrap items-center gap-3" aria-label={`${copy.worksWith} ${AI_MODELS.map((m) => m.name).join(", ")}`}>
@@ -210,6 +212,8 @@ export function FactoryErpAiPageView() {
       </section>
 
       <Container className="py-14 sm:py-20">
+        <FactoryPricing />
+
         {/* Steps */}
         <section className="border-y border-slate-200 py-12">
           <h2 className="font-display text-2xl font-bold text-ink">{copy.stepsTitle}</h2>
@@ -220,16 +224,14 @@ export function FactoryErpAiPageView() {
           </ol>
         </section>
 
-        {/* Price + FAQ */}
+        {/* FAQ */}
         <section className="grid gap-10 py-14 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <h2 className="font-display text-2xl font-bold text-ink">{copy.priceTitle}</h2>
-            <p className="mt-4 leading-relaxed text-slate-600">{copy.price}</p>
+            <h2 id="factory-faq" className="font-display text-2xl font-bold text-ink">{copy.faqTitle}</h2>
             <Link href={ERP_SERVICE_PATH} className="mt-5 inline-flex min-h-11 items-center font-semibold text-brand-700 underline underline-offset-4">{copy.erpLink} →</Link>
           </div>
-          <div aria-labelledby="factory-faq">
-            <h2 id="factory-faq" className="font-display text-2xl font-bold text-ink">{copy.faqTitle}</h2>
-            <div className="mt-4">
+          <div>
+            <div>
               {copy.faq.map((item) => (
                 <details key={item.q} className="border-b border-slate-200 py-5">
                   <summary className="cursor-pointer font-semibold leading-relaxed text-ink">{item.q}</summary>
@@ -245,7 +247,7 @@ export function FactoryErpAiPageView() {
         <Container>
           <h2 className="max-w-2xl font-display text-2xl font-bold text-ink">{copy.closingTitle}</h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-slate-600">{copy.closing}</p>
-          <div className="mt-6"><LineButton trackingSource="factory-erp-ai-footer">{copy.consult}</LineButton></div>
+          <div className="mt-6 flex flex-wrap gap-3"><LineButton trackingSource="factory-erp-ai-footer">{copy.consult}</LineButton><MessengerButton trackingSource="factory-erp-ai-footer">{copy.messengerCta}</MessengerButton></div>
         </Container>
       </section>
     </main>

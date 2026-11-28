@@ -3,6 +3,7 @@ import { SITE_URL } from "../src/lib/seo";
 import { ERP_SERVICE_PATH, erpServiceCopy } from "../src/lib/erp-service";
 import { ERP_GUIDE_DATE, ERP_GUIDE_PATH, erpGuideCopy } from "../src/lib/erp-guide";
 import { ERP_CHECKLIST_PATH, erpBuyerCopy } from "../src/lib/erp-buyers";
+import { MODULE_GROUPS, PACKAGE_IDS } from "../src/lib/factory-pricing";
 import { AI_MODELS, LIVE_DEMOS, FACTORY_ERP_AI_PATH, FACTORY_ERP_AI_VIDEO, factoryErpAiCopy } from "../src/lib/factory-erp-ai";
 import { CASE_STUDIES, CASE_STUDIES_PATH, caseStudyPath } from "../src/lib/case-studies";
 import { PURCHASE_ORDERS, QUOTATIONS, SALES_ORDERS, SHIPMENTS, SOURCING_PROJECTS } from "../src/components/demos/erp/data/docs";
@@ -58,6 +59,10 @@ test("factory ERP + AI page is indexable, plays the intro video and names the AI
     await expect(link).toHaveAttribute("target", "_blank");
     await expect(link).toHaveAttribute("rel", /noopener/);
   }
+  const table = page.getByTestId("factory-pricing-table");
+  await expect(table.locator("thead th")).toHaveCount(PACKAGE_IDS.length + 1);
+  await expect(table.locator("tbody th[scope=row]")).toHaveCount(MODULE_GROUPS.reduce((n, g) => n + g.rows.length, 0));
+  await expect(page.locator("#pricing-packages").getByText("49,000", { exact: true }).first()).toBeVisible();
   await page.locator("#factory-ai").scrollIntoViewIfNeeded();
   await expect(page.locator('section[aria-labelledby="factory-ai"] figure')).toBeVisible();
   expect(errors).toEqual([]);
@@ -142,5 +147,5 @@ test("ERP buyer comparison and downloadable checklist are usable without submitt
   const body = await response.body();
   expect([...body.subarray(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);
   expect(body.toString("utf8")).toContain("SAMPLE-SKU-001");
-  await expect(page.locator(`a[href="${ERP_GUIDE_PATH}"]`)).toBeVisible();
+  await expect(page.locator(`main a[href="${ERP_GUIDE_PATH}"]`)).toBeVisible();
 });

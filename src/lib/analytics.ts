@@ -1,6 +1,6 @@
 import { track } from "@vercel/analytics";
 
-export type ConversionEvent = "line_click" | "work_open" | "pricing_view";
+export type ConversionEvent = "line_click" | "messenger_click" | "work_open" | "pricing_view";
 export type ConversionProperties = Record<string, string | number | boolean | null>;
 
 export function trackConversion(event: ConversionEvent, properties: ConversionProperties = {}) {

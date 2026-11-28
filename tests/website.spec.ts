@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { dictionaries } from "../src/lib/i18n/messages";
 import { PRESS_FEATURE } from "../src/lib/press";
-import { LINE_URL } from "../src/lib/site";
+import { LINE_URL, MESSENGER_URL } from "../src/lib/site";
+import { navItems } from "../src/lib/nav-menu";
 
 test.beforeEach(async ({ page }) => {
   await page.route("**/api/visitors", (route) => route.fulfill({ json: { visitors: 1234 } }));
@@ -41,15 +42,28 @@ test("news navigation from the footer works without a duplicate hash", async ({ 
   await expect(page.locator("#news-heading")).toBeInViewport();
 });
 
-test("navbar keeps six top-level items on desktop and in the mobile menu", async ({ page }) => {
+test("navbar has six top-level items, dropdowns reveal every section, and Messenger is one tap away", async ({ page }) => {
   await page.goto("/");
   const header = page.locator("header").first();
+  await expect(header.locator(`a[href="${MESSENGER_URL}"]`).first()).toBeVisible();
   const menu = header.getByRole("button", { name: dictionaries.th.nav.menu, exact: true });
   if (await menu.isVisible()) {
     await menu.click();
-    await expect(header.locator("div.border-t a[href]:not([data-track-event])")).toHaveCount(6);
+    const mobile = page.getByTestId("nav-mobile");
+    for (const item of navItems("th")) {
+      for (const link of item.children ?? [item]) await expect(mobile.getByRole("link", { name: link.label, exact: false }).first()).toBeVisible();
+    }
+    await expect(mobile.locator(`a[href="${MESSENGER_URL}"]`)).toBeVisible();
   } else {
-    await expect(header.locator("nav div.xl\\:flex a")).toHaveCount(6);
+    const desktop = page.getByTestId("nav-desktop");
+    await expect(desktop.locator(":scope > li")).toHaveCount(6);
+    const services = navItems("th")[1];
+    const trigger = desktop.getByRole("button", { name: services.label });
+    await trigger.click();
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    for (const child of services.children ?? []) await expect(desktop.getByRole("link", { name: child.label }).first()).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
   }
 });
 

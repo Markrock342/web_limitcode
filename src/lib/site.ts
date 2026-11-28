@@ -1,6 +1,8 @@
 export const LINE_ID = "@026iaomj";
 // LINE OA add-friend link (the @ must be URL-encoded)
 export const LINE_URL = "https://line.me/R/ti/p/%40026iaomj";
+/** Messenger for the Limitcode Studio page (page ID 1102870896248239 redirects to this profile ID). */
+export const MESSENGER_URL = "https://m.me/61590787370304";
 
 export const CONTACT = {
   person: "Mark Kitti",

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BRAND, CONTACT, LINE_ID, LINE_URL } from "@/lib/site";
+import { BRAND, CONTACT, LINE_ID, LINE_URL, MESSENGER_URL } from "@/lib/site";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Container, LineGlyph } from "./ui";
@@ -111,6 +111,19 @@ export function Footer({ showVisitorCount = false }: { showVisitorCount?: boolea
                     className="hover:text-brand-700"
                   >
                     {CONTACT.pageFacebookName}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={MESSENGER_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track-event="messenger_click"
+                    data-track-source="footer"
+                    data-track-label="Messenger"
+                    className="hover:text-brand-700"
+                  >
+                    Messenger · LIMIT CODE STUDIO
                   </a>
                 </li>
                 <li>

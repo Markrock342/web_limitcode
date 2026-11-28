@@ -45,6 +45,7 @@ const COPY = {
 
 const META_EVENTS: Record<string, string> = {
   line_click: "Contact",
+  messenger_click: "Contact",
   work_open: "ViewContent",
   pricing_view: "ViewContent",
 };

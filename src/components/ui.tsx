@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LINE_ID, LINE_URL } from "@/lib/site";
+import { LINE_ID, LINE_URL, MESSENGER_URL } from "@/lib/site";
 import { Icon } from "./Icon";
 
 export function Container({
@@ -163,6 +163,57 @@ export function LineButton({
           className="hidden size-4 -translate-x-0.5 opacity-0 transition-all sm:block group-hover:translate-x-0 group-hover:opacity-100"
         />
       )}
+    </a>
+  );
+}
+
+export function MessengerGlyph({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={`aspect-square shrink-0 ${className}`} aria-hidden="true">
+      <path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.14.26.35.27.57l.05 1.78a.8.8 0 0 0 1.12.71l1.98-.87a.8.8 0 0 1 .53-.04c.91.25 1.87.38 2.91.38 5.64 0 10-4.13 10-9.7S17.64 2 12 2Zm6 7.46-2.94 4.66a1.5 1.5 0 0 1-2.17.4l-2.34-1.75a.6.6 0 0 0-.72 0l-3.16 2.4c-.42.32-.97-.18-.69-.63l2.94-4.66a1.5 1.5 0 0 1 2.17-.4l2.34 1.75a.6.6 0 0 0 .72 0l3.16-2.4c.42-.32.97.18.69.63Z" />
+    </svg>
+  );
+}
+
+/** Messenger chat with the Limitcode Studio page — the channel the Facebook ads send people to. */
+export function MessengerButton({
+  className = "",
+  children = "Messenger",
+  iconOnly = false,
+  trackingSource,
+  size = "md",
+  variant = "solid",
+}: {
+  className?: string;
+  children?: React.ReactNode;
+  iconOnly?: boolean;
+  trackingSource?: string;
+  size?: "md" | "sm";
+  variant?: "solid" | "outline";
+}) {
+  const sizeClass = size === "sm" ? "px-4 py-2 text-sm" : "px-5 py-3 text-sm sm:px-6 sm:py-3.5 sm:text-base";
+  const label = typeof children === "string" ? children : "Messenger";
+  const tone =
+    variant === "outline"
+      ? "border border-[#0866FF]/30 bg-white text-[#0866FF] hover:border-[#0866FF]/60"
+      : "bg-gradient-to-br from-[#0866FF] to-[#8B3DFF] text-white shadow-soft hover:shadow-lift";
+  return (
+    <a
+      href={MESSENGER_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-track-event="messenger_click"
+      data-track-source={trackingSource}
+      data-track-label={label}
+      aria-label={iconOnly ? label : undefined}
+      className={
+        iconOnly
+          ? `inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0866FF] to-[#8B3DFF] text-white shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-lift active:scale-[0.97] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0866FF]/30 ${className}`
+          : `inline-flex max-w-full items-center justify-center gap-2 rounded-full ${tone} ${sizeClass} font-semibold transition-all hover:-translate-y-0.5 active:scale-[0.97] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0866FF]/30 sm:gap-2.5 ${className}`
+      }
+    >
+      <MessengerGlyph className={iconOnly ? "size-5" : "size-5 shrink-0"} />
+      {iconOnly ? null : <span className="min-w-0 text-center">{children}</span>}
     </a>
   );
 }

@@ -155,7 +155,7 @@ export const th = {
       erp: {
         title: "ระบบ ERP โรงงาน",
         desc: "เชื่อมงานขาย จัดซื้อ คลังวัตถุดิบ และฝ่ายผลิตไว้ในระบบเดียว ทำทีละส่วนตามที่โรงงานต้องใช้ก่อน",
-        range: "300,000–1,500,000",
+        range: "49,000–3,000,000",
         fit: "โรงงานผลิตที่จัดซื้อ คลัง และฝ่ายผลิตต้องใช้ข้อมูลชุดเดียวกัน",
         includes: ["BOM และใบสั่งผลิต", "PR / PO และการอนุมัติ", "สต็อกวัตถุดิบและสินค้าสำเร็จรูป", "สิทธิ์ผู้ใช้แยกตามฝ่าย และรายงานผู้บริหาร"],
       },
@@ -627,7 +627,7 @@ export const en: Messages = {
       erp: {
         title: "Factory ERP",
         desc: "Sales, purchasing, raw-material stock, and production in one system, built one part at a time, starting with what the factory needs first.",
-        range: "300,000–1,500,000",
+        range: "49,000–3,000,000",
         fit: "Manufacturers where purchasing, warehouse, and production need the same data",
         includes: ["BOM and production orders", "PR / PO with approvals", "Raw-material and finished-goods stock", "Permissions by department and management reports"],
       },
@@ -1098,7 +1098,7 @@ export const zh: Messages = {
       erp: {
         title: "工厂 ERP 系统",
         desc: "销售、采购、原料库存和生产放在同一套系统里，按工厂最先需要的部分分步开发。",
-        range: "300,000–1,500,000",
+        range: "49,000–3,000,000",
         fit: "采购、仓库和生产部门需要共用同一份数据的制造工厂",
         includes: ["BOM 与生产工单", "PR / PO 及审批", "原料与成品库存", "按部门划分权限，含管理报表"],
       },
