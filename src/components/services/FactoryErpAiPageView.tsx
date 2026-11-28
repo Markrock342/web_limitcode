@@ -5,6 +5,17 @@ import Link from "next/link";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { Reveal } from "@/components/Reveal";
 import { AiFlowDiagram } from "@/components/ai/AiFlowDiagram";
+import shot88Outlet from "../../../public/showcase/demos/88-outlet.jpg";
+import shotSiamSynergy from "../../../public/showcase/demos/siam-synergy.jpg";
+import shotZetaSolar from "../../../public/showcase/demos/zeta-solar.jpg";
+import shotServiceflow from "../../../public/showcase/demos/serviceflow.jpg";
+
+const DEMO_SHOTS = {
+  "88-outlet": shot88Outlet,
+  "siam-synergy": shotSiamSynergy,
+  "zeta-solar": shotZetaSolar,
+  serviceflow: shotServiceflow,
+} as const;
 import { Container, LineButton, SectionTag } from "@/components/ui";
 import { ERP_SERVICE_PATH } from "@/lib/erp-service";
 import {
@@ -138,13 +149,22 @@ export function FactoryErpAiPageView() {
           </ul>
         </section>
 
-        {/* Live demos */}
-        <section className="border-t border-slate-200 py-14" aria-labelledby="factory-demos">
-          <h2 id="factory-demos" className="font-display text-2xl font-bold text-ink">{copy.demosTitle}</h2>
-          <p className="mt-4 max-w-3xl leading-relaxed text-slate-600">{copy.demosLead}</p>
-          <ul className="mt-8 divide-y divide-slate-200 border-y border-slate-200">
+      </Container>
+
+      {/* Live demos — real dashboard screenshots on a full-bleed brand band */}
+      <section
+        aria-labelledby="factory-demos"
+        className="relative overflow-hidden bg-[radial-gradient(900px_520px_at_8%_0%,rgba(96,165,250,0.55),transparent_60%),radial-gradient(760px_460px_at_100%_100%,rgba(249,115,22,0.45),transparent_60%),linear-gradient(135deg,#0b3ea8_0%,#1d5bd8_55%,#2563eb_100%)] py-16 text-white sm:py-24"
+      >
+        <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.12] [background-image:linear-gradient(rgba(255,255,255,0.6)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.6)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
+        <Container className="relative">
+          <Reveal className="max-w-3xl">
+            <h2 id="factory-demos" className="font-display text-[clamp(1.75rem,1.3rem+1.6vw,2.6rem)] font-bold leading-tight tracking-tight">{copy.demosTitle}</h2>
+            <p className="mt-4 text-lg leading-relaxed text-white/75">{copy.demosLead}</p>
+          </Reveal>
+          <ul className="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2">
             {LIVE_DEMOS.map((demo, index) => (
-              <Reveal as="li" key={demo.url} delay={(index % 2) * 90}>
+              <Reveal as="li" key={demo.url} delay={(index % 2) * 120} className="min-w-0">
                 <a
                   href={demo.url}
                   target="_blank"
@@ -152,20 +172,44 @@ export function FactoryErpAiPageView() {
                   data-track-event="work_open"
                   data-track-source="factory-erp-ai-demos"
                   data-track-label={demo.name}
-                  className="group grid gap-2 py-6 transition-colors hover:bg-slate-50/80 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/30 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)_auto] sm:items-center sm:gap-8 sm:px-3"
+                  className="group block rounded-2xl outline-none focus-visible:ring-4 focus-visible:ring-white/60 focus-visible:ring-offset-4 focus-visible:ring-offset-brand-700"
                 >
-                  <h3 className="text-lg font-bold text-ink">{demo.name}</h3>
-                  <p className="leading-relaxed text-slate-600">{copy.demoDescs[index]}<span className="mt-1 block truncate font-mono text-xs text-slate-400">{new URL(demo.url).hostname}</span></p>
-                  <span className="inline-flex items-center gap-2 whitespace-nowrap font-semibold text-brand-700">
-                    {copy.demoOpen} <span aria-hidden className="transition group-hover:translate-x-0.5">↗</span>
-                    <span className="sr-only">{copy.demoNewTab}</span>
-                  </span>
+                  <div className="overflow-hidden rounded-2xl bg-white/10 p-1.5 shadow-[0_30px_60px_-24px_rgba(2,6,23,0.65)] ring-1 ring-white/20 backdrop-blur transition duration-500 group-hover:-translate-y-1.5 group-hover:shadow-[0_40px_80px_-28px_rgba(2,6,23,0.75)]">
+                    <div className="flex items-center gap-1.5 px-3 py-2">
+                      <span className="size-2.5 rounded-full bg-white/35" /><span className="size-2.5 rounded-full bg-white/35" /><span className="size-2.5 rounded-full bg-white/35" />
+                      <span className="ml-3 truncate rounded-md bg-white/10 px-2.5 py-0.5 font-mono text-[11px] text-white/70">{new URL(demo.url).hostname}</span>
+                    </div>
+                    <div className="overflow-hidden rounded-xl bg-white">
+                      <Image
+                        src={DEMO_SHOTS[demo.slug]}
+                        alt={`${copy.demoShotAlt} ${demo.name}`}
+                        sizes="(max-width: 767px) 100vw, 560px"
+                        placeholder="blur"
+                        className="aspect-[16/10] h-auto w-full object-cover object-top transition duration-700 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  </div>
+                  <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="min-w-0">
+                      <h3 className="flex flex-wrap items-center gap-2.5 text-xl font-bold">
+                        {demo.name}
+                        <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-medium text-white/80">{copy.demoSample}</span>
+                      </h3>
+                      <p className="mt-2 leading-relaxed text-white/75">{copy.demoDescs[index]}</p>
+                    </div>
+                    <span className="mt-0.5 inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-white px-4 py-2 text-sm font-semibold text-brand-700 shadow-sm transition group-hover:bg-orange-500 group-hover:text-white">
+                      {copy.demoOpen} <span aria-hidden>↗</span>
+                      <span className="sr-only">{copy.demoNewTab}</span>
+                    </span>
+                  </div>
                 </a>
               </Reveal>
             ))}
           </ul>
-        </section>
+        </Container>
+      </section>
 
+      <Container className="py-14 sm:py-20">
         {/* Steps */}
         <section className="border-y border-slate-200 py-12">
           <h2 className="font-display text-2xl font-bold text-ink">{copy.stepsTitle}</h2>

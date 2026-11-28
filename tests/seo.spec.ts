@@ -54,7 +54,7 @@ test("factory ERP + AI page is indexable, plays the intro video and names the AI
   for (const model of AI_MODELS) await expect(page.locator("main").getByText(model.name, { exact: true }).first()).toBeVisible();
   await expect(page.locator("details")).toHaveCount(copy.faq.length);
   for (const demo of LIVE_DEMOS) {
-    const link = page.locator(`#factory-demos ~ ul a[href="${demo.url}"]`);
+    const link = page.locator(`section[aria-labelledby="factory-demos"] a[href="${demo.url}"]`);
     await expect(link).toHaveAttribute("target", "_blank");
     await expect(link).toHaveAttribute("rel", /noopener/);
   }

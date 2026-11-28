@@ -13,10 +13,10 @@ export const AI_MODELS = [
 
 /** Live demos hosted outside this site; every one uses sample data and has its own demo sign-in. */
 export const LIVE_DEMOS = [
-  { name: "88 Outlet ERP", url: "https://lcs-88-outlet-demo.demo-agent-jum.workers.dev/" },
-  { name: "Siam Synergy Supply ERP", url: "https://erp-ice-demo.vercel.app/" },
-  { name: "ZETA Solar ERP", url: "https://zeta-solar-erp-demo.vercel.app/" },
-  { name: "ServiceFlow CRM", url: "https://serviceflowcrm.pages.dev/" },
+  { slug: "88-outlet", name: "88 Outlet ERP", url: "https://lcs-88-outlet-demo.demo-agent-jum.workers.dev/" },
+  { slug: "siam-synergy", name: "Siam Synergy Supply ERP", url: "https://erp-ice-demo.vercel.app/" },
+  { slug: "zeta-solar", name: "ZETA Solar ERP", url: "https://zeta-solar-erp-demo.vercel.app/" },
+  { slug: "serviceflow", name: "ServiceFlow CRM", url: "https://serviceflowcrm.pages.dev/" },
 ] as const;
 
 const th = {
@@ -92,6 +92,8 @@ const th = {
   demosLead: "ระบบตัวอย่างที่ทีมพัฒนาไว้ เปิดลองได้ทันที ทุกระบบใช้ข้อมูลจำลอง และมีปุ่มเข้าแบบ Demo ในหน้าแรกของระบบ",
   demoOpen: "เปิด Demo",
   demoNewTab: "(เปิดในแท็บใหม่)",
+  demoSample: "ข้อมูลจำลอง",
+  demoShotAlt: "หน้าจอแดชบอร์ดจริงของ",
   demoDescs: [
     "ระบบ ERP ที่เชื่อมงานทุกฝ่ายเข้าเป็นระบบเดียว",
     "ERP ธุรกิจอะไหล่เครื่องทำความเย็นและจัดจำหน่าย เชื่อมขาย สโตร์ บัญชี และการเงิน สแกนบาร์โค้ดตัดสต็อกได้ทันที",
@@ -177,6 +179,8 @@ export const factoryErpAiCopy: Record<Locale, FactoryErpAiCopy> = {
     demosLead: "Example systems built by our team that you can open right now. Every demo uses sample data and has a demo sign-in button on its first screen.",
     demoOpen: "Open demo",
     demoNewTab: "(opens in a new tab)",
+    demoSample: "Sample data",
+    demoShotAlt: "Real dashboard screen of",
     demoDescs: [
       "An ERP that connects every department in one system.",
       "ERP for refrigeration spare parts and distribution: sales, store, accounting and finance, with barcode stock deduction in real time.",
@@ -257,6 +261,8 @@ export const factoryErpAiCopy: Record<Locale, FactoryErpAiCopy> = {
     demosLead: "团队开发的示例系统，可立即打开试用。所有演示均使用模拟数据，首页设有演示登录按钮。",
     demoOpen: "打开演示",
     demoNewTab: "（在新标签页打开）",
+    demoSample: "模拟数据",
+    demoShotAlt: "真实仪表板界面：",
     demoDescs: [
       "将各部门工作连接到一个系统中的 ERP。",
       "制冷配件与分销 ERP：连接销售、仓库、会计与财务，条码扫描实时扣减库存。",
