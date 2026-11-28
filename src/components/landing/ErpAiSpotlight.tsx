@@ -14,10 +14,10 @@ export function ErpAiSpotlight() {
   const copy = factoryErpAiCopy[locale];
 
   return (
-    <section id="erp-ai" data-analytics-region="erp-ai-spotlight" className="py-14 sm:py-20" aria-labelledby="erp-ai-spotlight-title">
+    <section id="erp-ai" data-analytics-region="erp-ai-spotlight" className="overflow-hidden bg-white py-14 sm:py-20" aria-labelledby="erp-ai-spotlight-title">
       <Container>
-        <div className="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-white px-5 py-10 shadow-[0_30px_80px_-40px_rgba(15,23,42,0.35)] sm:px-10 sm:py-14">
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(700px_320px_at_50%_0%,#e8f0fe,transparent_70%)]" />
+        <div className="relative py-6 sm:py-10">
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-1/3 -z-0 h-[480px] bg-[radial-gradient(closest-side,#e8f0fe,transparent)]" />
           <Reveal className="relative mx-auto max-w-3xl text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1.5 text-xs font-semibold text-orange-700 sm:text-sm">
               <span aria-hidden className="size-1.5 rounded-full bg-orange-500" />
@@ -30,7 +30,7 @@ export function ErpAiSpotlight() {
           </Reveal>
 
           <div className="relative mx-auto mt-10 max-w-4xl">
-            <AiFlowDiagram sources={copy.aiSources} coreLabel={copy.aiCore} activeLabel={copy.flowActive} caption={copy.flowCaption} compact />
+            <AiFlowDiagram sources={copy.aiSources} coreLabel={copy.aiCore} activeLabel={copy.flowActive} caption={copy.flowCaption} dragHint={copy.dragHint} />
           </div>
 
           <Reveal className="relative mt-8 flex justify-center">

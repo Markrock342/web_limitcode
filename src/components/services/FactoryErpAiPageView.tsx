@@ -87,9 +87,9 @@ export function FactoryErpAiPageView() {
         {/* Problem → solution */}
         <section aria-labelledby="factory-problems">
           <h2 id="factory-problems" className="font-display text-2xl font-bold text-ink">{copy.problemsTitle}</h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
+          <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
             {copy.problems.map((item, index) => (
-              <Reveal as="article" key={item.problem} delay={index * 90} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <Reveal as="article" key={item.problem} delay={index * 90} className="border-t-2 border-orange-400 pt-5">
                 <p className="text-xs font-semibold uppercase tracking-wider text-orange-600">{copy.problemLabel}</p>
                 <h3 className="mt-2 font-semibold leading-snug text-ink">{item.problem}</h3>
                 <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-brand-700">{copy.solutionLabel}</p>
@@ -100,24 +100,25 @@ export function FactoryErpAiPageView() {
         </section>
 
         {/* AI connected to ERP — animated beams into the AI core and out to each model */}
-        <section className="mt-16 overflow-hidden rounded-3xl border border-slate-200 bg-[radial-gradient(900px_420px_at_50%_0%,#e8f0fe,transparent_70%),#f7f9fc] p-6 sm:p-10" aria-labelledby="factory-ai">
+        <section className="relative mt-24" aria-labelledby="factory-ai">
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-24 -z-10 h-[520px] bg-[radial-gradient(closest-side,#e8f0fe,transparent)]" />
           <Reveal>
             <h2 id="factory-ai" className="font-display text-2xl font-bold text-ink sm:text-3xl">{copy.aiTitle}</h2>
             <p className="mt-4 max-w-3xl leading-relaxed text-slate-600">{copy.aiLead}</p>
           </Reveal>
           <div className="mt-10">
-            <AiFlowDiagram sources={copy.aiSources} coreLabel={copy.aiCore} activeLabel={copy.flowActive} caption={copy.flowCaption} />
+            <AiFlowDiagram sources={copy.aiSources} coreLabel={copy.aiCore} activeLabel={copy.flowActive} caption={copy.flowCaption} dragHint={copy.dragHint} />
           </div>
-          <h3 className="mt-12 font-display text-xl font-bold text-ink">{copy.aiOutputsTitle}</h3>
-          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <h3 className="mt-16 font-display text-xl font-bold text-ink">{copy.aiOutputsTitle}</h3>
+          <ol className="mt-6 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {copy.aiOutputs.map((output, index) => (
-              <Reveal as="li" key={output} delay={index * 90} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                <span aria-hidden className="grid size-9 place-items-center rounded-xl bg-orange-50 font-mono text-sm font-bold text-orange-600">0{index + 1}</span>
-                <p className="mt-3 leading-relaxed text-slate-700">{output}</p>
+              <Reveal as="li" key={output} delay={index * 90} className="border-t border-slate-200 pt-5">
+                <span aria-hidden className="font-mono text-sm font-semibold text-orange-600">0{index + 1}</span>
+                <p className="mt-2 leading-relaxed text-slate-700">{output}</p>
               </Reveal>
             ))}
-          </ul>
-          <Reveal className="mt-8 rounded-2xl border border-brand-100 bg-white/80 p-5 sm:p-6">
+          </ol>
+          <Reveal className="mt-14 max-w-3xl border-l-2 border-brand-500 pl-5">
             <h3 className="font-semibold text-ink">{copy.modelsTitle}</h3>
             <p className="mt-2 leading-relaxed text-slate-600">{copy.modelsLead}</p>
           </Reveal>
@@ -126,9 +127,9 @@ export function FactoryErpAiPageView() {
         {/* Modules */}
         <section className="py-16" aria-labelledby="factory-modules">
           <h2 id="factory-modules" className="font-display text-2xl font-bold text-ink">{copy.modulesTitle}</h2>
-          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {copy.modules.map((module, index) => (
-              <Reveal as="li" key={module.title} delay={(index % 3) * 90} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <Reveal as="li" key={module.title} delay={(index % 3) * 90} className="border-t border-slate-200 pt-5">
                 <p className="font-mono text-sm text-brand-700">0{index + 1}</p>
                 <h3 className="mt-2 font-semibold text-ink">{module.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{module.body}</p>
@@ -141,7 +142,7 @@ export function FactoryErpAiPageView() {
         <section className="border-t border-slate-200 py-14" aria-labelledby="factory-demos">
           <h2 id="factory-demos" className="font-display text-2xl font-bold text-ink">{copy.demosTitle}</h2>
           <p className="mt-4 max-w-3xl leading-relaxed text-slate-600">{copy.demosLead}</p>
-          <ul className="mt-8 grid gap-5 sm:grid-cols-2">
+          <ul className="mt-8 divide-y divide-slate-200 border-y border-slate-200">
             {LIVE_DEMOS.map((demo, index) => (
               <Reveal as="li" key={demo.url} delay={(index % 2) * 90}>
                 <a
@@ -151,15 +152,14 @@ export function FactoryErpAiPageView() {
                   data-track-event="work_open"
                   data-track-source="factory-erp-ai-demos"
                   data-track-label={demo.name}
-                  className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/30"
+                  className="group grid gap-2 py-6 transition-colors hover:bg-slate-50/80 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/30 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)_auto] sm:items-center sm:gap-8 sm:px-3"
                 >
                   <h3 className="text-lg font-bold text-ink">{demo.name}</h3>
-                  <p className="mt-2 flex-1 leading-relaxed text-slate-600">{copy.demoDescs[index]}</p>
-                  <span className="mt-5 inline-flex items-center gap-2 font-semibold text-brand-700">
+                  <p className="leading-relaxed text-slate-600">{copy.demoDescs[index]}<span className="mt-1 block truncate font-mono text-xs text-slate-400">{new URL(demo.url).hostname}</span></p>
+                  <span className="inline-flex items-center gap-2 whitespace-nowrap font-semibold text-brand-700">
                     {copy.demoOpen} <span aria-hidden className="transition group-hover:translate-x-0.5">↗</span>
                     <span className="sr-only">{copy.demoNewTab}</span>
                   </span>
-                  <span className="mt-1 truncate font-mono text-xs text-slate-400">{new URL(demo.url).hostname}</span>
                 </a>
               </Reveal>
             ))}
