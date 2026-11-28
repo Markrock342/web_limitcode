@@ -5,6 +5,7 @@ import { useLocale } from "@/components/i18n/LocaleProvider";
 import { Icon } from "@/components/Icon";
 import { erpServiceCopy, ERP_SERVICE_PATH } from "@/lib/erp-service";
 import { ERP_GUIDE_PATH } from "@/lib/erp-guide";
+import { FACTORY_ERP_AI_PATH, factoryErpAiCopy } from "@/lib/factory-erp-ai";
 
 export function ErpServiceTeaser() {
   const { locale } = useLocale();
@@ -25,6 +26,13 @@ export function ErpServiceTeaser() {
           className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-brand-700 shadow-card transition hover:bg-brand-50"
         >
           {copy.readService}
+          <Icon name="arrow" className="size-4" />
+        </Link>
+        <Link
+          href={FACTORY_ERP_AI_PATH}
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white shadow-card transition hover:bg-orange-600"
+        >
+          {factoryErpAiCopy[locale].teaserLink}
           <Icon name="arrow" className="size-4" />
         </Link>
         <Link

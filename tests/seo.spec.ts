@@ -3,6 +3,7 @@ import { SITE_URL } from "../src/lib/seo";
 import { ERP_SERVICE_PATH, erpServiceCopy } from "../src/lib/erp-service";
 import { ERP_GUIDE_DATE, ERP_GUIDE_PATH, erpGuideCopy } from "../src/lib/erp-guide";
 import { ERP_CHECKLIST_PATH, erpBuyerCopy } from "../src/lib/erp-buyers";
+import { AI_MODELS, FACTORY_ERP_AI_PATH, FACTORY_ERP_AI_VIDEO, factoryErpAiCopy } from "../src/lib/factory-erp-ai";
 import { CASE_STUDIES, CASE_STUDIES_PATH, caseStudyPath } from "../src/lib/case-studies";
 import { PURCHASE_ORDERS, QUOTATIONS, SALES_ORDERS, SHIPMENTS, SOURCING_PROJECTS } from "../src/components/demos/erp/data/docs";
 
@@ -36,6 +37,23 @@ test("ERP service is indexable with a self canonical and truthful service schema
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
+test("factory ERP + AI page is indexable, plays the intro video and names the AI models", async ({ page, request }) => {
+  await page.goto(FACTORY_ERP_AI_PATH);
+  const copy = factoryErpAiCopy.th;
+  await expect(page.locator("h1")).toContainText(copy.heading);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SITE_URL}${FACTORY_ERP_AI_PATH}`);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /^index, follow/);
+  const video = page.getByTestId("factory-erp-ai-video");
+  await expect(video).toHaveAttribute("preload", "none");
+  await expect(video.locator("source")).toHaveAttribute("src", FACTORY_ERP_AI_VIDEO);
+  const file = await request.get(FACTORY_ERP_AI_VIDEO);
+  expect(file.ok()).toBe(true);
+  expect(file.headers()["content-type"]).toContain("video/mp4");
+  for (const model of AI_MODELS) await expect(page.locator("main").getByText(model.name, { exact: true }).first()).toBeVisible();
+  await expect(page.locator("details")).toHaveCount(copy.faq.length);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 test("sitemap contains canonical marketing pages instead of demo accounts and forms", async ({ request }) => {
   const response = await request.get("/sitemap.xml");
   expect(response.ok()).toBe(true);
@@ -43,9 +61,10 @@ test("sitemap contains canonical marketing pages instead of demo accounts and fo
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   expect(urls).toContain(`${SITE_URL}${ERP_SERVICE_PATH}`);
   expect(urls).toContain(`${SITE_URL}${ERP_GUIDE_PATH}`);
+  expect(urls).toContain(`${SITE_URL}${FACTORY_ERP_AI_PATH}`);
   expect(urls).toContain(`${SITE_URL}${CASE_STUDIES_PATH}`);
   for (const study of CASE_STUDIES) expect(urls).toContain(`${SITE_URL}${caseStudyPath(study.slug)}`);
-  expect(urls).toHaveLength(11);
+  expect(urls).toHaveLength(12);
   expect(urls.every((value) => new URL(value).origin === SITE_URL)).toBe(true);
   expect(xml).not.toMatch(/\/demo\/|\/quotation\/|<lastmod>/);
 });
