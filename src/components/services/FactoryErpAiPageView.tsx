@@ -10,14 +10,12 @@ import shotLcsErpAi from "../../../public/showcase/demos/lcs-erp-ai.jpg";
 import shot88Outlet from "../../../public/showcase/demos/88-outlet.jpg";
 import shotSiamSynergy from "../../../public/showcase/demos/siam-synergy.jpg";
 import shotZetaSolar from "../../../public/showcase/demos/zeta-solar.jpg";
-import shotServiceflow from "../../../public/showcase/demos/serviceflow.jpg";
 
 const DEMO_SHOTS = {
   "lcs-erp-ai": shotLcsErpAi,
   "88-outlet": shot88Outlet,
   "siam-synergy": shotSiamSynergy,
   "zeta-solar": shotZetaSolar,
-  serviceflow: shotServiceflow,
 } as const;
 import { Container, LineButton, MessengerButton, SectionTag } from "@/components/ui";
 import { ERP_SERVICE_PATH } from "@/lib/erp-service";

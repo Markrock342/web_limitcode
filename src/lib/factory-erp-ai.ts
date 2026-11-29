@@ -19,7 +19,6 @@ export const LIVE_DEMOS = [
   { slug: "88-outlet", name: "88 Outlet ERP", url: "https://lcs-88-outlet-demo.demo-agent-jum.workers.dev/" },
   { slug: "siam-synergy", name: "Siam Synergy Supply ERP", url: "https://erp-ice-demo.vercel.app/" },
   { slug: "zeta-solar", name: "ZETA Solar ERP", url: "https://zeta-solar-erp-demo.vercel.app/" },
-  { slug: "serviceflow", name: "ServiceFlow CRM", url: "https://serviceflowcrm.pages.dev/" },
 ] as const;
 
 const th = {
@@ -102,7 +101,6 @@ const th = {
     "ระบบ ERP ที่เชื่อมงานทุกฝ่ายเข้าเป็นระบบเดียว",
     "ERP ธุรกิจอะไหล่เครื่องทำความเย็นและจัดจำหน่าย เชื่อมขาย สโตร์ บัญชี และการเงิน สแกนบาร์โค้ดตัดสต็อกได้ทันที",
     "ERP ธุรกิจโซลาร์เซลล์ รวมลูกค้า โอกาสขาย และโครงการ ทำ BOQ คำนวณต้นทุน และอนุมัติที่ตรวจย้อนหลังได้",
-    "CRM สำหรับธุรกิจบริการด้านไอที ติดตามลูกค้าและงานบริการในที่เดียว",
   ],
 };
 
@@ -190,7 +188,6 @@ export const factoryErpAiCopy: Record<Locale, FactoryErpAiCopy> = {
       "An ERP that connects every department in one system.",
       "ERP for refrigeration spare parts and distribution: sales, store, accounting and finance, with barcode stock deduction in real time.",
       "ERP for a solar business: customers, opportunities and projects, BOQ with cost calculation and auditable approvals.",
-      "CRM for IT service businesses, tracking customers and service work in one place.",
     ],
   },
   zh: {
@@ -273,7 +270,6 @@ export const factoryErpAiCopy: Record<Locale, FactoryErpAiCopy> = {
       "将各部门工作连接到一个系统中的 ERP。",
       "制冷配件与分销 ERP：连接销售、仓库、会计与财务，条码扫描实时扣减库存。",
       "太阳能业务 ERP：客户、销售机会与项目，BOQ 成本计算及可追溯的审批。",
-      "面向 IT 服务企业的 CRM，在一处跟踪客户与服务工作。",
     ],
   },
 };
