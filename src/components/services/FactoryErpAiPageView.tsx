@@ -26,6 +26,7 @@ import {
   factoryErpAiCopy,
   LIVE_DEMOS,
   FACTORY_ERP_AI_DEMO,
+  FACTORY_ERP_AI_MANUAL,
 } from "@/lib/factory-erp-ai";
 
 function ModelLogo({ logo, dark, size }: { logo: string; dark: boolean; size: number }) {
@@ -63,6 +64,7 @@ export function FactoryErpAiPageView() {
                 <LineButton trackingSource="factory-erp-ai">{copy.consult}</LineButton>
                 <MessengerButton trackingSource="factory-erp-ai">{copy.messengerCta}</MessengerButton>
                 <a href={FACTORY_ERP_AI_DEMO} data-track-event="work_open" data-track-source="factory-erp-ai-hero" className="inline-flex min-h-11 items-center font-semibold text-brand-700 underline underline-offset-4">{copy.demo} →</a>
+                <a href={FACTORY_ERP_AI_MANUAL} target="_blank" rel="noopener" data-track-event="file_download" data-track-source="factory-erp-ai-hero" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-slate-700 underline underline-offset-4 hover:text-brand-700">{copy.manual} <span className="text-xs font-normal text-slate-500">({copy.manualMeta})</span></a>
               </div>
               <div style={{ animationDelay: "320ms" }} className="enter-up mt-8 flex flex-wrap items-center gap-3" aria-label={`${copy.worksWith} ${AI_MODELS.map((m) => m.name).join(", ")}`}>
                 <span className="text-sm font-medium text-slate-500">{copy.worksWith}</span>
@@ -206,6 +208,11 @@ export function FactoryErpAiPageView() {
                     </span>
                   </div>
                 </a>
+                {demo.manual && (
+                  <a href={demo.manual} target="_blank" rel="noopener" data-track-event="file_download" data-track-source="factory-erp-ai-demos" data-track-label={demo.name} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-white/40 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/60">
+                    {copy.manual} <span className="font-normal text-white/70">· {copy.manualMeta}</span>
+                  </a>
+                )}
               </Reveal>
             ))}
           </ul>

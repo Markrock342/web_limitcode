@@ -3,6 +3,8 @@ import type { Locale } from "@/lib/i18n/config";
 export const FACTORY_ERP_AI_PATH = "/services/factory-erp-ai";
 /** official LCS ERP + AI demo, served on this site through a rewrite (next.config.ts) */
 export const FACTORY_ERP_AI_DEMO = "/demo_erp_ai/";
+/** user manual of the demo (Thai, web-size PDF) */
+export const FACTORY_ERP_AI_MANUAL = "/docs/LCS_ERP_AI_User_Manual.pdf";
 export const FACTORY_ERP_AI_VIDEO = "/video/lcs-erp-ai-reels.mp4";
 export const FACTORY_ERP_AI_POSTER = "/video/lcs-erp-ai-reels.webp";
 
@@ -14,12 +16,12 @@ export const AI_MODELS = [
 ] as const;
 
 /** Live demos hosted outside this site; every one uses sample data and has its own demo sign-in. */
-export const LIVE_DEMOS = [
-  { slug: "lcs-erp-ai", name: "LCS ERP + AI", url: "https://www.limitcode.shop/demo_erp_ai/" },
+export const LIVE_DEMOS: { slug: "lcs-erp-ai" | "88-outlet" | "siam-synergy" | "zeta-solar"; name: string; url: string; manual?: string }[] = [
+  { slug: "lcs-erp-ai", name: "LCS ERP + AI", url: "https://www.limitcode.shop/demo_erp_ai/", manual: FACTORY_ERP_AI_MANUAL },
   { slug: "88-outlet", name: "88 Outlet ERP", url: "https://lcs-88-outlet-demo.demo-agent-jum.workers.dev/" },
   { slug: "siam-synergy", name: "Siam Synergy Supply ERP", url: "https://erp-ice-demo.vercel.app/" },
   { slug: "zeta-solar", name: "ZETA Solar ERP", url: "https://zeta-solar-erp-demo.vercel.app/" },
-] as const;
+];
 
 const th = {
   tag: "ERP + AI สำหรับโรงงาน",
@@ -93,6 +95,8 @@ const th = {
   demosTitle: "ลองใช้ระบบตัวอย่าง",
   demosLead: "ระบบตัวอย่างที่ทีมพัฒนาไว้ เปิดลองได้ทันที ทุกระบบใช้ข้อมูลจำลอง และมีปุ่มเข้าแบบ Demo ในหน้าแรกของระบบ",
   demoOpen: "เปิด Demo",
+  manual: "ดาวน์โหลดคู่มือการใช้งาน",
+  manualMeta: "PDF ภาษาไทย · 6 MB",
   demoNewTab: "(เปิดในแท็บใหม่)",
   demoSample: "ข้อมูลจำลอง",
   demoShotAlt: "หน้าจอแดชบอร์ดจริงของ",
@@ -180,6 +184,8 @@ export const factoryErpAiCopy: Record<Locale, FactoryErpAiCopy> = {
     demosTitle: "Try our live demos",
     demosLead: "Example systems built by our team that you can open right now. Every demo uses sample data and has a demo sign-in button on its first screen.",
     demoOpen: "Open demo",
+    manual: "Download the user manual",
+    manualMeta: "PDF in Thai · 6 MB",
     demoNewTab: "(opens in a new tab)",
     demoSample: "Sample data",
     demoShotAlt: "Real dashboard screen of",
@@ -262,6 +268,8 @@ export const factoryErpAiCopy: Record<Locale, FactoryErpAiCopy> = {
     demosTitle: "试用在线演示系统",
     demosLead: "团队开发的示例系统，可立即打开试用。所有演示均使用模拟数据，首页设有演示登录按钮。",
     demoOpen: "打开演示",
+    manual: "下载使用手册",
+    manualMeta: "泰文 PDF · 6 MB",
     demoNewTab: "（在新标签页打开）",
     demoSample: "模拟数据",
     demoShotAlt: "真实仪表板界面：",
