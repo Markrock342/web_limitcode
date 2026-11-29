@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { SYSTEM_DEMOS } from "@/lib/demos";
 import { SITE_URL } from "@/lib/seo";
 import { LINE_ID } from "@/lib/site";
@@ -90,8 +89,8 @@ export function Hero() {
   );
 }
 
-const HERO_DEMO = SYSTEM_DEMOS.find((demo) => demo.slug === "erp")!;
-const HERO_DEMO_HREF = `/demo/${HERO_DEMO.slug}`;
+const HERO_DEMO = SYSTEM_DEMOS.find((demo) => demo.slug === "erp-ai")!;
+const HERO_DEMO_HREF = HERO_DEMO.liveUrl ?? `/demo/${HERO_DEMO.slug}`;
 const SITE_HOST = new URL(SITE_URL).host;
 
 function HeroVisual({ previewLabel, badge }: { previewLabel: string; badge: string }) {
@@ -108,7 +107,7 @@ function HeroVisual({ previewLabel, badge }: { previewLabel: string; badge: stri
       </div>
 
       {/* Main browser window */}
-      <Link
+      <a
         href={HERO_DEMO_HREF}
         data-track-event="work_open"
         data-track-source="hero"
@@ -138,7 +137,7 @@ function HeroVisual({ previewLabel, badge }: { previewLabel: string; badge: stri
             fetchPriority="high"
           />
         </div>
-      </Link>
+      </a>
 
       {/* Project label card */}
       <div className="relative z-10 mt-4 sm:absolute sm:-left-4 sm:top-[46%] sm:mt-0 sm:max-w-[290px] lg:-left-2">

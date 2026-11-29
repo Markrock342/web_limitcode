@@ -27,6 +27,7 @@ import {
   FACTORY_ERP_AI_VIDEO,
   factoryErpAiCopy,
   LIVE_DEMOS,
+  FACTORY_ERP_AI_DEMO,
 } from "@/lib/factory-erp-ai";
 
 function ModelLogo({ logo, dark, size }: { logo: string; dark: boolean; size: number }) {
@@ -63,7 +64,7 @@ export function FactoryErpAiPageView() {
               <div style={{ animationDelay: "240ms" }} className="enter-up mt-7 flex flex-wrap items-center gap-4">
                 <LineButton trackingSource="factory-erp-ai">{copy.consult}</LineButton>
                 <MessengerButton trackingSource="factory-erp-ai">{copy.messengerCta}</MessengerButton>
-                <Link href="/demo/erp" className="inline-flex min-h-11 items-center font-semibold text-brand-700 underline underline-offset-4">{copy.demo} →</Link>
+                <a href={FACTORY_ERP_AI_DEMO} data-track-event="work_open" data-track-source="factory-erp-ai-hero" className="inline-flex min-h-11 items-center font-semibold text-brand-700 underline underline-offset-4">{copy.demo} →</a>
               </div>
               <div style={{ animationDelay: "320ms" }} className="enter-up mt-8 flex flex-wrap items-center gap-3" aria-label={`${copy.worksWith} ${AI_MODELS.map((m) => m.name).join(", ")}`}>
                 <span className="text-sm font-medium text-slate-500">{copy.worksWith}</span>

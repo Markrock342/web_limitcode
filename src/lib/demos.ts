@@ -7,6 +7,25 @@ export { OPEN_SOURCE_DEMOS } from "./open-source-demos";
 /** ระบบธุรกิจม็อกอัพ (กดลองได้) — ชื่อสมมติทั้งหมด */
 export const SYSTEM_DEMOS: Demo[] = [
   {
+    slug: "erp-ai",
+    name: "LCS ERP + AI",
+    category: "ระบบหลังบ้าน",
+    icon: "dashboard",
+    tagline: "ERP โรงงานพร้อม AI — เดโมหลักของ LCS",
+    description:
+      "เดโม ERP + AI ตัวเต็ม: ใบสั่งผลิต BOM ติดตามงานผลิต QC วัตถุดิบและบาร์โค้ด จัดซื้อ PR / PO ขาย คลัง บัญชี พร้อม AI สรุปรายงาน แจ้งเตือน ตอบคำถามจากข้อมูลในระบบ และช่วยร่างใบขอซื้อ",
+    liveUrl: "/demo_erp_ai/",
+    preview: "/showcase/demos/lcs-erp-ai.jpg",
+    swatch: "from-[#2f1f2c] via-[#714b67] to-[#c4a6bc]",
+    accentText: "text-[#5c3b54]",
+    tags: ["ERP", "AI", "โรงงาน"],
+    features: [
+      "เข้าสู่ระบบเดโมและเลือกบทบาทผู้ใช้งานได้ สิทธิ์แต่ละบทบาทต่างกันจริง",
+      "ใบสั่งผลิต → เบิกวัตถุดิบตาม BOM → ผลิตทีละขั้น → QC → รับเข้าคลัง",
+      "AI สรุปรายงานประจำวัน แจ้งเตือน ตอบคำถาม และร่างใบขอซื้อให้คนตรวจก่อนส่ง",
+    ],
+  },
+  {
     slug: "erp",
     name: "LCS Enterprise ERP",
     category: "ระบบหลังบ้าน",

@@ -1,6 +1,8 @@
 import type { Locale } from "@/lib/i18n/config";
 
 export const FACTORY_ERP_AI_PATH = "/services/factory-erp-ai";
+/** official LCS ERP + AI demo, served on this site through a rewrite (next.config.ts) */
+export const FACTORY_ERP_AI_DEMO = "/demo_erp_ai/";
 export const FACTORY_ERP_AI_VIDEO = "/video/lcs-erp-ai-reels.mp4";
 export const FACTORY_ERP_AI_POSTER = "/video/lcs-erp-ai-reels.webp";
 
@@ -30,7 +32,7 @@ const th = {
   description: "เชื่อมคลังสินค้า การผลิต จัดซื้อ และรายงานผู้บริหารไว้ในระบบเดียว แล้วต่อ AI เข้ากับข้อมูลนั้น ให้ช่วยสรุปรายงาน แจ้งเตือนสต็อก และตอบคำถามจากข้อมูลของโรงงาน เราวิเคราะห์ขั้นตอนงานก่อนเริ่ม ทั้งทำระบบใหม่ หรือแก้ไขและต่อยอดระบบเดิม",
   consult: "ทักแชท ดูตัวอย่างระบบ",
   messengerCta: "ทักผ่าน Messenger",
-  demo: "ลองใช้เดโม ERP",
+  demo: "ลองใช้เดโม ERP + AI",
   worksWith: "เชื่อมต่อได้กับ",
   videoLabel: "คลิปแนะนำ ERP + AI สำหรับโรงงาน",
   videoCaption: "คลิป 30 วินาที · หน้าจอในคลิปเป็นภาพจำลองระบบ ตัวเลขเป็นข้อมูลตัวอย่าง",
@@ -85,6 +87,7 @@ const th = {
   spotlightTitle: "ให้ AI อ่านข้อมูล ERP แล้วสรุปงานให้ผู้บริหาร",
   spotlightBody: "เชื่อมคลังสินค้า การผลิต จัดซื้อ และยอดขาย เข้ากับ Claude, GPT หรือ Gemini เพื่อสรุปรายงานและแจ้งเตือนจากข้อมูลจริงของโรงงาน",
   spotlightCta: "ดูหน้า ERP + AI",
+  spotlightDemo: "ลองใช้เดโม ERP + AI",
   flowActive: "กำลังประมวลผล",
   flowCaption: "ภาพอธิบายการไหลของข้อมูล",
   dragHint: "ลองลากวงกลม AI ได้",
@@ -117,7 +120,7 @@ export const factoryErpAiCopy: Record<Locale, FactoryErpAiCopy> = {
     description: "Connect inventory, production, purchasing and executive reporting in one system, then connect AI to that data to summarise reports, flag low stock and answer questions about your factory. We review your workflow first, whether you need a new system or want to extend the one you have.",
     consult: "Chat with us for a demo",
     messengerCta: "Message us on Messenger",
-    demo: "Try the ERP demo",
+    demo: "Try the ERP + AI demo",
     worksWith: "Works with",
     videoLabel: "Factory ERP + AI introduction video",
     videoCaption: "30-second video · Screens are system mock-ups with sample figures",
@@ -172,6 +175,7 @@ export const factoryErpAiCopy: Record<Locale, FactoryErpAiCopy> = {
     spotlightTitle: "Let AI read your ERP data and brief your executives",
     spotlightBody: "Connect inventory, production, purchasing and sales to Claude, GPT or Gemini for summaries and alerts based on your factory's real data.",
     spotlightCta: "Explore ERP + AI",
+    spotlightDemo: "Try the ERP + AI demo",
     flowActive: "Processing",
     flowCaption: "Illustration of how data flows",
     dragHint: "Try dragging the AI core",
@@ -199,7 +203,7 @@ export const factoryErpAiCopy: Record<Locale, FactoryErpAiCopy> = {
     description: "将库存、生产、采购和管理报表连接在一个系统中，再把 AI 接入这些数据，用于汇总报告、库存预警，并回答关于工厂数据的问题。开始前我们先分析工作流程，可新建系统，也可修改和扩展现有系统。",
     consult: "联系我们查看系统示例",
     messengerCta: "通过 Messenger 联系",
-    demo: "试用 ERP 演示",
+    demo: "试用 ERP + AI 演示",
     worksWith: "可连接",
     videoLabel: "工厂 ERP + AI 介绍视频",
     videoCaption: "30 秒视频 · 画面为系统模拟界面，数字为示例数据",
@@ -254,6 +258,7 @@ export const factoryErpAiCopy: Record<Locale, FactoryErpAiCopy> = {
     spotlightTitle: "让 AI 读取 ERP 数据，为管理层汇总工作",
     spotlightBody: "将库存、生产、采购和销售连接到 Claude、GPT 或 Gemini，根据工厂真实数据生成摘要和提醒。",
     spotlightCta: "查看 ERP + AI",
+    spotlightDemo: "试用 ERP + AI 演示",
     flowActive: "处理中",
     flowCaption: "数据流示意图",
     dragHint: "可以拖动 AI 圆心试试",

@@ -6,7 +6,7 @@ import { Container } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
 import { AiFlowDiagram } from "@/components/ai/AiFlowDiagram";
-import { FACTORY_ERP_AI_PATH, factoryErpAiCopy } from "@/lib/factory-erp-ai";
+import { FACTORY_ERP_AI_DEMO, FACTORY_ERP_AI_PATH, factoryErpAiCopy } from "@/lib/factory-erp-ai";
 
 /** Homepage entry point to the factory ERP + AI page, revealed on scroll. */
 export function ErpAiSpotlight() {
@@ -33,7 +33,16 @@ export function ErpAiSpotlight() {
             <AiFlowDiagram sources={copy.aiSources} coreLabel={copy.aiCore} activeLabel={copy.flowActive} caption={copy.flowCaption} dragHint={copy.dragHint} />
           </div>
 
-          <Reveal className="relative mt-8 flex justify-center">
+          <Reveal className="relative mt-8 flex flex-wrap justify-center gap-3">
+            <a
+              href={FACTORY_ERP_AI_DEMO}
+              data-track-event="work_open"
+              data-track-source="erp-ai-spotlight-demo"
+              data-track-label={copy.spotlightDemo}
+              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-brand-200 bg-white px-6 py-3 font-semibold text-brand-700 shadow-soft transition hover:-translate-y-0.5 hover:border-brand-400 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/30"
+            >
+              {copy.spotlightDemo}
+            </a>
             <Link
               href={FACTORY_ERP_AI_PATH}
               data-track-event="work_open"

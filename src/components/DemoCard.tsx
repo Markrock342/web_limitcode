@@ -48,7 +48,9 @@ function OssCover({
 export function DemoCard({ demo }: { demo: Demo }) {
   const { t } = useLocale();
   const href = demo.liveUrl ?? `/demo/${demo.slug}`;
-  const isExternal = Boolean(demo.liveUrl);
+  const isExternal = Boolean(demo.liveUrl?.startsWith("http"));
+  /** demo served on this site through a rewrite (e.g. /demo_erp_ai/) — plain link, not client routing */
+  const isSitePath = Boolean(demo.liveUrl && !isExternal);
   const isOss = Boolean(demo.openSource);
   const ctaLabel = isOss ? t.showcase.openOss : isExternal ? t.showcase.openLive : t.showcase.openDemo;
   const ossKind = demo.openSource?.kind ? t.showcase.ossKinds[demo.openSource.kind] : null;
@@ -122,6 +124,16 @@ export function DemoCard({ demo }: { demo: Demo }) {
           data-track-kind="live"
           className={`${cardClass} h-full`}
         >
+          {inner}
+        </a>
+      </CropFrame>
+    );
+  }
+
+  if (isSitePath) {
+    return (
+      <CropFrame className="h-full">
+        <a href={href} data-track-event="work_open" data-track-source="showcase" data-track-item={demo.slug} data-track-kind="demo" className={`${cardClass} h-full`}>
           {inner}
         </a>
       </CropFrame>

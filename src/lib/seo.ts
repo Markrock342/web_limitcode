@@ -250,7 +250,7 @@ export function showcaseItemListJsonLd() {
       position: i + 1,
       name: d.name,
       description: d.description,
-      url: `${SITE_URL}/demo/${d.slug}`,
+      url: d.liveUrl ? (d.liveUrl.startsWith("http") ? d.liveUrl : `${SITE_URL}${d.liveUrl}`) : `${SITE_URL}/demo/${d.slug}`,
     })),
   };
 }
