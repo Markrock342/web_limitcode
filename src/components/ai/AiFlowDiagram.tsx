@@ -212,7 +212,7 @@ export function AiFlowDiagram({ sources, coreLabel, activeLabel, caption, dragHi
           {sources.map((source, i) => (
             <motion.li key={source} {...enter(0.1 + i * 0.08, { x: -18 })} className="flex flex-col items-center gap-2 md:flex-row md:justify-end md:gap-4">
               <span className="flex flex-col items-center gap-0.5 md:flex-row md:items-baseline md:gap-2.5">
-                <span aria-hidden className="font-mono text-[11px] text-slate-400 md:text-xs">{String(i + 1).padStart(2, "0")}</span>
+                <span aria-hidden className="font-mono text-[11px] text-slate-500 md:text-xs">{String(i + 1).padStart(2, "0")}</span>
                 <span className="whitespace-nowrap text-sm font-semibold text-ink md:text-lg">{source}</span>
               </span>
               <span
@@ -281,7 +281,7 @@ export function AiFlowDiagram({ sources, coreLabel, activeLabel, caption, dragHi
           })}
         </ul>
       </div>
-      <figcaption className="mt-8 text-center text-xs text-slate-400">
+      <figcaption className="mt-8 text-center text-xs text-slate-500">
         {caption}
         {canDrag && dragHint ? <span className="hidden md:inline"> · {dragHint}</span> : null}
       </figcaption>

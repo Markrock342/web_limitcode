@@ -122,7 +122,7 @@ export function FactoryPricing() {
                   className={`px-2 py-3.5 text-center font-semibold ${id === RECOMMENDED ? "bg-brand-50 text-brand-700" : "text-ink"}`}
                 >
                   {copy.packages[id].name}
-                  <span className="block text-[11px] font-medium text-slate-500">{priceLabel(id, locale)}</span>
+                  <span className="block text-[11px] font-medium text-slate-600">{priceLabel(id, locale)}</span>
                 </th>
               ))}
             </tr>
@@ -130,7 +130,7 @@ export function FactoryPricing() {
           {MODULE_GROUPS.map((group) => (
             <tbody key={group.title.en}>
               <tr className="border-b border-slate-200">
-                <th colSpan={6} scope="colgroup" className="sticky left-0 bg-white px-4 pb-2 pt-6 text-left text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
+                <th colSpan={6} scope="colgroup" className="sticky left-0 bg-white px-4 pb-2 pt-6 text-left text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
                   {group.title[locale]}
                 </th>
               </tr>

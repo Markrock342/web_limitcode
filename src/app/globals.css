@@ -125,7 +125,7 @@ body {
 @keyframes core-spin { to { transform: rotate(360deg); } }
 .core-spin { animation: core-spin 7s linear infinite; }
 @keyframes enter-up {
-  from { opacity: 0; transform: translateY(18px); }
+  from { opacity: 0.35; transform: translateY(18px); }
   to { opacity: 1; transform: none; }
 }
 .enter-up { animation: enter-up 0.8s var(--ease-out-quart) both; }
@@ -446,8 +446,9 @@ body {
 }
 .live-ping { animation: live-ping 1.8s var(--ease-out-quart) infinite; }
 /* Load-in for above-the-fold content (no IntersectionObserver wait) */
+/* Start partly visible: Chrome skips opacity:0 text for FCP/LCP, so a fade from 0 delays both. */
 @keyframes hero-in {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0.35; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }
 .hero-in {

@@ -16,7 +16,7 @@ import "./globals.css";
 
 const thai = IBM_Plex_Sans_Thai({
   subsets: ["thai", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-thai",
   display: "swap",
 });
@@ -55,12 +55,17 @@ export default async function RootLayout({
       className={`${thai.variable} ${display.variable} h-full antialiased`}
     >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"
-        />
+        {/* Chinese glyphs only: loading this render-blocking stylesheet for TH/EN delayed first paint by ~1s on mobile. */}
+        {locale === "zh" ? (
+          <>
+            <link rel="preconnect" href="https://fonts.googleapis.com" />
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+            <link
+              rel="stylesheet"
+              href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"
+            />
+          </>
+        ) : null}
       </head>
       <body className="min-h-full flex flex-col bg-white text-ink">
         <LocaleProvider initialLocale={locale}>

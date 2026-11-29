@@ -288,7 +288,7 @@ export function Navbar() {
           </a>
         )}
         <nav className="mx-auto flex h-16 w-full max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="relative z-20 flex shrink-0 items-center gap-2 sm:gap-2.5" onClick={() => setOpen(false)}>
+          <Link href="/" aria-label="LIMIT CODE STUDIO" className="relative z-20 flex shrink-0 items-center gap-2 sm:gap-2.5" onClick={() => setOpen(false)}>
             <Logo className="size-8 sm:size-9" />
             <BrandWordmark className="hidden text-[13px] min-[400px]:inline sm:text-[15px]" />
           </Link>
@@ -364,7 +364,7 @@ export function Navbar() {
               {nav.map((item) =>
                 item.children ? (
                   <div key={item.label} className="mt-2 first:mt-0">
-                    <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-slate-400">{item.label}</p>
+                    <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-slate-500">{item.label}</p>
                     {item.children.map((child) => (
                       <SmartLink
                         key={child.href}

@@ -8,7 +8,7 @@ export function Logo({ className = "" }: { className?: string }) {
     >
       <Image
         src={logo}
-        alt="LIMIT CODE STUDIO"
+        alt=""
         fill
         sizes="48px"
         className="object-cover"

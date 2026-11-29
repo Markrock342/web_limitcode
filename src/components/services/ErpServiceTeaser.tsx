@@ -30,7 +30,7 @@ export function ErpServiceTeaser() {
         </Link>
         <Link
           href={FACTORY_ERP_AI_PATH}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white shadow-card transition hover:bg-orange-600"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-orange-500 px-5 py-2.5 text-sm font-semibold text-ink shadow-card transition hover:bg-orange-400"
         >
           {factoryErpAiCopy[locale].teaserLink}
           <Icon name="arrow" className="size-4" />

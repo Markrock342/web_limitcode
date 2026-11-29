@@ -2,7 +2,7 @@ import type { Locale } from "@/lib/i18n/config";
 
 export const FACTORY_ERP_AI_PATH = "/services/factory-erp-ai";
 export const FACTORY_ERP_AI_VIDEO = "/video/lcs-erp-ai-reels.mp4";
-export const FACTORY_ERP_AI_POSTER = "/video/lcs-erp-ai-reels.jpg";
+export const FACTORY_ERP_AI_POSTER = "/video/lcs-erp-ai-reels.webp";
 
 /** Model names are shown as "works with" labels only; logos stay their owners' trademarks. */
 export const AI_MODELS = [
