@@ -46,7 +46,10 @@ export function ShowcaseGrid() {
       return [...live, ...rest];
     }
     if (isOssKind(active)) {
-      return DEMOS.filter((d) => d.openSource?.kind === active);
+      // studio demos tagged with the same word (e.g. "ERP") first, then the open-source examples of that kind
+      const tagged = (d: (typeof DEMOS)[number]) =>
+        !d.openSource && d.tags.some((tag) => tag.toLowerCase().split(/\s+/).includes(active));
+      return [...DEMOS.filter(tagged), ...DEMOS.filter((d) => d.openSource?.kind === active)];
     }
     return DEMOS.filter((d) => d.category === active);
   }, [active]);
