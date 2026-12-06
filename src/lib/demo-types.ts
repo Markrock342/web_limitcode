@@ -35,6 +35,8 @@ export type Demo = {
   description: string;
   /** ลิงก์เว็บจริงที่ deploy แล้ว (ถ้ามี การ์ดจะเปิดแท็บใหม่แทน /demo) */
   liveUrl?: string;
+  /** คู่มือการใช้งาน PDF (ไฟล์ใน public/docs) — แสดงปุ่มดาวน์โหลดใต้การ์ด */
+  manual?: string;
   /** Empty string = gradient fallback (used for large OSS catalogs) */
   preview?: string;
   swatch: string;

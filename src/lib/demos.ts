@@ -26,6 +26,26 @@ export const SYSTEM_DEMOS: Demo[] = [
     ],
   },
   {
+    slug: "restaurant-pos-erp",
+    name: "LCS Restaurant POS + ERP",
+    category: "ร้านอาหาร",
+    icon: "coffee",
+    tagline: "POS สั่งอาหารผ่าน QR + ERP หลังบ้าน ร้านอาหารและบาร์",
+    description:
+      "เดโมระบบร้านอาหารครบวงจร: ลูกค้าสแกน QR ที่โต๊ะแล้วสั่งเอง ออเดอร์เข้าจอครัวและบาร์ทันที แคชเชียร์ปิดบิลจากผังโต๊ะ สต็อก จัดซื้อ บัญชี พนักงาน และรายงานผู้บริหารใช้ข้อมูลชุดเดียวกัน พร้อมคู่มือการใช้งาน PDF",
+    liveUrl: "https://club-erp-demo.demo-agent-jum.workers.dev/",
+    manual: "/docs/LCS_Restaurant_POS_ERP_User_Manual.pdf",
+    preview: "/showcase/demos/lcs-restaurant-pos.jpg",
+    swatch: "from-[#0f1f3d] via-[#1d4ed8] to-[#93c5fd]",
+    accentText: "text-blue-700",
+    tags: ["POS", "QR Order", "ERP", "จอครัว"],
+    features: [
+      "ลูกค้าสั่งผ่าน QR เรียกพนักงาน ขอเช็กบิล ไม่ต้องติดตั้งแอป",
+      "ผังโต๊ะ POS รับชำระเงิน ใบเสร็จ และจอครัว/บาร์ (KDS) จับเวลาตามออเดอร์",
+      "คลังสินค้า ใบขอซื้อ อนุมัติ รับของ บัญชี HR รายงาน และ Audit Log ตามสิทธิ์",
+    ],
+  },
+  {
     slug: "erp",
     name: "LCS Enterprise ERP",
     category: "ระบบหลังบ้าน",

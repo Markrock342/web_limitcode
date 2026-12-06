@@ -60,6 +60,24 @@ export function DemoCard({ demo }: { demo: Demo }) {
     ? fill(ossKind.about, { name: demo.name })
     : demo.description;
 
+  /** a downloadable manual sits under the card, outside the card link (links cannot nest) */
+  const manualBar = demo.manual ? (
+    <a
+      href={demo.manual}
+      target="_blank"
+      rel="noopener"
+      data-track-event="file_download"
+      data-track-source="showcase"
+      data-track-item={demo.slug}
+      className="flex min-h-11 items-center justify-center gap-2 border border-t-0 border-slate-200 bg-slate-50 px-4 text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200"
+    >
+      {t.showcase.manual}
+      <span aria-hidden>↓</span>
+    </a>
+  ) : null;
+  const frameClass = demo.manual ? "flex h-full flex-col" : "h-full";
+  const linkClass = `${cardClass} ${demo.manual ? "flex-1" : "h-full"}`;
+
   const inner = (
     <>
       <div className="relative aspect-16/10 overflow-hidden bg-slate-100">
@@ -113,7 +131,7 @@ export function DemoCard({ demo }: { demo: Demo }) {
 
   if (isExternal) {
     return (
-      <CropFrame className="h-full">
+      <CropFrame className={frameClass}>
         <a
           href={href}
           target="_blank"
@@ -122,36 +140,39 @@ export function DemoCard({ demo }: { demo: Demo }) {
           data-track-source="showcase"
           data-track-item={demo.slug}
           data-track-kind="live"
-          className={`${cardClass} h-full`}
+          className={linkClass}
         >
           {inner}
         </a>
+        {manualBar}
       </CropFrame>
     );
   }
 
   if (isSitePath) {
     return (
-      <CropFrame className="h-full">
-        <a href={href} data-track-event="work_open" data-track-source="showcase" data-track-item={demo.slug} data-track-kind="demo" className={`${cardClass} h-full`}>
+      <CropFrame className={frameClass}>
+        <a href={href} data-track-event="work_open" data-track-source="showcase" data-track-item={demo.slug} data-track-kind="demo" className={linkClass}>
           {inner}
         </a>
+        {manualBar}
       </CropFrame>
     );
   }
 
   return (
-    <CropFrame className="h-full">
+    <CropFrame className={frameClass}>
       <Link
         href={href}
         data-track-event="work_open"
         data-track-source="showcase"
         data-track-item={demo.slug}
         data-track-kind={isOss ? "oss" : "demo"}
-        className={`${cardClass} h-full`}
+        className={linkClass}
       >
         {inner}
       </Link>
+      {manualBar}
     </CropFrame>
   );
 }

@@ -13,7 +13,7 @@ const LIVE_ORDER = ["sirikanchana", "nursego", "kindgo", "horasard"];
 const FEATURED_LIVE = LIVE_ORDER.map((slug) => CLIENT_WORK.find((item) => item.slug === slug)).filter(
   (item): item is Demo => Boolean(item),
 );
-const FEATURED_DEMOS = ["erp-ai", "court-booking", "field-crm"]
+const FEATURED_DEMOS = ["erp-ai", "restaurant-pos-erp", "court-booking"]
   .map((slug) => SYSTEM_DEMOS.find((item) => item.slug === slug))
   .filter((item): item is Demo => Boolean(item));
 
@@ -174,6 +174,7 @@ function DemoWorkCard({ demo, label, openLabel, alt }: { demo: Demo; label: stri
   return (
     <a
       href={demo.liveUrl ?? `/demo/${demo.slug}`}
+      {...(demo.liveUrl?.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       data-track-event="work_open"
       data-track-source="homepage_showcase"
       data-track-item={demo.slug}
