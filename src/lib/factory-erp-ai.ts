@@ -5,6 +5,8 @@ export const FACTORY_ERP_AI_PATH = "/services/factory-erp-ai";
 export const FACTORY_ERP_AI_DEMO = "/demo_erp_ai/";
 /** user manual of the demo (Thai, web-size PDF) */
 export const FACTORY_ERP_AI_MANUAL = "/docs/LCS_ERP_AI_User_Manual.pdf";
+/** manual of the auto-parts factory edition */
+export const FACTORY_ERP_AI_AUTO_MANUAL = "/docs/LCS_ERP_AI_Auto_Parts_User_Manual.pdf";
 export const FACTORY_ERP_AI_VIDEO = "/video/lcs-erp-ai-reels.mp4";
 export const FACTORY_ERP_AI_POSTER = "/video/lcs-erp-ai-reels.webp";
 
@@ -16,8 +18,9 @@ export const AI_MODELS = [
 ] as const;
 
 /** Live demos hosted outside this site; every one uses sample data and has its own demo sign-in. */
-export const LIVE_DEMOS: { slug: "lcs-erp-ai" | "88-outlet" | "siam-synergy" | "zeta-solar"; name: string; url: string; manual?: string }[] = [
+export const LIVE_DEMOS: { slug: "lcs-erp-ai" | "lcs-erp-auto" | "88-outlet" | "siam-synergy" | "zeta-solar"; name: string; url: string; manual?: string }[] = [
   { slug: "lcs-erp-ai", name: "LCS ERP + AI", url: "https://www.limitcode.shop/demo_erp_ai/", manual: FACTORY_ERP_AI_MANUAL },
+  { slug: "lcs-erp-auto", name: "LCS ERP + AI · โรงงานชิ้นส่วนยานยนต์", url: "https://factorypilot-demo.pages.dev/", manual: FACTORY_ERP_AI_AUTO_MANUAL },
   { slug: "88-outlet", name: "88 Outlet ERP", url: "https://lcs-88-outlet-demo.demo-agent-jum.workers.dev/" },
   { slug: "siam-synergy", name: "Siam Synergy Supply ERP", url: "https://erp-ice-demo.vercel.app/" },
   { slug: "zeta-solar", name: "ZETA Solar ERP", url: "https://zeta-solar-erp-demo.vercel.app/" },
@@ -102,6 +105,7 @@ const th = {
   demoShotAlt: "หน้าจอแดชบอร์ดจริงของ",
   demoDescs: [
     "ERP โรงงานพร้อม AI: ใบสั่งผลิต BOM ติดตามงานผลิต QC วัตถุดิบและบาร์โค้ด จัดซื้อ PR / PO และ AI สรุปรายงาน แจ้งเตือน ตอบคำถาม และช่วยร่างใบขอซื้อ",
+    "ฉบับโรงงานชิ้นส่วนยานยนต์: ห้องตัดสินใจก่อนรับคำสั่งซื้อ ใบสั่งผลิตงานปั๊ม เชื่อม พ่นสี ตรวจ QC และข้อร้องเรียนคุณภาพจากลูกค้า",
     "ระบบ ERP ที่เชื่อมงานทุกฝ่ายเข้าเป็นระบบเดียว",
     "ERP ธุรกิจอะไหล่เครื่องทำความเย็นและจัดจำหน่าย เชื่อมขาย สโตร์ บัญชี และการเงิน สแกนบาร์โค้ดตัดสต็อกได้ทันที",
     "ERP ธุรกิจโซลาร์เซลล์ รวมลูกค้า โอกาสขาย และโครงการ ทำ BOQ คำนวณต้นทุน และอนุมัติที่ตรวจย้อนหลังได้",
@@ -191,6 +195,7 @@ export const factoryErpAiCopy: Record<Locale, FactoryErpAiCopy> = {
     demoShotAlt: "Real dashboard screen of",
     demoDescs: [
       "Factory ERP with AI: work orders, BOM, production tracking, QC, materials with barcode, PR / PO purchasing, and AI that summarises reports, raises alerts, answers questions and drafts purchase requests.",
+      "Auto-parts factory edition: a decision room before accepting orders, work orders for stamping, welding and painting, QC, and customer quality complaints.",
       "An ERP that connects every department in one system.",
       "ERP for refrigeration spare parts and distribution: sales, store, accounting and finance, with barcode stock deduction in real time.",
       "ERP for a solar business: customers, opportunities and projects, BOQ with cost calculation and auditable approvals.",
@@ -275,6 +280,7 @@ export const factoryErpAiCopy: Record<Locale, FactoryErpAiCopy> = {
     demoShotAlt: "真实仪表板界面：",
     demoDescs: [
       "带 AI 的工厂 ERP：生产工单、BOM、生产跟踪、QC、原材料与条码、PR / PO 采购，AI 可汇总报告、发出提醒、回答问题并起草请购单。",
+      "汽车零部件工厂版：接单前决策室、冲压/焊接/喷涂生产工单、QC 及客户质量投诉。",
       "将各部门工作连接到一个系统中的 ERP。",
       "制冷配件与分销 ERP：连接销售、仓库、会计与财务，条码扫描实时扣减库存。",
       "太阳能业务 ERP：客户、销售机会与项目，BOQ 成本计算及可追溯的审批。",

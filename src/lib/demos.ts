@@ -26,6 +26,26 @@ export const SYSTEM_DEMOS: Demo[] = [
     ],
   },
   {
+    slug: "erp-ai-auto-parts",
+    name: "LCS ERP + AI · ชิ้นส่วนยานยนต์",
+    category: "ระบบหลังบ้าน",
+    icon: "dashboard",
+    tagline: "ERP + AI ฉบับโรงงานชิ้นส่วนยานยนต์",
+    description:
+      "เดโม ERP + AI สำหรับโรงงานงานปั๊ม งานเชื่อม พลาสติกฉีด งานกลึง และชิ้นส่วนยาง: ห้องตัดสินใจก่อนรับคำสั่งซื้อ ใบสั่งผลิตตาม BoM ตรวจ QC ข้อร้องเรียนคุณภาพจากลูกค้า วัตถุดิบ จัดซื้อ และการเงิน พร้อมคู่มือการใช้งาน PDF",
+    liveUrl: "https://factorypilot-demo.pages.dev/",
+    manual: "/docs/LCS_ERP_AI_Auto_Parts_User_Manual.pdf",
+    preview: "/showcase/demos/lcs-erp-auto.jpg",
+    swatch: "from-[#2f1f2c] via-[#714b67] to-[#c4a6bc]",
+    accentText: "text-[#5c3b54]",
+    tags: ["ERP", "AI", "โรงงาน", "ยานยนต์"],
+    features: [
+      "ห้องตัดสินใจ: รับคำสั่งซื้อได้ไหม ส่งได้วันไหน กำไรเท่าไร คำนวณจากวัตถุดิบและกำลังเครื่องจักร",
+      "ใบสั่งผลิตตามขั้นตอน ปั๊ม เชื่อม พ่นสี → QC → รับเข้าคลัง พร้อมบอร์ดงานผลิต",
+      "ข้อร้องเรียนคุณภาพจากลูกค้าพร้อมกำหนดแก้ไข และ AI ตอบคำถามจากข้อมูลโรงงาน",
+    ],
+  },
+  {
     slug: "restaurant-pos-erp",
     name: "LCS Restaurant POS + ERP",
     category: "ร้านอาหาร",

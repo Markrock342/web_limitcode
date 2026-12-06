@@ -7,12 +7,14 @@ import { Reveal } from "@/components/Reveal";
 import { AiFlowDiagram } from "@/components/ai/AiFlowDiagram";
 import { FactoryPricing } from "./FactoryPricing";
 import shotLcsErpAi from "../../../public/showcase/demos/lcs-erp-ai.jpg";
+import shotLcsErpAuto from "../../../public/showcase/demos/lcs-erp-auto.jpg";
 import shot88Outlet from "../../../public/showcase/demos/88-outlet.jpg";
 import shotSiamSynergy from "../../../public/showcase/demos/siam-synergy.jpg";
 import shotZetaSolar from "../../../public/showcase/demos/zeta-solar.jpg";
 
 const DEMO_SHOTS = {
   "lcs-erp-ai": shotLcsErpAi,
+  "lcs-erp-auto": shotLcsErpAuto,
   "88-outlet": shot88Outlet,
   "siam-synergy": shotSiamSynergy,
   "zeta-solar": shotZetaSolar,
