@@ -15,6 +15,7 @@ export const SYSTEM_DEMOS: Demo[] = [
     description:
       "เดโม ERP + AI ตัวเต็ม: ใบสั่งผลิต BOM ติดตามงานผลิต QC วัตถุดิบและบาร์โค้ด จัดซื้อ PR / PO ขาย คลัง บัญชี พร้อม AI สรุปรายงาน แจ้งเตือน ตอบคำถามจากข้อมูลในระบบ และช่วยร่างใบขอซื้อ",
     liveUrl: "/demo_erp_ai/",
+    manual: "/docs/LCS_ERP_AI_User_Manual.pdf",
     preview: "/showcase/demos/lcs-erp-ai.jpg",
     swatch: "from-[#2f1f2c] via-[#714b67] to-[#c4a6bc]",
     accentText: "text-[#5c3b54]",
