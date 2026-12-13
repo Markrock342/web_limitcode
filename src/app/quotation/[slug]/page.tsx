@@ -194,7 +194,7 @@ export default async function QuotationPage({ params }: { params: Promise<{ slug
         <div className="mx-auto flex max-w-[210mm] items-center justify-between gap-3 px-4 py-3">
           <div className="min-w-0">
             <Link href="/" className="text-xs font-semibold text-brand-600 hover:underline">
-              ← limitcode.shop
+              ← limitcodestudio.com
             </Link>
             <p className="truncate text-sm font-bold text-ink">
               ใบเสนอราคา {q.docNo}

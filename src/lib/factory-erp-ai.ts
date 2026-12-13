@@ -19,7 +19,7 @@ export const AI_MODELS = [
 
 /** Live demos hosted outside this site; every one uses sample data and has its own demo sign-in. */
 export const LIVE_DEMOS: { slug: "lcs-erp-ai" | "lcs-erp-auto" | "88-outlet" | "siam-synergy" | "zeta-solar"; name: string; url: string; manual?: string }[] = [
-  { slug: "lcs-erp-ai", name: "LCS ERP + AI", url: "https://www.limitcode.shop/demo_erp_ai/", manual: FACTORY_ERP_AI_MANUAL },
+  { slug: "lcs-erp-ai", name: "LCS ERP + AI", url: "https://www.limitcodestudio.com/demo_erp_ai/", manual: FACTORY_ERP_AI_MANUAL },
   { slug: "lcs-erp-auto", name: "LCS ERP + AI · โรงงานชิ้นส่วนยานยนต์", url: "https://factorypilot-demo.pages.dev/", manual: FACTORY_ERP_AI_AUTO_MANUAL },
   { slug: "88-outlet", name: "88 Outlet ERP", url: "https://lcs-88-outlet-demo.demo-agent-jum.workers.dev/" },
   { slug: "siam-synergy", name: "Siam Synergy Supply ERP", url: "https://erp-ice-demo.vercel.app/" },

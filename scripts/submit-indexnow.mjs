@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 
 // IndexNow uses a publicly hosted ownership file, not a password/API token.
 // Run after production deployment. Never submit demo/customer document URLs.
-const site = new URL("https://www.limitcode.shop");
+const site = new URL("https://www.limitcodestudio.com");
 const key = (await readFile(new URL("../public/indexnow.txt", import.meta.url), "utf8")).trim();
 if (!/^[a-zA-Z0-9-]{8,128}$/.test(key)) throw new Error("Invalid IndexNow ownership key");
 

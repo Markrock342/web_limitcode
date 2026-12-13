@@ -4,7 +4,7 @@ import { SYSTEM_DEMOS } from "./demos";
 
 /** Canonical origin: never fall back to an old deployment domain. */
 export const SITE_URL =
-  new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.limitcode.shop").origin;
+  new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.limitcodestudio.com").origin;
 
 export const SITE_NAME = "LIMIT CODE STUDIO";
 export const SITE_NAME_SHORT = "LIMIT CODE";

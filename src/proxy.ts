@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server";
 import { isLocale, LOCALE_COOKIE } from "@/lib/i18n/config";
 
 /**
- * ลิงก์เลือกภาษา เช่น https://www.limitcode.shop/?lang=en (ส่งให้ลูกค้าต่างประเทศ)
+ * ลิงก์เลือกภาษา เช่น https://www.limitcodestudio.com/?lang=en (ส่งให้ลูกค้าต่างประเทศ)
  * บันทึกภาษาลง cookie แล้ว redirect ไป URL เดิมที่ไม่มี ?lang — หน้าถัดไปจึงเป็นภาษานั้นต่อ
  */
 export function proxy(request: NextRequest) {

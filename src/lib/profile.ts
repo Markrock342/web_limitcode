@@ -17,8 +17,8 @@ export const CP_CONTACT = {
   salesEmail: CONTACT.salesEmail,
   lineId: LINE_ID,
   lineUrl: LINE_URL,
-  websiteDisplay: "www.limitcode.shop",
-  websiteHref: "https://www.limitcode.shop/",
+  websiteDisplay: "www.limitcodestudio.com",
+  websiteHref: "https://www.limitcodestudio.com/",
   pageFacebookHref: CONTACT.pageFacebookHref,
   pageFacebookLabel: CONTACT.pageFacebookName,
 };
@@ -163,7 +163,7 @@ export const CP_PROJECTS: CpProject[] = [
   {
     kind: "demo",
     name: "Interactive Demo Systems",
-    url: "https://www.limitcode.shop/showcase",
+    url: "https://www.limitcodestudio.com/showcase",
     category: "Prototype / Mockup",
     label: "Demo",
     desc: "เดโมกดลองได้ก่อนเริ่มงานจริง — ไม่เคลมเป็นงานลูกค้า",

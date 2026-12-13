@@ -14,7 +14,7 @@ export function QuotationIndexView() {
       <div className="mx-auto max-w-2xl">
         <div className="flex items-center justify-between gap-3">
           <Link href="/" className="text-xs font-semibold text-brand-600 hover:underline">
-            ← limitcode.shop
+            ← limitcodestudio.com
           </Link>
           <LanguageSwitcher size="compact" />
         </div>

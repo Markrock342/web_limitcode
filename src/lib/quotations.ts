@@ -66,7 +66,7 @@ export const QUOTATIONS: Quotation[] = [
     date: "19 กรกฎาคม 2569",
     validFor: "30 วัน",
     proposer: "Limit Code Studio (นาย สนธยา สายวรรณะ)",
-    contact: "โทร 084-265-2544 · LINE @026iaomj · www.limitcode.shop",
+    contact: "โทร 084-265-2544 · LINE @026iaomj · www.limitcodestudio.com",
     demoRef: "course-xi-bay.vercel.app",
     client: "คุณ Nichapa Chobchimpalee (บริษัท / ทีม)",
     channel: "Messenger",

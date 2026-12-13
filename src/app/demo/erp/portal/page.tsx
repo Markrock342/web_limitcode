@@ -309,7 +309,7 @@ export default function PortalPage() {
         </div>
 
         <p className="mt-10 text-center text-[11px] text-slate-400">
-          ERP Demo by LIMIT CODE STUDIO • www.limitcode.shop • LINE OA @026iaomj
+          ERP Demo by LIMIT CODE STUDIO • www.limitcodestudio.com • LINE OA @026iaomj
         </p>
       </main>
       <ToastViewport />
