@@ -13,9 +13,9 @@ export function Contact() {
   const phrases = [...t.contact.phrases];
 
   return (
-    <section id="contact" data-analytics-region="homepage_contact" className="scroll-mt-20 py-16 sm:py-20">
+    <section id="contact" data-analytics-region="homepage_contact" className="scroll-mt-20 bg-brand-700 py-16 text-white sm:py-24">
       <Container>
-        <div className="grid gap-10 overflow-hidden rounded-3xl bg-brand-700 px-6 py-10 text-white shadow-float sm:px-10 sm:py-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-14 lg:px-14 lg:py-14">
+        <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-16">
           <Reveal>
             <Badge tone="dark">{t.nav.contact}</Badge>
             <h2 className="mt-4 font-display text-[clamp(1.75rem,1.2rem+2vw,2.35rem)] font-bold leading-tight tracking-tight">
@@ -35,44 +35,42 @@ export function Contact() {
           </Reveal>
 
           <Reveal delay={120}>
-            <div className="overflow-hidden rounded-2xl bg-white text-ink shadow-float">
-              <div className="p-6">
+            <div className="border-t border-white/25 pt-6">
+              <div>
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex size-11 items-center justify-center rounded-xl bg-[#06C755] text-white">
-                    <LineGlyph className="size-6" />
-                  </span>
+                  <LineGlyph className="size-9 shrink-0 text-[#4ee38a]" />
                   <div>
-                    <p className="text-sm text-slate-500">{t.contact.channel}</p>
+                    <p className="text-sm text-white/70">{t.contact.channel}</p>
                     <p className="font-display text-2xl font-bold tracking-tight">{LINE_ID}</p>
                   </div>
                 </div>
-                <p className="mt-3 text-sm text-slate-500">{t.contact.vibe}</p>
+                <p className="mt-3 text-sm text-white/75">{t.contact.vibe}</p>
                 <LineButton className="mt-5 w-full" trackingSource="homepage_contact">
                   {t.contact.lineCta} {LINE_ID}
                 </LineButton>
-                <div className="mt-5 space-y-0.5 border-t border-line pt-4 text-sm">
-                  <a href={CONTACT.phoneHref} className="flex min-h-11 items-center gap-2.5 text-slate-700 hover:text-brand-700">
-                    <PhoneGlyph className="size-4 shrink-0 text-slate-400" />
+                <div className="mt-5 space-y-0.5 border-t border-white/20 pt-4 text-sm">
+                  <a href={CONTACT.phoneHref} className="flex min-h-11 items-center gap-2.5 text-white/90 hover:text-white">
+                    <PhoneGlyph className="size-4 shrink-0 text-white/60" />
                     {t.contact.call} {CONTACT.personThai} {CONTACT.phoneDisplay}
                   </a>
-                  <a href={CONTACT.emailHref} className="flex min-h-11 items-center gap-2.5 break-all text-slate-700 hover:text-brand-700">
-                    <EmailGlyph className="size-4 shrink-0 text-slate-400" />
+                  <a href={CONTACT.emailHref} className="flex min-h-11 items-center gap-2.5 break-all text-white/90 hover:text-white">
+                    <EmailGlyph className="size-4 shrink-0 text-white/60" />
                     {CONTACT.email}
                   </a>
-                  <a href={CONTACT.salesEmailHref} className="flex min-h-11 items-center gap-2.5 break-all text-slate-700 hover:text-brand-700">
-                    <EmailGlyph className="size-4 shrink-0 text-slate-400" />
+                  <a href={CONTACT.salesEmailHref} className="flex min-h-11 items-center gap-2.5 break-all text-white/90 hover:text-white">
+                    <EmailGlyph className="size-4 shrink-0 text-white/60" />
                     {CONTACT.salesEmail}
                   </a>
                   <a
                     href={CONTACT.pageFacebookHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-11 items-center gap-2.5 text-slate-700 hover:text-brand-700"
+                    className="flex min-h-11 items-center gap-2.5 text-white/90 hover:text-white"
                   >
-                    <FacebookGlyph className="size-4 shrink-0 text-slate-400" />
+                    <FacebookGlyph className="size-4 shrink-0 text-white/60" />
                     {CONTACT.pageFacebookName}
                   </a>
-                  <Link href="/contact" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand-700 hover:underline">
+                  <Link href="/contact" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
                     {t.contact.console}
                   </Link>
                 </div>

@@ -48,12 +48,11 @@ export function Badge({
   );
 }
 
-/** White surface card with soft elevation. */
+/** Open content block: a hairline rule on top, no box, no fill, no shadow. */
 export function Card({
   children,
   className = "",
   as = "div",
-  interactive = false,
   labelledBy,
 }: {
   children: React.ReactNode;
@@ -64,10 +63,7 @@ export function Card({
 }) {
   const Tag = as;
   return (
-    <Tag
-      aria-labelledby={labelledBy}
-      className={`relative rounded-2xl border border-line bg-white shadow-card ${interactive ? "card-lift hover:border-brand-200" : ""} ${className}`}
-    >
+    <Tag aria-labelledby={labelledBy} className={`relative border-t border-ink/15 pt-6 ${className}`}>
       {children}
     </Tag>
   );

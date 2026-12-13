@@ -491,3 +491,177 @@ html[data-promo] {
   --header-h: 6.25rem;
   scroll-padding-top: 2.25rem;
 }
+
+/* ── 3D ERP ring (hero) — drag / keys turn real demo screens round a vertical axis ── */
+.erp-ring-wrap {
+  --w: clamp(230px, 62vw, 540px);
+  --r: calc(var(--w) * 1.32);
+}
+.erp-ring-stage {
+  position: relative;
+  height: calc(var(--w) * 0.78 + 4.5rem);
+  perspective: 1500px;
+  perspective-origin: 50% 28%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+.erp-ring-stage:active { cursor: grabbing; }
+.erp-ring-stage:focus-visible .erp-screen[data-front] {
+  outline: 2px solid var(--color-brand-400);
+  outline-offset: 4px;
+}
+.erp-ring {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--r) * -1)) rotateX(-7deg) rotateY(var(--ring-angle, 0deg));
+}
+.erp-screen {
+  --facing: 1;
+  position: absolute;
+  left: 50%;
+  top: 2.25rem;
+  width: var(--w);
+  margin-left: calc(var(--w) / -2);
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  transform: rotateY(calc(var(--i) * var(--step))) translateZ(var(--r));
+  box-shadow:
+    0 2px 4px rgba(8, 16, 38, 0.08),
+    0 40px 70px -30px rgba(11, 47, 99, 0.55);
+  /* screens turned away fade out instead of showing a mirrored back */
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  filter: brightness(calc(0.78 + max(var(--facing), 0) * 0.22));
+  opacity: clamp(0, calc(var(--facing) * 1.6 - 0.05), 1);
+  -webkit-user-drag: none;
+}
+.erp-screen:not([data-front]) { pointer-events: none; }
+.erp-screen-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  background: #0c1a3a;
+  color: rgba(255, 255, 255, 0.78);
+}
+.erp-screen-bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+}
+.erp-screen-bar i:first-child { background: #3f97fb; }
+.erp-screen-bar[data-kind="live"] i:first-child { background: #34d399; }
+.erp-screen-bar b {
+  margin-left: 8px;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.erp-screen-shot {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  background: #e8eef7;
+}
+.erp-ring-floor {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(92%, 980px);
+  height: 3.5rem;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(11, 97, 214, 0.28), transparent);
+  pointer-events: none;
+}
+.erp-ring-btn {
+  display: inline-flex;
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: #fff;
+  transition: background-color 0.25s var(--ease-out-quart), transform 0.25s var(--ease-out-quart);
+}
+.erp-ring-btn:hover { background: var(--color-brand-600); }
+.erp-ring-btn:active { transform: scale(0.94); }
+.erp-ring-btn:focus-visible {
+  outline: 3px solid var(--color-brand-400);
+  outline-offset: 3px;
+}
+
+/* Screenshot frame: the image is the object — a rounded screen with real depth, no box around it */
+.shot-frame {
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e8eef7;
+  box-shadow:
+    0 1px 2px rgba(8, 16, 38, 0.06),
+    0 22px 44px -22px rgba(11, 47, 99, 0.45);
+  transition: box-shadow 0.5s var(--ease-out-quart), transform 0.5s var(--ease-out-quart);
+}
+.group:hover .shot-frame {
+  transform: translateY(-4px);
+  box-shadow:
+    0 2px 4px rgba(8, 16, 38, 0.06),
+    0 34px 60px -26px rgba(11, 47, 99, 0.55);
+}
+.group:focus-visible .shot-frame {
+  outline: 3px solid var(--color-brand-500);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot-frame, .group:hover .shot-frame { transition: none; transform: none; }
+}
+
+/* Process track — a single brand rail threads the numbered nodes */
+.process-track::before {
+  content: "";
+  position: absolute;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  left: calc(3.25rem / 2 - 1px);
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, var(--color-brand-600), var(--color-brand-300) 70%, rgba(116, 182, 255, 0.25));
+}
+@media (min-width: 640px) {
+  .process-track::before { left: calc(4.5rem / 2 - 1px); top: 2.25rem; bottom: 2.25rem; }
+}
+.process-node {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  width: 3.25rem;
+  height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 6px var(--color-canvas), 0 14px 28px -12px rgba(10, 20, 48, 0.55);
+  transition: background-color 0.35s var(--ease-out-quart), transform 0.35s var(--ease-out-quart);
+}
+@media (min-width: 640px) {
+  .process-node { width: 4.5rem; height: 4.5rem; font-size: 1.6rem; box-shadow: 0 0 0 8px var(--color-canvas), 0 18px 34px -14px rgba(10, 20, 48, 0.55); }
+}
+.process-track li:first-child .process-node { background: var(--color-brand-600); }
+@media (hover: hover) {
+  .process-track li:hover .process-node { background: var(--color-brand-600); transform: scale(1.05); }
+}

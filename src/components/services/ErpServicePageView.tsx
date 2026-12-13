@@ -50,11 +50,11 @@ export function ErpServicePageView() {
           data-track-event="work_open"
           data-track-source="erp-service-ai-callout"
           data-track-label={factoryErpAiCopy[locale].spotlightCta}
-          className="group flex flex-col gap-3 rounded-2xl border border-orange-200 bg-gradient-to-r from-orange-50 via-white to-brand-50 p-5 transition hover:border-orange-300 hover:shadow-md sm:flex-row sm:items-center sm:justify-between sm:p-6"
+          className="group flex flex-col gap-3 border-y border-ink/15 py-6 transition-colors sm:flex-row sm:items-center sm:justify-between"
         >
           <span>
             <span className="inline-flex rounded-full bg-orange-500 px-2.5 py-0.5 text-xs font-bold text-white">{factoryErpAiCopy[locale].newBadge}</span>
-            <span className="mt-2 block font-display text-lg font-bold text-ink">{factoryErpAiCopy[locale].spotlightTitle}</span>
+            <span className="mt-2 block font-display text-lg font-bold text-ink transition-colors group-hover:text-brand-700">{factoryErpAiCopy[locale].spotlightTitle}</span>
           </span>
           <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-brand-700">{factoryErpAiCopy[locale].spotlightCta} <span aria-hidden className="transition group-hover:translate-x-0.5">→</span></span>
         </Link>

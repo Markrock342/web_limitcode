@@ -29,7 +29,7 @@ export function ErpBuyerResources() {
         <div><h3 className="font-display text-xl font-bold text-ink">{copy.costsTitle}</h3><ul className="mt-4 list-disc space-y-3 pl-5 text-slate-600">{copy.costs.map((item) => <li key={item}>{item}</li>)}</ul><p className="mt-4 text-sm leading-relaxed text-slate-500">{copy.note}</p></div>
         <div><h3 className="font-display text-xl font-bold text-ink">{copy.checklistTitle}</h3><p className="mt-4 leading-relaxed text-slate-600">{copy.checklistBody}</p><a href={ERP_CHECKLIST_PATH} download className="mt-5 inline-flex min-h-11 items-center font-semibold text-brand-700 underline underline-offset-4">{copy.download} ↓</a><p className="mt-3 text-sm leading-relaxed text-slate-500">{copy.privacy}</p></div>
       </div>
-      <div className="mt-10 border border-brand-100 bg-brand-50/60 p-5 sm:p-7">
+      <div className="mt-10 border-t border-ink/15 pt-8">
         <h3 className="font-display text-xl font-bold text-ink">{copy.guideTitle}</h3><p className="mt-3 max-w-3xl leading-relaxed text-slate-600">{copy.guideBody}</p><Link href={ERP_GUIDE_PATH} className="mt-4 inline-flex min-h-11 items-center font-semibold text-brand-700 underline underline-offset-4">{copy.guideLink} →</Link>
       </div>
     </section>

@@ -136,7 +136,7 @@ export function FactoryErpAiPageView() {
               </Reveal>
             ))}
           </ol>
-          <Reveal className="mt-14 max-w-3xl border-l-2 border-brand-500 pl-5">
+          <Reveal className="mt-14 max-w-3xl">
             <h3 className="font-semibold text-ink">{copy.modelsTitle}</h3>
             <p className="mt-2 leading-relaxed text-slate-600">{copy.modelsLead}</p>
           </Reveal>

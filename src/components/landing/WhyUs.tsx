@@ -19,17 +19,17 @@ export function WhyUs() {
           </div>
         </Reveal>
 
-        <ul className="grid gap-4 sm:grid-cols-2 sm:[&>li:last-child:nth-child(odd)]:col-span-2">
+        <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
           {WHY.map((w, i) => {
             const copy = t.why.items[w.id];
             return (
               <Reveal as="li" key={w.id} delay={(i % 2) * 60}>
-                <Card interactive className="h-full p-6">
-                  <span className="inline-flex size-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
-                    <Icon name={w.icon} className="size-5" />
-                  </span>
-                  <h3 className="mt-4 font-display text-base font-bold text-ink">{copy.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{copy.desc}</p>
+                <Card className="h-full">
+                  <h3 className="flex items-center gap-3 font-display text-lg font-bold text-ink">
+                    <Icon name={w.icon} className="size-5 shrink-0 text-brand-600" />
+                    {copy.title}
+                  </h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{copy.desc}</p>
                 </Card>
               </Reveal>
             );

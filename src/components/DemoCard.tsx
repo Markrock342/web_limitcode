@@ -5,11 +5,9 @@ import Image from "next/image";
 import type { Demo } from "@/lib/demos";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { fill } from "@/lib/i18n/format";
-import { CropFrame } from "./ui";
 import { Icon } from "./Icon";
 
-const cardClass =
-  "group flex h-full flex-col border border-slate-200 bg-white transition-colors hover:border-brand-300";
+const itemClass = "group flex h-full flex-col focus:outline-none";
 
 function OssCover({
   demo,
@@ -69,18 +67,18 @@ export function DemoCard({ demo }: { demo: Demo }) {
       data-track-event="file_download"
       data-track-source="showcase"
       data-track-item={demo.slug}
-      className="flex min-h-11 items-center justify-center gap-2 border border-t-0 border-slate-200 bg-slate-50 px-4 text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200"
+      className="mt-1 inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ink underline decoration-brand-300 underline-offset-4 transition-colors hover:text-brand-700"
     >
       {t.showcase.manual}
       <span aria-hidden>↓</span>
     </a>
   ) : null;
   const frameClass = demo.manual ? "flex h-full flex-col" : "h-full";
-  const linkClass = `${cardClass} ${demo.manual ? "flex-1" : "h-full"}`;
+  const linkClass = `${itemClass} ${demo.manual ? "flex-1" : "h-full"}`;
 
   const inner = (
     <>
-      <div className="relative aspect-16/10 overflow-hidden bg-slate-100">
+      <div className="shot-frame relative aspect-16/10">
         {isOss ? (
           <OssCover demo={demo} tagline={tagline} previewAlt={t.showcase.previewAlt} />
         ) : (
@@ -92,46 +90,37 @@ export function DemoCard({ demo }: { demo: Demo }) {
             className="object-cover object-top transition-transform duration-500 ease-out-quart group-hover:scale-[1.03]"
           />
         )}
-        <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 border border-white/70 bg-white/92 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-700 backdrop-blur">
+        <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-slate-700 shadow-sm">
           <Icon name={demo.icon} className="size-3.5" />
           {badge}
         </span>
-        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 bg-ink/88 px-2.5 py-1.5 text-xs font-semibold text-white opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
+        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-ink px-3 py-1.5 text-xs font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100">
           {ctaLabel}
           <Icon name="arrow" className="size-3.5" />
         </span>
         {isOss ? (
-          <span className="absolute right-3 top-3 bg-slate-900 px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-white">
+          <span className="absolute right-3 top-3 rounded-full bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white">
             {t.showcase.ossBadge}
           </span>
         ) : isExternal ? (
-          <span className="absolute right-3 top-3 bg-emerald-600 px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-white">
+          <span className="absolute right-3 top-3 rounded-full bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white">
             Live
           </span>
         ) : null}
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col pt-5">
         <h3 className="font-display text-lg font-bold text-ink">{demo.name}</h3>
         <p className={`mt-0.5 text-sm font-medium ${demo.accentText}`}>{tagline}</p>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{description}</p>
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {demo.tags.map((tag) => (
-            <span
-              key={tag}
-              className="border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-600"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
+        <p className="mt-3 text-xs font-medium text-slate-500">{demo.tags.join(" · ")}</p>
       </div>
     </>
   );
 
   if (isExternal) {
     return (
-      <CropFrame className={frameClass}>
+      <div className={frameClass}>
         <a
           href={href}
           target="_blank"
@@ -145,23 +134,23 @@ export function DemoCard({ demo }: { demo: Demo }) {
           {inner}
         </a>
         {manualBar}
-      </CropFrame>
+      </div>
     );
   }
 
   if (isSitePath) {
     return (
-      <CropFrame className={frameClass}>
+      <div className={frameClass}>
         <a href={href} data-track-event="work_open" data-track-source="showcase" data-track-item={demo.slug} data-track-kind="demo" className={linkClass}>
           {inner}
         </a>
         {manualBar}
-      </CropFrame>
+      </div>
     );
   }
 
   return (
-    <CropFrame className={frameClass}>
+    <div className={frameClass}>
       <Link
         href={href}
         data-track-event="work_open"
@@ -173,6 +162,6 @@ export function DemoCard({ demo }: { demo: Demo }) {
         {inner}
       </Link>
       {manualBar}
-    </CropFrame>
+    </div>
   );
 }

@@ -41,8 +41,8 @@ export function Pricing() {
         </Reveal>
 
         <Reveal className="mt-12">
-          <div className="overflow-hidden rounded-3xl border border-white/12 bg-white/[0.05] shadow-[0_40px_120px_-40px_rgba(124,58,237,0.65)] backdrop-blur-xl">
-            <div className="hidden grid-cols-[1.15fr_1.35fr_0.9fr] gap-8 border-b border-white/10 px-8 py-4 text-xs font-semibold text-white/50 lg:grid">
+          <div className="border-y border-white/20">
+            <div className="hidden grid-cols-[1.15fr_1.35fr_0.9fr] gap-8 border-b border-white/10 py-4 text-xs font-semibold text-white/50 lg:grid">
               <span>{t.pricing.columns.scope}</span>
               <span>{t.pricing.includes}</span>
               <span className="text-right">{t.pricing.estimate}</span>
@@ -55,17 +55,11 @@ export function Pricing() {
               return (
                 <article
                   key={plan.id}
-                  className={`relative grid gap-6 border-b border-white/10 px-6 py-7 sm:px-8 lg:grid-cols-[1.15fr_1.35fr_0.9fr] lg:gap-8 ${
-                    featured ? "bg-gradient-to-r from-violet-500/20 via-violet-500/10 to-transparent" : ""
-                  }`}
+                  className="relative grid gap-6 border-b border-white/10 py-8 lg:grid-cols-[1.15fr_1.35fr_0.9fr] lg:gap-8"
                 >
-                  {featured ? <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-violet-400 to-sky-400" /> : null}
-
                   <div>
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className="inline-flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-brand-500 text-white shadow-[0_8px_24px_-6px_rgba(139,92,246,0.8)]">
-                        <Icon name={plan.icon} className="size-5" />
-                      </span>
+                      <Icon name={plan.icon} className="size-6 text-violet-300" />
                       <h3 className="font-display text-xl font-bold">{copy.title}</h3>
                       {featured ? (
                         <span className="rounded-full bg-violet-400/20 px-2.5 py-1 text-[11px] font-semibold text-violet-200 ring-1 ring-violet-300/40">
@@ -90,7 +84,7 @@ export function Pricing() {
 
                   <div className="lg:text-right">
                     <p className="text-xs font-medium text-white/50 lg:hidden">{t.pricing.estimate}</p>
-                    <p className="mt-1 bg-gradient-to-r from-violet-200 via-fuchsia-200 to-sky-200 bg-clip-text whitespace-nowrap font-display text-[1.75rem] font-extrabold leading-tight tracking-tight text-transparent lg:mt-0 lg:text-[1.45rem] xl:text-[1.6rem]">
+                    <p className="mt-1 whitespace-nowrap font-display text-[1.75rem] font-extrabold leading-tight tracking-tight text-white lg:mt-0 lg:text-[1.45rem] xl:text-[1.6rem]">
                       {copy.range}
                     </p>
                     <p className="mt-1 text-xs text-white/50">{t.pricing.currency}</p>
@@ -99,16 +93,16 @@ export function Pricing() {
               );
             })}
 
-            <div className="grid gap-6 px-6 py-7 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
+            <div className="grid gap-6 py-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
               <div>
                 <p className="text-sm font-semibold">{t.pricing.scopeNoteLabel}</p>
                 <p className="mt-2 text-sm leading-relaxed text-white/65">{t.pricing.scopeNote}</p>
               </div>
               <div>
                 <p className="font-display text-base font-bold">{t.pricing.prepareTitle}</p>
-                <ul className="mt-3 flex flex-wrap gap-2">
+                <ul className="mt-3 flex flex-wrap gap-x-2 gap-y-1">
                   {t.pricing.prepare.map((item) => (
-                    <li key={item} className="rounded-md border border-white/15 bg-white/[0.06] px-2.5 py-1 text-xs font-medium text-white/85">
+                    <li key={item} className="text-sm font-medium text-white/85 after:ml-2 after:text-white/35 after:content-['·'] last:after:content-none">
                       {item}
                     </li>
                   ))}

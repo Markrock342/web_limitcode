@@ -2,38 +2,42 @@
 
 import { PROCESS } from "@/lib/site";
 import { useLocale } from "@/components/i18n/LocaleProvider";
-import { Card, Container, SectionHeading } from "@/components/ui";
+import { Container, SectionHeading } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 
+/** Process as one vertical track: a brand rail runs through every step, the step's own words carry the row. */
 export function Process() {
   const { t } = useLocale();
 
   return (
-    <section id="process" className="scroll-mt-20 py-16 sm:py-20">
-      <Container>
-        <Reveal>
+    <section id="process" className="scroll-mt-20 py-16 sm:py-24">
+      <Container className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+        <Reveal className="lg:sticky lg:top-[calc(var(--header-h)+2.5rem)] lg:self-start">
           <SectionHeading tag={t.process.tag} title={t.process.title} body={t.process.body} />
         </Reveal>
 
-        <Reveal className="mt-12">
-          <Card className="relative px-6 py-8 sm:px-8 lg:px-10 lg:py-10">
-            <span aria-hidden className="absolute left-14 right-14 top-[3.75rem] hidden h-px bg-line lg:block" />
-            <ol className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
-              {PROCESS.map((p) => {
-                const copy = t.process.items[p.step as keyof typeof t.process.items];
-                return (
-                  <li key={p.step}>
-                    <span className="inline-flex size-10 items-center justify-center rounded-full bg-brand-600 text-sm font-bold tabular-nums text-white ring-4 ring-white">
-                      {Number(p.step)}
-                    </span>
-                    <h3 className="mt-4 font-display text-base font-bold text-ink">{copy.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{copy.desc}</p>
-                  </li>
-                );
-              })}
-            </ol>
-          </Card>
-        </Reveal>
+        <ol className="process-track relative">
+          {PROCESS.map((p, i) => {
+            const copy = t.process.items[p.step as keyof typeof t.process.items];
+            const last = i === PROCESS.length - 1;
+            return (
+              <Reveal
+                as="li"
+                key={p.step}
+                delay={i * 70}
+                className={`relative grid grid-cols-[3.25rem_1fr] gap-x-5 sm:grid-cols-[4.5rem_1fr] sm:gap-x-8 ${last ? "" : "pb-10 sm:pb-12"}`}
+              >
+                <span aria-hidden className="process-node">
+                  {Number(p.step)}
+                </span>
+                <div className="pt-1.5 sm:pt-3">
+                  <h3 className="text-balance font-display text-xl font-bold leading-snug text-ink sm:text-2xl">{copy.title}</h3>
+                  <p className="mt-2 max-w-xl text-pretty text-[15px] leading-relaxed text-slate-600 sm:text-base">{copy.desc}</p>
+                </div>
+              </Reveal>
+            );
+          })}
+        </ol>
       </Container>
     </section>
   );

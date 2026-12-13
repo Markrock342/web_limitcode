@@ -40,7 +40,7 @@ export function FactoryPricing() {
       </Reveal>
 
       {/* Package overview */}
-      <ol className="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 pt-3 sm:mx-0 sm:px-0 xl:-mx-14 xl:grid xl:grid-cols-5 xl:overflow-visible xl:pb-0">
+      <ol className="-mx-5 mt-10 flex snap-x snap-mandatory gap-8 overflow-x-auto px-5 pb-4 pt-3 sm:mx-0 sm:px-0 xl:-mx-14 xl:grid xl:grid-cols-5 xl:overflow-visible xl:pb-0">
         {PACKAGE_IDS.map((id, index) => {
           const pkg = copy.packages[id];
           const featured = id === RECOMMENDED;
@@ -49,35 +49,33 @@ export function FactoryPricing() {
               as="li"
               key={id}
               delay={index * 70}
-              className={`relative flex w-[78%] shrink-0 snap-start flex-col rounded-2xl p-5 sm:w-[46%] lg:w-[31%] xl:w-auto ${
-                featured
-                  ? "bg-gradient-to-b from-brand-700 to-brand-600 text-white shadow-[0_24px_50px_-24px_rgba(29,91,216,0.8)]"
-                  : "border border-slate-200 bg-white"
+              className={`relative flex w-[78%] shrink-0 snap-start flex-col border-t-2 pt-6 sm:w-[46%] lg:w-[31%] xl:w-auto ${
+                featured ? "border-brand-600" : "border-ink/15"
               }`}
             >
               {featured && (
-                <span className="absolute -top-3 left-5 rounded-full bg-orange-500 px-3 py-1 text-[11px] font-bold text-white shadow-sm">
+                <span className="mb-2 self-start rounded-full bg-brand-600 px-3 py-1 text-[11px] font-bold text-white">
                   {copy.recommended}
                 </span>
               )}
-              <h3 className={`font-display text-lg font-bold ${featured ? "text-white" : "text-ink"}`}>{pkg.name}</h3>
-              <p className={`mt-1 min-h-10 text-sm leading-snug ${featured ? "text-white/80" : "text-slate-500"}`}>{pkg.tagline}</p>
+              <h3 className={`font-display text-lg font-bold text-ink`}>{pkg.name}</h3>
+              <p className={`mt-1 min-h-10 text-sm leading-snug text-slate-500`}>{pkg.tagline}</p>
               <p className="mt-4">
-                <span className={`block text-xs ${featured ? "text-white/70" : "text-slate-500"}`}>{copy.from}</span>
-                <span className="font-display text-[1.7rem] font-bold leading-none tracking-tight">{priceLabel(id, locale)}</span>
-                <span className={`ml-1.5 text-sm ${featured ? "text-white/80" : "text-slate-500"}`}>{copy.currency}</span>
+                <span className={`block text-xs text-slate-500`}>{copy.from}</span>
+                <span className={`font-display text-[1.7rem] font-bold leading-none tracking-tight ${featured ? "text-brand-700" : "text-ink"}`}>{priceLabel(id, locale)}</span>
+                <span className={`ml-1.5 text-sm text-slate-500`}>{copy.currency}</span>
               </p>
-              <dl className={`mt-4 grid grid-cols-2 gap-3 border-t pt-4 text-xs ${featured ? "border-white/20 text-white/70" : "border-slate-100 text-slate-500"}`}>
-                <div><dt>{copy.usersLabel}</dt><dd className={`mt-0.5 text-sm font-semibold ${featured ? "text-white" : "text-ink"}`}>{pkg.users}</dd></div>
-                <div><dt>{copy.timelineShort}</dt><dd className={`mt-0.5 text-sm font-semibold ${featured ? "text-white" : "text-ink"}`}>{pkg.timeline}</dd></div>
+              <dl className={`mt-4 grid grid-cols-2 gap-3 border-t pt-4 text-xs border-ink/10 text-slate-500`}>
+                <div><dt>{copy.usersLabel}</dt><dd className={`mt-0.5 text-sm font-semibold text-ink`}>{pkg.users}</dd></div>
+                <div><dt>{copy.timelineShort}</dt><dd className={`mt-0.5 text-sm font-semibold text-ink`}>{pkg.timeline}</dd></div>
               </dl>
               <ul className="mt-4 flex-1 space-y-2 text-sm">
                 {pkg.highlights.map((h) => (
                   <li key={h} className="flex gap-2">
-                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden className={`mt-0.5 size-4 shrink-0 ${featured ? "text-orange-300" : "text-brand-600"}`}>
+                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden className={`mt-0.5 size-4 shrink-0 text-brand-600`}>
                       <path fillRule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.5 7.5a1 1 0 0 1-1.4 0L3.3 9.7a1 1 0 1 1 1.4-1.4l3.8 3.8 6.8-6.8a1 1 0 0 1 1.4 0Z" clipRule="evenodd" />
                     </svg>
-                    <span className={featured ? "text-white" : "text-slate-700"}>{h}</span>
+                    <span className="text-slate-700">{h}</span>
                   </li>
                 ))}
               </ul>

@@ -23,12 +23,9 @@ export function PressCoverage() {
   }).format(new Date(PRESS_FEATURE.publishedAt));
 
   return (
-    <section id="news" aria-labelledby="news-heading" className="scroll-mt-28 py-12 sm:py-16">
+    <section id="news" aria-labelledby="news-heading" className="relative scroll-mt-28 overflow-hidden bg-[#0b0a24] text-white">
       <Container>
-        <article
-          aria-labelledby="press-feature-heading"
-          className="relative overflow-hidden rounded-[2rem] bg-[#0b0a24] text-white shadow-[0_50px_120px_-50px_rgba(124,58,237,0.7)]"
-        >
+        <article aria-labelledby="press-feature-heading" className="relative">
           {/* Aura — drifting violet / blue / fuchsia light */}
           <div aria-hidden className="pointer-events-none absolute inset-0">
             <div className="absolute -left-32 -top-32 size-[30rem] animate-aurora rounded-full bg-violet-600/45 blur-[110px]" />
@@ -36,7 +33,7 @@ export function PressCoverage() {
             <div className="absolute -bottom-40 left-1/4 size-[28rem] animate-aurora rounded-full bg-fuchsia-600/30 blur-[120px] [animation-delay:-12s]" />
           </div>
 
-          <div className="relative grid items-center gap-10 p-6 sm:p-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14 lg:p-14">
+          <div className="relative grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14">
             <Reveal variant="scale">
               <figure className="relative">
                 <div aria-hidden className="aura-ring absolute inset-[-12%] rounded-full opacity-80" />
