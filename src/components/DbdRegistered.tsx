@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useState, useSyncExternalStore } from "react";
-import { useLocale } from "@/components/i18n/LocaleProvider";
 
 // DBD requires the supplied markup to remain unchanged. This is static,
 // reviewed HTML from the approval email, never user-provided runtime input.
@@ -19,7 +18,6 @@ const serverSnapshot = () => false;
 const DBD_PROFILE_URL = "https://dbdregistered.dbd.go.th/api/public/shopinfo?param=6C25347AAAB4768EC0553C228C819831880F06364562B11E01A6320E3CE83443";
 
 export function DbdRegistered() {
-  const { locale } = useLocale();
   const approved = useSyncExternalStore(subscribe, isApprovedDomain, serverSnapshot);
   const [remoteLoaded, setRemoteLoaded] = useState(false);
 
@@ -29,7 +27,7 @@ export function DbdRegistered() {
     <div
       role="group"
       aria-label="DBD Registered — Limitcode Studio"
-      className="mt-6 w-80 max-w-full [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-offset-4 [&_a]:focus-visible:outline-brand-600 [&_img]:block [&_img]:h-auto [&_img]:max-w-full"
+      className="mt-5 w-36 max-w-full [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-offset-4 [&_a]:focus-visible:outline-brand-600 [&_img]:block [&_img]:h-auto [&_img]:max-w-full"
     >
       <div className="aspect-[324/154]">
         {/* Keep DBD's original embed intact. Its server can redirect image
@@ -53,18 +51,6 @@ export function DbdRegistered() {
           </a>
         )}
       </div>
-      <a
-        href={DBD_PROFILE_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-2 inline-block text-xs font-medium text-brand-700 underline underline-offset-4"
-      >
-        {locale === "th"
-          ? "ตรวจสอบ DBD Registered"
-          : locale === "en"
-            ? "Verify DBD Registered"
-            : "查看 DBD 注册资料"}
-      </a>
     </div>
   );
 }
