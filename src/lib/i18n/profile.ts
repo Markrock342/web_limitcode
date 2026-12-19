@@ -90,7 +90,6 @@ const en = {
       Sirikanchana:
         "Online badminton court booking — multi-court slots, PromptPay, slip review, admin assignment, LINE",
       NurseGo: "A platform for nursing and healthcare staff work",
-      KindGo: "A daily-life services platform matching customers with providers across categories",
       Horasard: "AI astrology from a birth chart, topic chat, Free / Pro plans",
       "Marketimes Asia": "Online media and content site for Marketimes Asia",
       สมบัติทัวร์: "A transport-sector project for Sombat Tour",
@@ -194,7 +193,6 @@ const zh = {
     const desc: Record<string, string> = {
       Sirikanchana: "羽毛球馆线上订场：多片场、PromptPay、审单、后台排场、LINE",
       NurseGo: "护理和医疗人员接活的平台",
-      KindGo: "日常生活服务平台，把客人和多品类服务方接上",
       Horasard: "按生日算盘的 AI 占星，按主题聊，带 Free / Pro",
       "Marketimes Asia": "Marketimes Asia 的线上媒体站",
       สมบัติทัวร์: "给 สมบัติทัวร์ 做的运输方向项目",

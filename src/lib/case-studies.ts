@@ -3,7 +3,7 @@ import type { Locale } from "./i18n/config";
 export const CASE_STUDIES_PATH = "/case-studies";
 export const CASE_STUDY_DATE = "2026-11-03";
 // A light registry for homepage links; keep full article copy out of that bundle.
-export const CASE_STUDY_SLUGS = ["sirikanchana", "nursego", "kindgo", "horasard"] as const;
+export const CASE_STUDY_SLUGS = ["sirikanchana", "nursego", "horasard"] as const;
 
 type CaseCopy = {
   title: string;
@@ -94,41 +94,6 @@ export const CASE_STUDIES: CaseStudy[] = [
         outcome: "公开页面展示用户路径与下载入口，不涉及会员或患者记录。",
         erp: "这种用户分工思路可用于 ERP 的销售、采购和仓库角色设计。",
         caption: "作品集中公开的服务及应用介绍，不是健康或会员隐私记录。",
-      },
-    },
-  },
-  {
-    slug: "kindgo", name: "KindGo", url: "https://kindgo.app/", image: "/showcase/kindgo.jpg",
-    copy: {
-      th: {
-        title: "KindGo: เว็บรวมบริการและเส้นทางจองตามพื้นที่",
-        intro: "จัดหมวดบริการในชีวิตประจำวันให้เลือกตามพื้นที่ ประเภทงาน และวันเวลา พร้อมทางเข้าสำหรับผู้ให้บริการ",
-        need: "บริการต่างชนิดต้องมีข้อมูลให้ลูกค้าเลือกและเส้นทางเริ่มจองที่สอดคล้องกัน โดยผู้ให้บริการมีทางเข้าของตัวเอง",
-        solution: ["หมวดบริการบ้าน ซ่อม ทำความสะอาด และเดินทาง", "แบบฟอร์มเริ่มต้นจากพื้นที่ บริการ และวันเวลา", "หน้าตรวจพื้นที่บริการและสมัครเป็นผู้ให้บริการ"],
-        flow: ["ระบุพื้นที่", "เลือกบริการและวันเวลา", "เข้าสู่ขั้นตอนจอง"],
-        outcome: "เว็บไซต์บริการเปิดออนไลน์แล้ว ส่วนหน้าแอปมือถือยังระบุ Coming soon จึงแสดงกรณีศึกษานี้ในขอบเขตเว็บและเส้นทางเริ่มจอง",
-        erp: "การจัดประเภทงาน พื้นที่ และเวลาเป็นข้อมูลที่ใช้ต่อยอดระบบรับงานและจัดทีมได้ แต่การเชื่อม ERP ต้องตกลงสถานะงานและข้อมูลที่จะส่งต่อให้ครบก่อน",
-        caption: "ภาพหน้าเว็บรวมบริการจากผลงานเดิม ไม่ใช่หลักฐานว่าแอปมือถือหรือการจองทุกขั้นเปิดใช้งานแล้ว",
-      },
-      en: {
-        title: "KindGo: service discovery and location-based booking entry",
-        intro: "A service website organised around location, service type and date.",
-        need: "Provide a consistent starting point across service categories, with a separate provider entry.",
-        solution: ["Home, repair, cleaning and transport categories", "Location, service and date selection", "Coverage and provider registration pages"],
-        flow: ["Specify location", "Choose service and time", "Enter booking"],
-        outcome: "The website is public. The mobile app is marked Coming soon; this case covers the web entry journey.",
-        erp: "Service, area and time form useful inputs for job dispatch and future ERP integration.",
-        caption: "Existing website capture, not evidence that the mobile app or every booking step has launched.",
-      },
-      zh: {
-        title: "KindGo：服务发现与按地区预约入口",
-        intro: "围绕地区、服务类型和日期组织的服务网站。",
-        need: "不同服务采用一致的起点，并为服务商提供独立入口。",
-        solution: ["家居、维修、清洁和出行分类", "地区、服务及日期选择", "覆盖区域与服务商注册页面"],
-        flow: ["填写地区", "选择服务和时间", "进入预约流程"],
-        outcome: "网站已公开，移动应用仍标为 Coming soon；本案例仅介绍网页入口。",
-        erp: "服务、区域和时间可作为派单及未来 ERP 集成的数据基础。",
-        caption: "现有网站截图，并非移动应用或全部预约流程已上线的证明。",
       },
     },
   },

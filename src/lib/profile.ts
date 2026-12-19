@@ -129,15 +129,6 @@ export const CP_PROJECTS: CpProject[] = [
   },
   {
     kind: "production",
-    name: "KindGo",
-    url: "https://kindgo.app/",
-    category: "Multi-service Platform / Booking",
-    label: "Production",
-    desc: "แพลตฟอร์มรวมบริการในชีวิตประจำวัน เชื่อมลูกค้ากับผู้ให้บริการหลายหมวด",
-    points: ["Booking", "Matching", "Tracking", "Payment"],
-  },
-  {
-    kind: "production",
     name: "Horasard",
     url: "https://horasard.com/",
     category: "AI Astrology / Consumer Web App",

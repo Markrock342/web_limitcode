@@ -90,7 +90,7 @@ test("sitemap contains canonical marketing pages instead of demo accounts and fo
   expect(urls).toContain(`${SITE_URL}${FACTORY_ERP_AI_PATH}`);
   expect(urls).toContain(`${SITE_URL}${CASE_STUDIES_PATH}`);
   for (const study of CASE_STUDIES) expect(urls).toContain(`${SITE_URL}${caseStudyPath(study.slug)}`);
-  expect(urls).toHaveLength(12);
+  expect(urls).toHaveLength(11);
   expect(urls.every((value) => new URL(value).origin === SITE_URL)).toBe(true);
   expect(xml).not.toMatch(/\/demo\/|\/quotation\/|<lastmod>/);
 });

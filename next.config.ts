@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
   async redirects() {
     return [
+      // Removed case study: send old links and search results to the list.
+      { source: "/case-studies/kindgo", destination: "/case-studies", permanent: true },
       {
         source: "/:path((?!demo_erp_ai(?:/|$)).+)/",
         destination: "/:path",

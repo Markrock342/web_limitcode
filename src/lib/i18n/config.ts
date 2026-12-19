@@ -8,7 +8,7 @@ export type LocaleMeta = {
   id: Locale;
   /** Short code on the button / menu — user asked ENG TH ZN */
   code: "ENG" | "TH" | "ZN";
-  /** Label on the closed pill, matching the KindGo-style control */
+  /** Label on the closed pill, two-letter or native name */
   pill: string;
   htmlLang: string;
 };

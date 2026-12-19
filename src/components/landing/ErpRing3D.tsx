@@ -16,7 +16,6 @@ const RING: { slug: string; kind: Kind }[] = [
   { slug: "erp-ai-auto-parts", kind: "erp" },
   { slug: "nursego", kind: "live" },
   { slug: "restaurant-pos-erp", kind: "erp" },
-  { slug: "kindgo", kind: "live" },
   { slug: "horasard", kind: "live" },
   { slug: "sombattour", kind: "live" },
 ];

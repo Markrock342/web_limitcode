@@ -9,7 +9,7 @@ import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icon";
 import { CASE_STUDY_SLUGS, caseStudyLabels, caseStudyPath } from "@/lib/case-studies";
 
-const LIVE_ORDER = ["sirikanchana", "nursego", "kindgo", "horasard"];
+const LIVE_ORDER = ["sirikanchana", "nursego", "horasard"];
 const FEATURED_LIVE = LIVE_ORDER.map((slug) => CLIENT_WORK.find((item) => item.slug === slug)).filter(
   (item): item is Demo => Boolean(item),
 );
@@ -45,9 +45,9 @@ export function ShowcasePreview() {
           </Reveal>
         </div>
 
-        <div className="mt-10 grid gap-x-10 gap-y-14 sm:grid-cols-2">
+        <div className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-3">
           {FEATURED_LIVE.map((work, index) => (
-            <Reveal key={work.slug} delay={(index % 2) * 70} className="h-full">
+            <Reveal key={work.slug} delay={index * 70} className="h-full">
               <LiveWorkCard work={work} label={t.showcase.liveBadge} openLabel={t.showcase.openLive} builtLabel={t.showcase.built} alt={t.showcase.previewAlt} />
             </Reveal>
           ))}
@@ -117,7 +117,7 @@ function LiveWorkCard({
             src={work.preview!}
             alt={`${alt} ${work.name}`}
             fill
-            sizes="(max-width:640px) 100vw, 50vw"
+            sizes="(max-width:768px) 100vw, 33vw"
             className="object-cover object-top transition-transform duration-700 ease-out-quart group-hover:scale-[1.03]"
           />
         </div>

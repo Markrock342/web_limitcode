@@ -264,7 +264,7 @@ export const th = {
     pageKicker: "ตัวอย่างระบบ · Live Demo",
     pageTitle: "ลูกค้าของเรา และเดโมที่กดลองได้",
     pageBody:
-      "เปิดด้วยหมวด LIVE จะเห็นเว็บที่ออนไลน์แล้ว เช่น NurseGo KindGo Horasard Sirikanchana และเดโมอย่าง Fanrong / TermGame เดโมม็อกมีแอดมิน/CMS ให้คลิกเล่น การ์ดป้าย Live คือเว็บจริง มีหมวดจอง CRM ร้านค้า ERP และอื่นๆ เป็นเดโประบบจริงที่กดเล่นได้ พร้อมภาพหน้าจอระบบ",
+      "เปิดด้วยหมวด LIVE จะเห็นเว็บที่ออนไลน์แล้ว เช่น NurseGo Horasard Sirikanchana และเดโมอย่าง Fanrong / TermGame เดโมม็อกมีแอดมิน/CMS ให้คลิกเล่น การ์ดป้าย Live คือเว็บจริง มีหมวดจอง CRM ร้านค้า ERP และอื่นๆ เป็นเดโประบบจริงที่กดเล่นได้ พร้อมภาพหน้าจอระบบ",
     pageCta: "มีงานระบบ ทักมาคุยได้เลย",
     openLive: "เปิดเว็บจริง",
     manual: "คู่มือการใช้งาน (PDF)",
@@ -737,7 +737,7 @@ export const en: Messages = {
     pageKicker: "Sample systems · Live Demo",
     pageTitle: "Our clients, and mockups you can click",
     pageBody:
-      "LIVE opens first: live client sites such as NurseGo, KindGo, Horasard and Sirikanchana, plus demos like Fanrong and TermGame. Mockup demos include admin/CMS you can click. A Live badge means the real site. Booking, CRM, shop, ERP and other chips are product demos with real UI screenshots.",
+      "LIVE opens first: live client sites such as NurseGo, Horasard and Sirikanchana, plus demos like Fanrong and TermGame. Mockup demos include admin/CMS you can click. A Live badge means the real site. Booking, CRM, shop, ERP and other chips are product demos with real UI screenshots.",
     pageCta: "Got a system brief? Talk to us",
     openLive: "Open live site",
     manual: "User manual (PDF, Thai)",
@@ -1209,7 +1209,7 @@ export const zh: Messages = {
     pageKicker: "系统例子 · Live Demo",
     pageTitle: "我们的客户，加上能点的模型",
     pageBody:
-      "默认打开 LIVE：已上线客户站如 NurseGo、KindGo、Horasard、Sirikanchana，以及 Fanrong、TermGame 等演示。模型演示带后台/CMS，可以点着玩。标了 Live 的是真站。预约、CRM、商店、ERP 等分类是可点的真实系统演示，卡片显示界面截图。",
+      "默认打开 LIVE：已上线客户站如 NurseGo、Horasard、Sirikanchana，以及 Fanrong、TermGame 等演示。模型演示带后台/CMS，可以点着玩。标了 Live 的是真站。预约、CRM、商店、ERP 等分类是可点的真实系统演示，卡片显示界面截图。",
     pageCta: "有系统题目，拿来聊",
     openLive: "打开真站",
     manual: "使用手册（PDF，泰文）",

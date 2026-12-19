@@ -15,7 +15,7 @@ test("real projects are discoverable from home, showcase and ERP without nested 
     await page.goto(path);
     await page.locator(`main a[href="${CASE_STUDIES_PATH}"]`).click();
     await expect(page).toHaveURL(new RegExp(`${CASE_STUDIES_PATH}$`));
-    await expect(page.locator("main article")).toHaveCount(4);
+    await expect(page.locator("main article")).toHaveCount(CASE_STUDIES.length);
   }
 });
 
@@ -57,14 +57,24 @@ test("case studies remain readable in HTML and unknown project slugs return 404"
   expect(response.status()).toBe(404);
 });
 
-test("case study language controls translate the article and retain the KindGo launch scope", async ({ page }) => {
-  await page.goto(caseStudyPath("kindgo"));
+test("case study language controls translate the article", async ({ page }) => {
+  const study = CASE_STUDIES[1];
+  await page.goto(caseStudyPath(study.slug));
   for (const locale of ["en", "zh"] as const) {
     const header = page.locator("header").first();
     await header.locator('button[aria-haspopup="listbox"]').click();
     await header.getByRole("option").filter({ hasText: locale === "en" ? "ENGLISH" : "中文" }).getByRole("button").click();
-    await expect(page.locator("h1")).toHaveText(CASE_STUDIES[2].copy[locale].title);
-    await expect(page.locator("article").getByText(CASE_STUDIES[2].copy[locale].outcome, { exact: true })).toContainText("Coming soon");
+    await expect(page.locator("h1")).toHaveText(study.copy[locale].title);
+    await expect(page.locator("article").getByText(study.copy[locale].outcome, { exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
+});
+
+test("the removed KindGo project is gone and its old link leads to the list", async ({ page }) => {
+  for (const path of ["/", "/showcase", "/company-profile", CASE_STUDIES_PATH]) {
+    await page.goto(path);
+    expect((await page.content()).toLowerCase()).not.toContain("kindgo");
+  }
+  await page.goto(`${CASE_STUDIES_PATH}/kindgo`);
+  await expect(page).toHaveURL(new RegExp(`${CASE_STUDIES_PATH}$`));
 });

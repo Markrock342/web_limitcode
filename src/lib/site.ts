@@ -208,13 +208,6 @@ export const CLIENTS: Client[] = [
     height: 88,
   },
   {
-    name: "KindGo",
-    logo: "/clients/kindgo.png",
-    url: "https://kindgo.app/",
-    width: 800,
-    height: 188,
-  },
-  {
     name: "Horasard",
     logo: "/clients/horasard.png",
     url: "https://horasard.com/",

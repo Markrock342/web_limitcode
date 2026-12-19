@@ -321,21 +321,6 @@ export const CLIENT_WORK: Demo[] = [
     features: ["หางานพยาบาล", "งานพาร์ทไทม์", "สำหรับองค์กร"],
   },
   {
-    slug: "kindgo",
-    name: "KindGo",
-    category: "ลูกค้าของเรา",
-    icon: "layers",
-    tagline: "บริการในชีวิตประจำวัน จองได้ที่เดียว",
-    description:
-      "แพลตฟอร์มรวมบริการบ้าน ซ่อม ทำความสะอาด ดูแล และเดินทาง เชื่อมลูกค้ากับผู้ให้บริการที่ตรวจแล้ว",
-    liveUrl: "https://kindgo.app/",
-    preview: "/showcase/kindgo.jpg",
-    swatch: "from-orange-400 via-amber-400 to-yellow-300",
-    accentText: "text-orange-600",
-    tags: ["Marketplace", "Booking", "Live"],
-    features: ["เลือกบริการ + พิกัด", "จองวันเวลา", "ติดตามงานและชำระเงิน"],
-  },
-  {
     slug: "horasard",
     name: "Horasard",
     category: "ลูกค้าของเรา",
