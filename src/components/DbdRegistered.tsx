@@ -11,7 +11,10 @@ const DBD_MARKUP = `<a href='https://dbdregistered.dbd.go.th/api/public/shopinfo
 </a>`;
 
 const subscribe = () => () => {};
-const isApprovedDomain = () => window.location.hostname === "www.limitcode.shop";
+// Registered as www.limitcode.shop, which now redirects to www.limitcodestudio.com.
+// The owner chose to show the badge on the new domain while the DBD record is updated.
+const BADGE_HOSTS = ["www.limitcodestudio.com", "www.limitcode.shop"];
+const isApprovedDomain = () => BADGE_HOSTS.includes(window.location.hostname);
 const serverSnapshot = () => false;
 const DBD_PROFILE_URL = "https://dbdregistered.dbd.go.th/api/public/shopinfo?param=6C25347AAAB4768EC0553C228C819831880F06364562B11E01A6320E3CE83443";
 
