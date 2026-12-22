@@ -380,6 +380,21 @@ export const CLIENT_WORK: Demo[] = [
     tags: ["Publishing", "CMS", "Live"],
     features: ["หน้าสื่อออนไลน์", "หมวดคอนเทนต์", "แบรนด์สำนักข่าว"],
   },
+  {
+    slug: "asia-extra",
+    name: "ASIA EXTRA",
+    category: "ลูกค้าของเรา",
+    icon: "cart",
+    tagline: "ร้านสินค้าดิจิทัลออนไลน์",
+    description:
+      "เว็บร้านสินค้าดิจิทัลของ ASIA EXTRA เลือกซื้อสินค้าพร้อมส่งหรือสั่งจองล่วงหน้า ดูประวัติการซื้อ และแชทกับร้านได้ในเว็บ",
+    liveUrl: "https://asiaextra.xyz/",
+    preview: "/showcase/asia-extra.jpg",
+    swatch: "from-blue-700 via-blue-500 to-yellow-400",
+    accentText: "text-blue-700",
+    tags: ["E-commerce", "Live"],
+    features: ["พร้อมส่งและพรีออเดอร์", "ประวัติการซื้อ", "แชทกับร้านในเว็บ"],
+  },
 ];
 
 /** เดโมเว็บที่ deploy แล้ว (ป้าย Live) — ไม่ใช่โอเพนซอร์ส */

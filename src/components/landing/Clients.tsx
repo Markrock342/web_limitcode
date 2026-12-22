@@ -27,7 +27,7 @@ export function Clients() {
 
         <ul className="mt-8 flex flex-wrap items-center justify-center gap-y-6">
           {CLIENTS.map((client, i) => (
-            <Reveal as="li" key={client.name} delay={i * 80} variant="scale" className="w-1/3 lg:w-1/5">
+            <Reveal as="li" key={client.name} delay={i * 80} variant="scale" className="w-1/3 lg:w-1/6">
               <a
                 href={client.url}
                 target="_blank"
