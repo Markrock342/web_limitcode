@@ -145,6 +145,14 @@ export const CP_PROJECTS: CpProject[] = [
   },
   {
     kind: "production",
+    name: "ASIA EXTRA",
+    url: "https://asiaextra.xyz/",
+    category: "E-commerce / Digital Goods",
+    label: "Production",
+    desc: "เว็บร้านสินค้าดิจิทัล มีสินค้าพร้อมส่ง พรีออเดอร์ ประวัติการซื้อ และแชทกับร้าน",
+  },
+  {
+    kind: "production",
     name: "สมบัติทัวร์",
     category: "Transportation / Digital System",
     label: "Production",

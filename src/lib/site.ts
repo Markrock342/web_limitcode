@@ -235,4 +235,11 @@ export const CLIENTS: Client[] = [
     width: 240,
     height: 30,
   },
+  {
+    name: "ASIA EXTRA",
+    logo: "/clients/asia-extra.png",
+    url: "https://asiaextra.xyz/",
+    width: 497,
+    height: 128,
+  },
 ];

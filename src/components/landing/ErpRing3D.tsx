@@ -18,6 +18,7 @@ const RING: { slug: string; kind: Kind }[] = [
   { slug: "restaurant-pos-erp", kind: "erp" },
   { slug: "horasard", kind: "live" },
   { slug: "sombattour", kind: "live" },
+  { slug: "asia-extra", kind: "live" },
 ];
 
 const ALL = [...SYSTEM_DEMOS, ...CLIENT_WORK];
