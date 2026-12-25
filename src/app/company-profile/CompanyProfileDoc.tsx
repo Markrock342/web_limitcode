@@ -272,31 +272,29 @@ export function CompanyProfileDoc() {
           <p className="mb-3 font-display text-[10px] font-bold uppercase tracking-[0.16em] text-brand-700">
             {t.cp.productionLabel}
           </p>
-          <div className="space-y-3">
-            {production.map((p) => (
-              <div key={p.name} className="cp-avoid-break border border-slate-300">
-                <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 bg-slate-50 px-4 py-2.5">
-                  <div className="flex items-baseline gap-3">
+          {/* rows, not cards: the printed sheet is one fixed A4 page and must keep room for the next client */}
+          <table className="w-full border-collapse">
+            <tbody>
+              {production.map((p) => (
+                <tr key={p.name} className="cp-avoid-break">
+                  <td className={`${td} w-[34%] bg-slate-50`}>
                     <h3 className="font-display text-[13px] font-bold text-slate-900">{p.name}</h3>
-                    <span className="text-[10px] text-slate-500">{p.category}</span>
-                  </div>
-                  <span className="font-display text-[9px] font-bold uppercase tracking-wider text-emerald-700">
-                    {p.label}
-                  </span>
-                </div>
-                <div className="px-4 py-3">
-                  <p className="text-[11.5px] leading-relaxed text-slate-700">{p.desc}</p>
-                  {p.points ? (
-                    <p className="mt-2 text-[10.5px] leading-relaxed text-slate-500">{p.points.join(" • ")}</p>
-                  ) : null}
-                  {p.note ? <p className="mt-2 text-[10px] italic text-slate-400">{p.note}</p> : null}
-                  {p.url ? (
-                    <p className="mt-2 font-display text-[10px] font-medium text-brand-700">{p.url}</p>
-                  ) : null}
-                </div>
-              </div>
-            ))}
-          </div>
+                    <p className="text-[10px] text-slate-500">{p.category}</p>
+                  </td>
+                  <td className={td}>
+                    <p className="text-[11.5px] leading-relaxed">{p.desc}</p>
+                    {p.points ? (
+                      <p className="mt-0.5 text-[10.5px] leading-relaxed text-slate-500">{p.points.join(" • ")}</p>
+                    ) : null}
+                    {p.note ? <p className="mt-0.5 text-[10px] italic text-slate-400">{p.note}</p> : null}
+                    {p.url ? (
+                      <p className="mt-0.5 font-display text-[10px] font-medium text-brand-700">{p.url}</p>
+                    ) : null}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
 
           {demos.length ? (
             <div className="mt-7">

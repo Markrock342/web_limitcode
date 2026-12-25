@@ -395,6 +395,21 @@ export const CLIENT_WORK: Demo[] = [
     tags: ["E-commerce", "Live"],
     features: ["พร้อมส่งและพรีออเดอร์", "ประวัติการซื้อ", "แชทกับร้านในเว็บ"],
   },
+  {
+    slug: "insider",
+    name: "Insider Game Thailand",
+    category: "ลูกค้าของเรา",
+    icon: "chat",
+    tagline: "เว็บเกมปาร์ตี้ออนไลน์ภาษาไทย",
+    description:
+      "เว็บรวมเกมปาร์ตี้ภาษาไทย สร้างห้อง ส่งลิงก์ให้เพื่อน แล้วเล่นพร้อมกันบนมือถือได้เลย ไม่ต้องโหลดแอป",
+    liveUrl: "https://insider-th.me/",
+    preview: "/showcase/insider.jpg",
+    swatch: "from-slate-900 via-red-600 to-amber-300",
+    accentText: "text-red-700",
+    tags: ["Online Game", "Real-time", "Live"],
+    features: ["สร้างห้องและชวนเพื่อนด้วยลิงก์", "เกมปาร์ตี้กว่า 20 เกม", "เกมเล่นคนเดียว"],
+  },
 ];
 
 /** เดโมเว็บที่ deploy แล้ว (ป้าย Live) — ไม่ใช่โอเพนซอร์ส */
