@@ -57,16 +57,15 @@ export function ChannelCard({ children, className = "", href, external }: Props)
     onPointerLeave: reset,
     onPointerCancel: reset,
     style: reduced ? undefined : { rotateX, rotateY, transformPerspective: 900 },
-    variants: reduced
-      ? undefined
-      : {
-          hidden: { opacity: 0, y: 22 },
-          show: {
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.55, ease: easeOutExpo },
-          },
-        },
+    // The server HTML starts hidden for everyone, so reduced motion must still reach "show", just instantly.
+    variants: {
+      hidden: { opacity: 0, y: 22 },
+      show: {
+        opacity: 1,
+        y: 0,
+        transition: reduced ? { duration: 0 } : { duration: 0.55, ease: easeOutExpo },
+      },
+    },
     whileHover: reduced ? undefined : { y: -6 },
     whileTap: reduced ? undefined : { scale: 0.985 },
     transition: { type: "tween" as const, duration: 0.38, ease: easeOutQuart },

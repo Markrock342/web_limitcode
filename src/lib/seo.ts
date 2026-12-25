@@ -119,13 +119,13 @@ export function pageMetadata({
   description,
   path,
   keywords,
-  noIndex = false,
+  noIndex = path.startsWith("/demo/"),
 }: {
   title: string;
   description: string;
   path: string;
   keywords?: string[];
-  /** หน้าย่อยในเดโมบางหน้าอาจไม่ต้อง index ลึก — ค่าเริ่มต้นยัง index */
+  /** หน้าเดโมทุกหน้าไม่ต้อง index (ดู docs/erp-search-plan.md) — หน้าอื่น index ตามปกติ */
   noIndex?: boolean;
 }): Metadata {
   const url = `${SITE_URL}${path}`;
@@ -145,7 +145,7 @@ export function pageMetadata({
             "max-snippet": -1,
           },
         },
-    alternates: { canonical: url },
+    alternates: { canonical: noIndex ? null : url },
     openGraph: {
       title,
       description,

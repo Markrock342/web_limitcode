@@ -27,6 +27,8 @@ const SCREENS = RING.map(({ slug, kind }) => ({ demo: ALL.find((d) => d.slug ===
 );
 
 const STEP = 360 / SCREENS.length;
+/** Horizontal travel in px after which a press is a drag, not a click. */
+const DRAG_SLOP = 6;
 
 const COPY: Record<Locale, { hint: string; prev: string; next: string; live: string; erp: string; openLive: string; openErp: string; label: string }> = {
   th: { hint: "ลากเพื่อหมุนดูงาน", prev: "งานก่อนหน้า", next: "งานถัดไป", live: "ใช้งานจริง", erp: "เดโม ERP ลองได้จริง", openLive: "เปิดเว็บไซต์", openErp: "ลองเดโม", label: "ระบบที่ใช้งานจริงและเดโม ERP หมุนดูได้ 3 มิติ" },
@@ -111,7 +113,14 @@ export function ErpRing3D() {
     cancelAnimationFrame(raf.current);
     velocity.current = 0;
     drag.current = { x: e.clientX, last: e.clientX, t: performance.now(), moved: 0 };
-    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  /**
+   * Keep following the pointer outside the stage. Runs when a press turns into a drag or leaves the stage,
+   * never on pointerdown: a captured pointer sends its click to the stage instead of the link under it.
+   */
+  const capture = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (drag.current && !e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.setPointerCapture(e.pointerId);
   };
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -124,6 +133,7 @@ export function ErpRing3D() {
     angle.current += delta;
     velocity.current = (delta / Math.max(now - d.t, 8)) * 16;
     d.moved += Math.abs(dx);
+    if (d.moved > DRAG_SLOP) capture(e);
     d.last = e.clientX;
     d.t = now;
     paint();
@@ -135,7 +145,7 @@ export function ErpRing3D() {
     drag.current = null;
     if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
     // a drag is not a click: keep the screen links from firing after a turn
-    if (d.moved > 6) {
+    if (d.moved > DRAG_SLOP) {
       const swallow = (ev: MouseEvent) => {
         ev.preventDefault();
         ev.stopPropagation();
@@ -169,6 +179,7 @@ export function ErpRing3D() {
         onKeyDown={onKeyDown}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
+        onPointerLeave={capture}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         className="erp-ring-stage"

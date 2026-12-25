@@ -1,7 +1,8 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import { AI_MODELS, factoryErpAiCopy } from "../src/lib/factory-erp-ai";
 import { dictionaries } from "../src/lib/i18n/messages";
 import { PRESS_FEATURE } from "../src/lib/press";
-import { LINE_URL, MESSENGER_URL } from "../src/lib/site";
+import { CONTACT, LINE_URL, MESSENGER_URL } from "../src/lib/site";
 import { navItems } from "../src/lib/nav-menu";
 
 test.beforeEach(async ({ page }) => {
@@ -150,3 +151,99 @@ test("without a Meta Pixel id the site shows no consent banner and sends nothing
   await expect(page.getByTestId("consent-banner")).toHaveCount(0);
   expect(meta).toEqual([]);
 });
+
+/** Opens the homepage and waits until the 3D ring has painted itself, so its pointer handlers are attached. */
+async function openRing(page: Page) {
+  await page.route("**/demo_erp_ai/**", (route) => route.fulfill({ contentType: "text/html", body: "<title>demo</title>" }));
+  await page.goto("/");
+  await expect(page.locator(".erp-ring")).toHaveAttribute("style", /--ring-angle/);
+  const front = page.locator(".erp-screen[data-front]");
+  await front.scrollIntoViewIfNeeded();
+  return { front, href: (await front.getAttribute("href"))! };
+}
+
+test("clicking the front screen of the 3D ring opens it", async ({ page }) => {
+  const { front, href } = await openRing(page);
+  await front.click();
+  await expect(page).toHaveURL(new RegExp(`${href}$`));
+});
+
+test("every screen of the 3D ring takes the click once it is in front", async ({ page }) => {
+  const { front } = await openRing(page);
+  const screens = await page.locator(".erp-screen").count();
+  for (let turn = 0; turn < screens; turn++) {
+    const href = (await front.getAttribute("href"))!;
+    await front.click({ trial: true, timeout: 3000 });
+    await page.getByRole("button", { name: "งานถัดไป" }).click();
+    await expect(front).not.toHaveAttribute("href", href);
+  }
+});
+
+test("dragging the 3D ring turns it without opening a screen", async ({ page, context }) => {
+  const { front, href } = await openRing(page);
+  const box = (await front.boundingBox())!;
+  const y = box.y + box.height / 2;
+  await page.mouse.move(box.x + box.width / 2, y);
+  await page.mouse.down();
+  await page.mouse.move(box.x, y, { steps: 8 });
+  await page.mouse.up();
+  await expect(front).not.toHaveAttribute("href", href);
+  expect(new URL(page.url()).pathname).toBe("/");
+  expect(context.pages()).toHaveLength(1);
+});
+
+test("a short drag that ends on the same screen of the 3D ring does not open it", async ({ page, context }) => {
+  const { front } = await openRing(page);
+  const box = (await front.boundingBox())!;
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x - 20, y, { steps: 4 });
+  await page.mouse.up();
+  await page.waitForTimeout(500);
+  expect(new URL(page.url()).pathname).toBe("/");
+  expect(context.pages()).toHaveLength(1);
+});
+
+test("the 3D ring stops following the pointer once the button is released outside it", async ({ page }) => {
+  const { front, href } = await openRing(page);
+  const stage = (await page.locator(".erp-ring-stage").boundingBox())!;
+  const x = stage.x + stage.width / 2;
+  await page.mouse.move(x, stage.y + 2);
+  await page.mouse.down();
+  await page.mouse.move(x, stage.y - 4);
+  await page.mouse.up();
+  await page.mouse.move(x, stage.y + stage.height / 2);
+  await page.mouse.move(x - stage.width / 3, stage.y + stage.height / 2, { steps: 8 });
+  await expect(front).toHaveAttribute("href", href);
+});
+
+/** Opacity with every ancestor applied: Playwright counts an opacity-0 element as visible. */
+function paintedOpacity(locator: Locator) {
+  return locator.evaluate((element) => {
+    let opacity = 1;
+    for (let node: Element | null = element; node; node = node.parentElement) opacity *= Number(getComputedStyle(node).opacity);
+    return opacity;
+  });
+}
+
+for (const reducedMotion of ["reduce", "no-preference"] as const) {
+  test(`AI flow diagram paints every label with prefers-reduced-motion: ${reducedMotion}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto("/");
+    const diagram = page.locator("#erp-ai figure");
+    await diagram.scrollIntoViewIfNeeded();
+    for (const label of [...factoryErpAiCopy.th.aiSources, "AI", ...AI_MODELS.map((model) => model.name)]) {
+      await expect.poll(() => paintedOpacity(diagram.getByText(label, { exact: true })), { message: label }).toBe(1);
+    }
+  });
+
+  test(`contact page paints every channel with prefers-reduced-motion: ${reducedMotion}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto("/contact");
+    for (const text of [CONTACT.phoneDisplay, CONTACT.email, CONTACT.salesEmail, "Facebook Page", "Messenger"]) {
+      await expect.poll(() => paintedOpacity(page.locator("main").getByText(text, { exact: true })), { message: text }).toBe(1);
+    }
+  });
+}
