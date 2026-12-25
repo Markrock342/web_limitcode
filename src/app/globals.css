@@ -517,7 +517,8 @@ html[data-promo] {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  transform: translateZ(calc(var(--r) * -1)) rotateX(-7deg) rotateY(var(--ring-angle, 0deg));
+  /* the screens turn, not the ring: a ring turned edge-on makes the browser skip every link inside it */
+  transform: translateZ(calc(var(--r) * -1)) rotateX(-7deg);
 }
 .erp-screen {
   --facing: 1;
@@ -530,7 +531,7 @@ html[data-promo] {
   overflow: hidden;
   border-radius: 14px;
   background: #fff;
-  transform: rotateY(calc(var(--i) * var(--step))) translateZ(var(--r));
+  transform: rotateY(calc(var(--i) * var(--step) + var(--ring-angle, 0deg))) translateZ(var(--r));
   box-shadow:
     0 2px 4px rgba(8, 16, 38, 0.08),
     0 40px 70px -30px rgba(11, 47, 99, 0.55);

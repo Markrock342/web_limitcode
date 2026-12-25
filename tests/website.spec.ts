@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { dictionaries } from "../src/lib/i18n/messages";
 import { PRESS_FEATURE } from "../src/lib/press";
 import { LINE_URL, MESSENGER_URL } from "../src/lib/site";
@@ -149,4 +149,71 @@ test("without a Meta Pixel id the site shows no consent banner and sends nothing
   await page.waitForTimeout(500);
   await expect(page.getByTestId("consent-banner")).toHaveCount(0);
   expect(meta).toEqual([]);
+});
+
+/** Opens the homepage and waits until the 3D ring has painted itself, so its pointer handlers are attached. */
+async function openRing(page: Page) {
+  await page.route("**/demo_erp_ai/**", (route) => route.fulfill({ contentType: "text/html", body: "<title>demo</title>" }));
+  await page.goto("/");
+  await expect(page.locator(".erp-ring")).toHaveAttribute("style", /--ring-angle/);
+  const front = page.locator(".erp-screen[data-front]");
+  await front.scrollIntoViewIfNeeded();
+  return { front, href: (await front.getAttribute("href"))! };
+}
+
+test("clicking the front screen of the 3D ring opens it", async ({ page }) => {
+  const { front, href } = await openRing(page);
+  await front.click();
+  await expect(page).toHaveURL(new RegExp(`${href}$`));
+});
+
+test("every screen of the 3D ring takes the click once it is in front", async ({ page }) => {
+  const { front } = await openRing(page);
+  const screens = await page.locator(".erp-screen").count();
+  for (let turn = 0; turn < screens; turn++) {
+    const href = (await front.getAttribute("href"))!;
+    await front.click({ trial: true, timeout: 3000 });
+    await page.getByRole("button", { name: "งานถัดไป" }).click();
+    await expect(front).not.toHaveAttribute("href", href);
+  }
+});
+
+test("dragging the 3D ring turns it without opening a screen", async ({ page, context }) => {
+  const { front, href } = await openRing(page);
+  const box = (await front.boundingBox())!;
+  const y = box.y + box.height / 2;
+  await page.mouse.move(box.x + box.width / 2, y);
+  await page.mouse.down();
+  await page.mouse.move(box.x, y, { steps: 8 });
+  await page.mouse.up();
+  await expect(front).not.toHaveAttribute("href", href);
+  expect(new URL(page.url()).pathname).toBe("/");
+  expect(context.pages()).toHaveLength(1);
+});
+
+test("a short drag that ends on the same screen of the 3D ring does not open it", async ({ page, context }) => {
+  const { front } = await openRing(page);
+  const box = (await front.boundingBox())!;
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x - 20, y, { steps: 4 });
+  await page.mouse.up();
+  await page.waitForTimeout(500);
+  expect(new URL(page.url()).pathname).toBe("/");
+  expect(context.pages()).toHaveLength(1);
+});
+
+test("the 3D ring stops following the pointer once the button is released outside it", async ({ page }) => {
+  const { front, href } = await openRing(page);
+  const stage = (await page.locator(".erp-ring-stage").boundingBox())!;
+  const x = stage.x + stage.width / 2;
+  await page.mouse.move(x, stage.y + 2);
+  await page.mouse.down();
+  await page.mouse.move(x, stage.y - 4);
+  await page.mouse.up();
+  await page.mouse.move(x, stage.y + stage.height / 2);
+  await page.mouse.move(x - stage.width / 3, stage.y + stage.height / 2, { steps: 8 });
+  await expect(front).toHaveAttribute("href", href);
 });
