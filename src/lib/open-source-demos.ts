@@ -112,15 +112,6 @@ const KIND: Record<
  */
 const SEEDS: Seed[] = [
   {
-    slug: "calcom",
-    name: "Cal.com",
-    tagline: "Live booking sandbox",
-    kind: "booking",
-    url: "https://demo.cal.com",
-    repo: "https://github.com/calcom/cal.com",
-    license: "AGPL-3.0",
-  },
-  {
     slug: "refine-crm",
     name: "Refine CRM",
     tagline: "Clickable CRM dashboard",
