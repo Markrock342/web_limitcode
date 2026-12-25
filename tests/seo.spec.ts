@@ -95,6 +95,10 @@ test("sitemap contains canonical marketing pages instead of demo accounts and fo
   expect(xml).not.toMatch(/\/demo\/|\/quotation\/|<lastmod>/);
 });
 
+test("quotations are not published on the site", async ({ request }) => {
+  expect((await request.get("/quotation")).status()).toBe(404);
+});
+
 test("search bots may load public JS and CSS while API paths stay excluded", async ({ request }) => {
   const response = await request.get("/robots.txt");
   const robots = await response.text();

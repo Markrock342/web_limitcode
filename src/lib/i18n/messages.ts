@@ -463,10 +463,6 @@ export const th = {
     salesEmail: "ฝ่ายขาย",
     closing: "ยินดีพาดูระบบ โชว์งานจริง และช่วยประเมินขอบเขตตามที่ธุรกิจต้องการ",
   },
-  quote: {
-    title: "ใบเสนอราคา",
-    hint: "เอกสารในสตูดิโอ — เปิดแล้วกดพิมพ์เพื่อบันทึกเป็น PDF",
-  },
 };
 
 export type Messages = typeof th;
@@ -937,10 +933,6 @@ export const en: Messages = {
     salesEmail: "Sales",
     closing: "Happy to walk through the system, show real work, and size the scope for your organisation.",
   },
-  quote: {
-    title: "Quotations",
-    hint: "Internal studio docs — open, then print to save as PDF",
-  },
 };
 
 export const zh: Messages = {
@@ -1406,10 +1398,6 @@ export const zh: Messages = {
     email: "邮箱",
     salesEmail: "销售",
     closing: "乐意带看系统、展示真活，并按贵机构需要估范围。",
-  },
-  quote: {
-    title: "报价单",
-    hint: "工作室内部文件 — 打开后打印，存成 PDF",
   },
 };
 
