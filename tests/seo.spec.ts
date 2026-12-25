@@ -1,3 +1,4 @@
+import { readdirSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { SITE_URL } from "../src/lib/seo";
 import { ERP_SERVICE_PATH, erpServiceCopy } from "../src/lib/erp-service";
@@ -95,6 +96,17 @@ test("sitemap contains canonical marketing pages instead of demo accounts and fo
   expect(xml).not.toMatch(/\/demo\/|\/quotation\/|<lastmod>/);
 });
 
+test("every sitemap page is indexable and names itself as the canonical", async ({ request }) => {
+  const xml = await (await request.get("/sitemap.xml")).text();
+  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  expect(urls.length).toBeGreaterThan(0);
+  for (const url of urls) {
+    const html = await (await request.get(new URL(url).pathname)).text();
+    expect(html.match(/<link rel="canonical" href="([^"]*)"/)?.[1], url).toBe(url);
+    expect(html.match(/<meta name="robots" content="([^"]*)"/)?.[1], url).toMatch(/^index, follow/);
+  }
+});
+
 test("quotations are not published on the site", async ({ request }) => {
   expect((await request.get("/quotation")).status()).toBe(404);
 });
@@ -116,6 +128,22 @@ test("demo screens stay usable but explicitly opt out of search indexing", async
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   await expect(page.locator('meta[name="googlebot"]')).toHaveAttribute("content", /noindex/);
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+});
+
+test("every demo screen opts out of search indexing", async ({ request }) => {
+  // Read from the routes on disk, so a new demo screen is covered without touching this test.
+  const paths = readdirSync("src/app/demo", { recursive: true, encoding: "utf8" })
+    .filter((file) => file.endsWith("page.tsx") && !file.includes("["))
+    .map((file) => `/demo/${file.replace(/\([^)]+\)\//g, "").replace(/\/?page\.tsx$/, "")}`);
+  expect(paths.length).toBeGreaterThan(100);
+  const indexable = await Promise.all(
+    paths.map(async (path) => {
+      const html = await (await request.get(path)).text();
+      const optedOut = /<meta name="robots" content="noindex/.test(html) && /<meta name="googlebot" content="noindex/.test(html);
+      return optedOut && !html.includes('rel="canonical"') ? [] : [path];
+    }),
+  );
+  expect(indexable.flat()).toEqual([]);
 });
 
 test("ERP walkthrough has its own canonical and shows the actual demo document chain", async ({ page }) => {
