@@ -1,7 +1,8 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import { AI_MODELS, factoryErpAiCopy } from "../src/lib/factory-erp-ai";
 import { dictionaries } from "../src/lib/i18n/messages";
 import { PRESS_FEATURE } from "../src/lib/press";
-import { LINE_URL, MESSENGER_URL } from "../src/lib/site";
+import { CONTACT, LINE_URL, MESSENGER_URL } from "../src/lib/site";
 import { navItems } from "../src/lib/nav-menu";
 
 test.beforeEach(async ({ page }) => {
@@ -217,3 +218,32 @@ test("the 3D ring stops following the pointer once the button is released outsid
   await page.mouse.move(x - stage.width / 3, stage.y + stage.height / 2, { steps: 8 });
   await expect(front).toHaveAttribute("href", href);
 });
+
+/** Opacity with every ancestor applied: Playwright counts an opacity-0 element as visible. */
+function paintedOpacity(locator: Locator) {
+  return locator.evaluate((element) => {
+    let opacity = 1;
+    for (let node: Element | null = element; node; node = node.parentElement) opacity *= Number(getComputedStyle(node).opacity);
+    return opacity;
+  });
+}
+
+for (const reducedMotion of ["reduce", "no-preference"] as const) {
+  test(`AI flow diagram paints every label with prefers-reduced-motion: ${reducedMotion}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto("/");
+    const diagram = page.locator("#erp-ai figure");
+    await diagram.scrollIntoViewIfNeeded();
+    for (const label of [...factoryErpAiCopy.th.aiSources, "AI", ...AI_MODELS.map((model) => model.name)]) {
+      await expect.poll(() => paintedOpacity(diagram.getByText(label, { exact: true })), { message: label }).toBe(1);
+    }
+  });
+
+  test(`contact page paints every channel with prefers-reduced-motion: ${reducedMotion}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto("/contact");
+    for (const text of [CONTACT.phoneDisplay, CONTACT.email, CONTACT.salesEmail, "Facebook Page", "Messenger"]) {
+      await expect.poll(() => paintedOpacity(page.locator("main").getByText(text, { exact: true })), { message: text }).toBe(1);
+    }
+  });
+}

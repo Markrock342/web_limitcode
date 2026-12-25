@@ -144,14 +144,12 @@ export function AiFlowDiagram({ sources, coreLabel, activeLabel, caption, dragHi
   }, [inView, reduce]);
 
   const shown = inView || reduce;
-  const enter = (delay: number, from: { x?: number; y?: number }) =>
-    reduce
-      ? { initial: false as const }
-      : {
-          initial: { opacity: 0, ...from },
-          animate: shown ? { opacity: 1, x: 0, y: 0 } : undefined,
-          transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] as const },
-        };
+  // The server HTML starts hidden for everyone, so reduced motion must still animate to visible, just instantly.
+  const enter = (delay: number, from: { x?: number; y?: number }) => ({
+    initial: { opacity: 0, ...from },
+    animate: shown ? { opacity: 1, x: 0, y: 0 } : undefined,
+    transition: reduce ? { duration: 0 } : { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] as const },
+  });
 
   return (
     <figure className="w-full">
