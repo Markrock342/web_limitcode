@@ -153,6 +153,14 @@ export const CP_PROJECTS: CpProject[] = [
   },
   {
     kind: "production",
+    name: "Insider Game Thailand",
+    url: "https://insider-th.me/",
+    category: "Online Games / Real-time Web App",
+    label: "Production",
+    desc: "เว็บเกมปาร์ตี้ภาษาไทย สร้างห้อง ส่งลิงก์ เล่นกับเพื่อนได้เลย ไม่ต้องโหลดแอป",
+  },
+  {
+    kind: "production",
     name: "สมบัติทัวร์",
     category: "Transportation / Digital System",
     label: "Production",

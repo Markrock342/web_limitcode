@@ -242,4 +242,11 @@ export const CLIENTS: Client[] = [
     width: 497,
     height: 128,
   },
+  {
+    name: "Insider Game Thailand",
+    logo: "/clients/insider.png",
+    url: "https://insider-th.me/",
+    width: 969,
+    height: 117,
+  },
 ];

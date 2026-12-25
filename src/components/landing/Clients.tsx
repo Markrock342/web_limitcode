@@ -27,13 +27,13 @@ export function Clients() {
 
         <ul className="mt-8 flex flex-wrap items-center justify-center gap-y-6">
           {CLIENTS.map((client, i) => (
-            <Reveal as="li" key={client.name} delay={i * 80} variant="scale" className="w-1/3 lg:w-1/6">
+            <Reveal as="li" key={client.name} delay={i * 80} variant="scale" className="w-1/3 lg:w-1/7">
               <a
                 href={client.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={client.name}
-                className="group flex h-20 items-center justify-center px-3 sm:px-5"
+                className="group flex h-20 items-center justify-center px-3 sm:px-5 lg:px-3"
               >
                 <Image
                   src={client.logo}

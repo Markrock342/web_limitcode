@@ -93,6 +93,7 @@ const en = {
       Horasard: "AI astrology from a birth chart, topic chat, Free / Pro plans",
       "Marketimes Asia": "Online media and content site for Marketimes Asia",
       "ASIA EXTRA": "Online digital goods store with in-stock and pre-order items, order history and shop chat",
+      "Insider Game Thailand": "Thai party games online: open a room, share the link and play together in real time, no app needed",
       สมบัติทัวร์: "A transport-sector project for Sombat Tour",
       "Interactive Demo Systems":
         "Clickable prototypes before a real build — not claimed as client production work",
@@ -197,6 +198,7 @@ const zh = {
       Horasard: "按生日算盘的 AI 占星，按主题聊，带 Free / Pro",
       "Marketimes Asia": "Marketimes Asia 的线上媒体站",
       "ASIA EXTRA": "数码商品网店，支持现货与预订、订单记录和店铺聊天",
+      "Insider Game Thailand": "泰语线上派对游戏网站，开房间、发链接就能和朋友实时一起玩，无需下载应用",
       สมบัติทัวร์: "给 สมบัติทัวร์ 做的运输方向项目",
       "Interactive Demo Systems": "能点的原型，开工前先看怎么转——不当成客户上线项目来宣称",
     };
