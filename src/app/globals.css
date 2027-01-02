@@ -428,6 +428,76 @@ body {
   background-size: 24px 24px;
   mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, black, transparent 75%);
 }
+/* ── The studio name floats on water: each letter rides the same swell a moment after the one before ── */
+@keyframes wave-ride {
+  0%, 100% { transform: translateY(0.13em) rotate(-3deg); }
+  25% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-0.15em) rotate(3deg); }
+  75% { transform: translateY(0) rotate(5deg); }
+}
+.wave { display: inline-flex; gap: 0.28em; }
+.wave > span { display: inline-flex; }
+[data-wave] {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  animation: wave-ride 3.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  animation-delay: calc(var(--i) * 0.16s - 3.2s);
+}
+@keyframes logo-float {
+  0%, 100% { transform: translateY(1.5px) rotate(-4deg); }
+  50% { transform: translateY(-1.5px) rotate(4deg); }
+}
+.logo-float { animation: logo-float 3.2s cubic-bezier(0.37, 0, 0.63, 1) -3.5s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  [data-wave], .logo-float { animation: none; }
+}
+
+/* ── Phone navigation ── */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+:root { --tabbar-h: 0px; }
+@media (max-width: 47.99rem) {
+  :root:has([data-tabbar]) { --tabbar-h: calc(4rem + 1px + env(safe-area-inset-bottom)); }
+}
+html { scroll-padding-bottom: var(--tabbar-h); }
+body { padding-bottom: var(--tabbar-h); }
+.tabbar { padding-bottom: env(safe-area-inset-bottom); }
+.chat-fab { bottom: calc(var(--tabbar-h) + 1rem); }
+html:has(.menu-sheet[open]) { overflow: hidden; }
+.menu-sheet {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: 86dvh;
+  border: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: #fff;
+  color: var(--color-ink);
+  translate: 0 100%;
+  transition: translate 0.38s var(--ease-out-expo), display 0.38s allow-discrete, overlay 0.38s allow-discrete;
+}
+.menu-sheet[open] { translate: 0 0; }
+.menu-sheet::backdrop {
+  background: rgba(8, 16, 38, 0.5);
+  opacity: 0;
+  transition: opacity 0.3s, display 0.3s allow-discrete, overlay 0.3s allow-discrete;
+}
+.menu-sheet[open]::backdrop { opacity: 1; }
+@starting-style {
+  .menu-sheet[open] { translate: 0 100%; }
+  .menu-sheet[open]::backdrop { opacity: 0; }
+}
+@media (min-width: 48rem) {
+  .menu-sheet { inset: 0 0 0 auto; width: 24rem; height: 100dvh; max-height: 100dvh; border-radius: 0; translate: 100% 0; }
+  @starting-style { .menu-sheet[open] { translate: 100% 0; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-sheet, .menu-sheet::backdrop { transition: none; }
+}
+
 /* ── Real ERP screens in the hero ── */
 .hero-stage { perspective: 2000px; }
 @keyframes stage-in {
@@ -453,6 +523,12 @@ body {
 .device-monitor > img { border-radius: clamp(5px, 0.7vw, 10px); }
 .device-tablet { padding: clamp(6px, 0.8vw, 12px); border-radius: clamp(12px, 1.5vw, 24px); }
 .device-tablet > img { border-radius: clamp(6px, 0.8vw, 13px); }
+/* the swipe row clips what leaves it, so its screens cast a shorter shadow on phones */
+@media (max-width: 47.99rem) {
+  .flow-rail .device { box-shadow: 0 12px 22px -14px rgba(8, 16, 38, 0.45); }
+}
+.device-hand { padding: 6px; border-radius: 28px; }
+.device-hand > img { border-radius: 22px; }
 .device-phone { padding: clamp(4px, 0.45vw, 7px); border-radius: clamp(14px, 1.8vw, 28px); }
 .device-phone > img { border-radius: clamp(10px, 1.45vw, 22px); }
 
@@ -466,22 +542,24 @@ body {
 }
 .flow-screen[data-shown] { clip-path: inset(0); }
 .flow-step { transition: color 0.4s var(--ease-out-quart); }
-.flow-rail::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 2px;
-  background: var(--color-line);
-}
-.flow-rail::after {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 2px;
-  background: var(--color-brand-600);
-  transform: scaleY(var(--flow-progress, 0));
-  transform-origin: top;
-  transition: transform 0.75s var(--ease-out-expo);
+@media (min-width: 48rem) {
+  .flow-rail::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 2px;
+    background: var(--color-line);
+  }
+  .flow-rail::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 2px;
+    background: var(--color-brand-600);
+    transform: scaleY(var(--flow-progress, 0));
+    transform-origin: top;
+    transition: transform 0.75s var(--ease-out-expo);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .stage-in { animation: none; }

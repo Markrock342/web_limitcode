@@ -53,9 +53,9 @@ export function ShowcasePreview() {
           </Reveal>
         </div>
 
-        <div className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-3">
+        <div className="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-2 sm:-mx-6 sm:px-6 md:mx-0 md:mt-10 md:grid md:overflow-visible md:p-0 md:gap-x-8 md:gap-y-14 md:grid-cols-3">
           {FEATURED_LIVE.map((work, index) => (
-            <Reveal key={work.slug} delay={index * 70} className="h-full">
+            <Reveal key={work.slug} delay={index * 70} className="h-full w-[82%] shrink-0 snap-center md:w-auto">
               <LiveWorkCard work={work} label={t.showcase.liveBadge} openLabel={t.showcase.openLive} builtLabel={t.showcase.built} alt={t.showcase.previewAlt} />
             </Reveal>
           ))}
@@ -71,9 +71,9 @@ export function ShowcasePreview() {
           </Reveal>
         </div>
 
-        <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-2 sm:-mx-6 sm:px-6 md:mx-0 md:mt-10 md:grid md:overflow-visible md:p-0 md:gap-x-8 md:gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           {FEATURED_DEMOS.map((demo, index) => (
-            <Reveal key={demo.slug} delay={index * 60} className="h-full">
+            <Reveal key={demo.slug} delay={index * 60} className="h-full w-[82%] shrink-0 snap-center md:w-auto">
               <DemoWorkCard demo={demo} label={t.showcase.demoBadge} openLabel={t.showcase.openDemo} alt={t.showcase.previewAlt} />
             </Reveal>
           ))}

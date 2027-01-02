@@ -1,14 +1,19 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { TECH, TECH_GROUPS, GROUP_STYLE, techLogoSrc, type TechGroup, type TechItem } from "@/lib/tech";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { PhoneTabs } from "@/components/PhoneTabs";
 import { Container } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 
+/** On phones the AI group opens first. */
+const PHONE_GROUPS = [...TECH_GROUPS].reverse();
+
 export function TechStack() {
   const { t } = useLocale();
+  const [picked, setPicked] = useState(0);
 
   return (
     <section className="relative scroll-mt-20 overflow-hidden bg-[#070d1f] py-20 text-white sm:py-24">
@@ -34,22 +39,30 @@ export function TechStack() {
       </Container>
 
       <div className="relative mx-auto mt-12 w-full max-w-[1400px] px-5 sm:px-6 lg:px-8">
-        <div data-tech-list className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-9">
+        <PhoneTabs
+          tone="dark"
+          label={t.tech.title}
+          items={PHONE_GROUPS.map((g) => t.tech.groups[g])}
+          active={picked}
+          onSelect={setPicked}
+          className="mb-5"
+        />
+        <div data-tech-list className="gap-x-4 gap-y-8 md:grid md:grid-cols-5 lg:grid-cols-9">
           {TECH_GROUPS.map((g, i) => {
             const style = GROUP_STYLE[g];
             const items = TECH.filter((item) => item.group === g);
             return (
-              <Reveal key={g} delay={i * 50}>
+              <Reveal key={g} delay={i * 50} className={g === PHONE_GROUPS[picked] ? "" : "hidden md:block"}>
                 <div className="group relative h-full p-1">
-                  <div className={`mb-3 h-0.5 w-10 bg-gradient-to-r ${style.accent}`} />
-                  <p className={`text-[10px] font-bold uppercase tracking-widest ${style.label}`}>
+                  <div className={`mb-3 hidden h-0.5 md:block w-10 bg-gradient-to-r ${style.accent}`} />
+                  <p className={`hidden text-[10px] font-bold md:block uppercase tracking-widest ${style.label}`}>
                     {t.tech.groups[g as TechGroup]}
                   </p>
-                  <ul className="mt-3 space-y-2.5">
+                  <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-4 md:block md:space-y-2.5">
                     {items.map((item) => (
                       <li key={item.name} className="flex items-center gap-2.5">
                         <TechLogo item={item} size={18} />
-                        <span className="text-[13px] font-medium leading-tight text-white/85">{item.name}</span>
+                        <span className="text-[15px] font-medium leading-tight md:text-[13px] text-white/85">{item.name}</span>
                       </li>
                     ))}
                   </ul>

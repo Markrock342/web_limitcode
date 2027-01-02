@@ -126,7 +126,7 @@ export function MetaPixelConsent() {
       role="region"
       aria-label={copy.label}
       data-testid="consent-banner"
-      className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-[0_20px_50px_-20px_rgba(15,23,42,0.45)] backdrop-blur sm:inset-x-6 sm:bottom-6 sm:flex sm:items-center sm:gap-5 sm:p-5"
+      className="fixed inset-x-3 bottom-[calc(var(--tabbar-h)+0.75rem)] z-[60] mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-[0_20px_50px_-20px_rgba(15,23,42,0.45)] backdrop-blur sm:inset-x-6 sm:bottom-6 sm:flex sm:items-center sm:gap-5 sm:p-5"
     >
       <p className="text-sm leading-relaxed text-slate-600">{copy.text}</p>
       <div className="mt-3 flex shrink-0 gap-2 sm:mt-0">

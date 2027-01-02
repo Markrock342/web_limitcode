@@ -76,7 +76,7 @@ test("ERP + AI is reachable from the navbar, homepage spotlight and footer", asy
   await expect(page.locator(`footer a[href="${FACTORY_ERP_AI_PATH}"]`)).toBeAttached();
   const menu = page.getByRole("button", { name: "เมนู" });
   if (await menu.isVisible()) await menu.click();
-  await page.locator(`header a[href="${FACTORY_ERP_AI_PATH}"]:visible`).first().click();
+  await page.locator(`header a[href="${FACTORY_ERP_AI_PATH}"]:visible, [data-testid="nav-mobile"] a[href="${FACTORY_ERP_AI_PATH}"]:visible`).first().click();
   await expect(page).toHaveURL(new RegExp(`${FACTORY_ERP_AI_PATH}$`));
   await expect(page.locator("h1")).toContainText(factoryErpAiCopy.th.heading);
 });

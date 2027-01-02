@@ -18,6 +18,7 @@ import { useLocale } from "@/components/i18n/LocaleProvider";
 import type { Locale } from "@/lib/i18n/config";
 import { FACTORY_ERP_AI_DEMO } from "@/lib/factory-erp-ai";
 import { Icon } from "@/components/Icon";
+import { PhoneTabs } from "@/components/PhoneTabs";
 import { Container, SectionHeading } from "@/components/ui";
 
 /**
@@ -79,6 +80,8 @@ const COPY: Record<Locale, { tag: string; title: string; body: string; demo: str
   },
 };
 
+const PHONE = "(max-width: 47.99rem)";
+
 export function OrderFlow() {
   const { locale } = useLocale();
   const copy = COPY[locale] ?? COPY.th;
@@ -88,35 +91,55 @@ export function OrderFlow() {
   useEffect(() => {
     const list = listRef.current;
     if (!list) return;
-    // a step is active while it crosses the middle line of the window
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) setActive(Number((entry.target as HTMLElement).dataset.flowStep));
-      },
-      { rootMargin: "-50% 0px -50% 0px" },
-    );
-    for (const step of list.children) observer.observe(step);
-    return () => observer.disconnect();
+    const phone = window.matchMedia(PHONE);
+    let observer: IntersectionObserver | undefined;
+    const watch = () => {
+      observer?.disconnect();
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) if (entry.isIntersecting) setActive(Number((entry.target as HTMLElement).dataset.flowStep));
+        },
+        // phones swipe sideways: active = crosses the middle of the row; wider: crosses the middle line of the window
+        phone.matches ? { root: list, rootMargin: "0px -50% 0px -50%" } : { rootMargin: "-50% 0px -50% 0px" },
+      );
+      for (const step of list.children) observer.observe(step);
+    };
+    watch();
+    phone.addEventListener("change", watch);
+    return () => {
+      phone.removeEventListener("change", watch);
+      observer?.disconnect();
+    };
   }, []);
+
+  const show = (index: number) => {
+    const list = listRef.current;
+    const step = list?.children[index] as HTMLElement | undefined;
+    if (!list || !step) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    list.scrollTo({ left: step.offsetLeft - (list.clientWidth - step.offsetWidth) / 2, behavior: still ? "instant" : "smooth" });
+  };
 
   return (
     <section id="order-flow" data-analytics-region="order_flow" className="scroll-mt-20 bg-white py-16 sm:py-24">
       <Container>
         <SectionHeading tag={copy.tag} title={copy.title} body={copy.body} />
 
-        <div className="mt-12 lg:mt-0 lg:grid lg:grid-cols-[minmax(0,4fr)_minmax(0,9fr)] lg:gap-14">
+        <PhoneTabs label={copy.title} items={copy.steps.map((step) => step.name)} active={active} onSelect={show} className="mt-7" />
+
+        <div className="mt-4 md:mt-12 lg:mt-0 lg:grid lg:grid-cols-[minmax(0,4fr)_minmax(0,9fr)] lg:gap-14">
           <ol
             ref={listRef}
-            className="flow-rail relative grid gap-14 lg:block"
+            className="flow-rail no-scrollbar relative -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-10 sm:-mx-6 sm:px-6 md:mx-0 md:grid md:gap-14 md:overflow-visible md:p-0 lg:block"
             style={{ "--flow-progress": (active + 1) / SCREENS.length } as React.CSSProperties}
           >
             {copy.steps.map((step, i) => (
-              <li key={step.name} data-flow-step={i} className="pl-6 lg:flex lg:min-h-[62vh] lg:flex-col lg:justify-center lg:pl-9">
-                <h3 className={`flow-step font-display text-2xl font-bold lg:text-[2rem] ${i === active ? "text-brand-600" : "text-ink lg:text-slate-500"}`}>
+              <li key={step.name} data-flow-step={i} className="w-[86%] shrink-0 snap-center md:w-auto md:pl-6 lg:flex lg:min-h-[62vh] lg:flex-col lg:justify-center lg:pl-9">
+                <h3 className={`flow-step hidden font-display md:block text-2xl font-bold lg:text-[2rem] ${i === active ? "text-brand-600" : "text-ink lg:text-slate-500"}`}>
                   {step.name}
                 </h3>
-                <p className={`flow-step mt-3 max-w-md text-pretty text-lg leading-relaxed ${i === active ? "text-ink" : "text-slate-600"}`}>{step.text}</p>
-                <div className="device device-tablet mt-6 max-w-md md:max-w-none lg:hidden">
+                <p className={`flow-step min-h-[5.25rem] max-w-md text-pretty text-[17px] leading-relaxed md:mt-3 md:min-h-0 md:text-lg ${i === active ? "text-ink" : "text-slate-600"}`}>{step.text}</p>
+                <div className="device device-tablet mt-3 md:mt-6 lg:hidden">
                   <Image src={SCREENS[i].phone} alt={step.alt} sizes="(min-width:768px) 1px, 92vw" className="md:hidden!" />
                   <Image src={SCREENS[i].wide} alt={step.alt} sizes="(min-width:1024px) 1px, (min-width:768px) 92vw, 1px" className="hidden! md:block! lg:hidden!" />
                 </div>
@@ -150,7 +173,7 @@ export function OrderFlow() {
           data-track-source="order_flow"
           data-track-item="erp-ai"
           data-track-kind="demo"
-          className="group mt-12 inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-brand-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/30 lg:mt-4"
+          className="group mt-2 inline-flex min-h-12 md:mt-12 items-center gap-2 rounded-full bg-brand-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-brand-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/30 lg:mt-4"
         >
           {copy.demo}
           <Icon name="arrow" className="size-4 transition-transform duration-300 group-hover:translate-x-1" />

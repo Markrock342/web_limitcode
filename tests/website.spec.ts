@@ -43,30 +43,120 @@ test("news navigation from the footer works without a duplicate hash", async ({ 
   await expect(page.locator("#news-heading")).toBeInViewport();
 });
 
-test("navbar has six top-level items, dropdowns reveal every section, and Messenger is one tap away", async ({ page }) => {
+test("desktop navbar has six top-level items, dropdowns reveal every section, and Messenger is one tap away", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   const header = page.locator("header").first();
   await expect(header.locator(`a[href="${MESSENGER_URL}"]`).first()).toBeVisible();
-  const menu = header.getByRole("button", { name: dictionaries.th.nav.menu, exact: true });
-  if (await menu.isVisible()) {
-    await menu.click();
-    const mobile = page.getByTestId("nav-mobile");
-    for (const item of navItems("th")) {
-      for (const link of item.children ?? [item]) await expect(mobile.getByRole("link", { name: link.label, exact: false }).first()).toBeVisible();
-    }
-    await expect(mobile.locator(`a[href="${MESSENGER_URL}"]`)).toBeVisible();
-  } else {
-    const desktop = page.getByTestId("nav-desktop");
-    await expect(desktop.locator(":scope > li")).toHaveCount(6);
-    const services = navItems("th")[1];
-    const trigger = desktop.getByRole("button", { name: services.label });
-    await trigger.click();
-    await expect(trigger).toHaveAttribute("aria-expanded", "true");
-    for (const child of services.children ?? []) await expect(desktop.getByRole("link", { name: child.label }).first()).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(trigger).toHaveAttribute("aria-expanded", "false");
-  }
+  const desktop = page.getByTestId("nav-desktop");
+  await expect(desktop.locator(":scope > li")).toHaveCount(6);
+  const services = navItems("th")[1];
+  const trigger = desktop.getByRole("button", { name: services.label });
+  await trigger.click();
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  for (const child of services.children ?? []) await expect(desktop.getByRole("link", { name: child.label }).first()).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await expect(page.getByTestId("tabbar")).toBeHidden();
+  await expect(page.getByTestId("chat-fab")).toBeHidden();
 });
+
+test("on a phone the bottom bar, chat buttons and menu sheet are within thumb reach", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const bar = page.getByTestId("tabbar");
+  await expect(bar).toBeInViewport({ ratio: 1 });
+  await expect(bar.locator("a, button")).toHaveCount(5);
+
+  const fab = page.getByTestId("chat-fab");
+  for (const url of [LINE_URL, MESSENGER_URL]) {
+    const button = fab.locator(`a[href="${url}"]`);
+    await expect(button).toBeInViewport({ ratio: 1 });
+    const box = (await button.boundingBox())!;
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+    expect(box.y).toBeGreaterThan(844 / 2);
+    expect(box.y + box.height).toBeLessThan((await bar.boundingBox())!.y);
+  }
+
+  await bar.getByRole("button", { name: dictionaries.th.nav.menu, exact: true }).click();
+  const sheet = page.getByRole("dialog");
+  await expect(sheet).toBeVisible();
+  for (const item of navItems("th")) {
+    for (const link of item.children ?? [item]) await expect(sheet.getByRole("link", { name: link.label, exact: false }).first()).toBeVisible();
+  }
+  await page.keyboard.press("Escape");
+  await expect(sheet).toBeHidden();
+
+  await bar.getByRole("button", { name: dictionaries.th.nav.menu, exact: true }).click();
+  await sheet.getByRole("link", { name: "ขั้นตอนการทำงาน" }).click();
+  await expect(sheet).toBeHidden();
+  await expect(page.locator("#process h2")).toBeInViewport();
+});
+
+test("reading down tucks Messenger away and keeps LINE, scrolling up brings both back", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const fab = page.getByTestId("chat-fab");
+  const line = fab.locator(`a[href="${LINE_URL}"]`);
+  const messenger = fab.locator(`a[href="${MESSENGER_URL}"]`);
+  await expect(messenger).toBeVisible();
+  await page.evaluate(() => window.scrollTo({ top: 1400, behavior: "instant" }));
+  await expect(messenger).toBeHidden();
+  await expect(line).toBeVisible();
+  await page.evaluate(() => window.scrollTo({ top: 1100, behavior: "instant" }));
+  await expect(messenger).toBeVisible();
+});
+
+test("the chat buttons step aside where the page has its own contact links", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.locator("footer").evaluate((el) => el.scrollIntoView({ block: "end", behavior: "instant" }));
+  await expect(page.getByTestId("chat-fab")).toBeHidden();
+  const last = await page.locator("footer").evaluate((el) => el.getBoundingClientRect().bottom);
+  expect(last).toBeLessThanOrEqual((await page.getByTestId("tabbar").boundingBox())!.y + 1);
+});
+
+test("the contact page, which is all contact buttons, has no floating ones on top", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/contact");
+  await expect(page.getByTestId("tabbar")).toBeVisible();
+  await expect(page.getByTestId("chat-fab")).toHaveCount(0);
+});
+
+test("on a phone departments and price packages are picked from tabs", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const flow = page.locator("#order-flow");
+  await flow.scrollIntoViewIfNeeded();
+  await flow.getByRole("button", { name: "ผลิต", exact: true }).click();
+  await expect(flow.locator('[data-flow-step="3"]')).toBeInViewport({ ratio: 0.6 });
+  await expect(flow.getByRole("button", { name: "ผลิต", exact: true })).toHaveAttribute("aria-pressed", "true");
+
+  const pricing = page.locator("#pricing");
+  await expect(pricing.locator("article:visible")).toHaveCount(1);
+  await pricing.getByRole("button", { name: dictionaries.th.pricing.packages.website.title, exact: true }).click();
+  await expect(pricing.locator("article:visible")).toHaveCount(1);
+  await expect(pricing.locator("article:visible")).toContainText(dictionaries.th.pricing.packages.website.range);
+});
+
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test(`the navbar name ${reducedMotion === "reduce" ? "stays still" : "moves like a wave"} with prefers-reduced-motion: ${reducedMotion}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto("/");
+    const link = page.locator("header").first().getByRole("link", { name: "LIMIT CODE STUDIO" });
+    await expect(link).toBeVisible();
+    const heights = () => link.locator("[data-wave]").evaluateAll((els) => els.map((el) => new DOMMatrix(getComputedStyle(el).transform).f.toFixed(2)));
+    const first = await heights();
+    expect(first.length).toBe(15);
+    await page.waitForTimeout(500);
+    const second = await heights();
+    if (reducedMotion === "reduce") expect(second).toEqual(first);
+    else {
+      expect(second).not.toEqual(first);
+      expect(new Set(second).size).toBeGreaterThan(3);
+    }
+  });
+}
 
 for (const locale of ["en", "zh"] as const) {
   test(`language switch to ${locale} translates news and persists after reload`, async ({ page }) => {
@@ -255,7 +345,9 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
 
 test("the hero shows the real ERP screens", async ({ page }) => {
   await page.goto("/");
-  const stage = page.locator("[data-hero-stage]");
+  // phones get their own pair of phone screens instead of the monitor scene
+  const stage = page.locator("[data-hero-stage]:visible, [data-hero-phones]:visible");
+  await expect(stage).toHaveCount(1);
   await expect(stage.locator("img").first()).toBeVisible();
   await expect
     .poll(() => stage.locator("img").evaluateAll((imgs) => imgs.every((img) => (img as HTMLImageElement).naturalWidth > 0)))
