@@ -91,12 +91,17 @@ test("LINE buttons keep the correct destination without sending a message", asyn
   }
 });
 
-test("AI tools list shows the verified GPT-6.1 Sol label", async ({ page }) => {
+test("AI tools list shows the current model names and drops the replaced ones", async ({ page }) => {
   await page.goto("/");
-  const label = page.locator("li").getByText("GPT-6.1 Sol", { exact: true });
-  await label.scrollIntoViewIfNeeded();
-  await expect(label).toBeVisible();
-  await expect(page.getByText("GPT-6 Sol", { exact: true })).toHaveCount(0);
+  const list = page.locator("[data-tech-list]");
+  for (const name of ["GPT-6.3 Astra", "GPT-6.2 Sol", "Opus 5.6", "Sonnet 5.6", "Haiku 5.5", "Gemini Carbon"]) {
+    const label = list.getByText(name, { exact: true });
+    await label.scrollIntoViewIfNeeded();
+    await expect(label).toBeVisible();
+  }
+  for (const name of ["GPT-6.1 Sol", "Opus 5.5", "Sonnet 5.5", "Gemini 4 Hydrogen"]) {
+    await expect(page.getByText(name, { exact: true })).toHaveCount(0);
+  }
 });
 
 test("visitor counter shows a formatted mocked number only on the homepage", async ({ page }) => {
@@ -277,4 +282,31 @@ test("on a phone every step of the order walk-through carries its own screen", a
   await expect(flow.locator("[data-flow-stage]")).toBeHidden();
   await expect(flow.locator("[data-flow-step] img")).toHaveCount(6);
   for (const shot of await flow.locator("[data-flow-step] img").all()) await expect(shot).toBeVisible();
+});
+
+test("the tech strip scrolls by itself", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const strip = page.locator("[data-tech-strip]");
+  await strip.scrollIntoViewIfNeeded();
+  await page.mouse.move(0, 0);
+  const start = await strip.evaluate((el) => el.scrollLeft);
+  await expect.poll(() => strip.evaluate((el) => el.scrollLeft)).toBeGreaterThan(start + 40);
+});
+
+test("the tech strip can be dragged, and stays still on its own with reduced motion", async ({ page }) => {
+  await page.goto("/");
+  const strip = page.locator("[data-tech-strip]");
+  await strip.scrollIntoViewIfNeeded();
+  const start = await strip.evaluate((el) => el.scrollLeft);
+  await page.waitForTimeout(600);
+  expect(await strip.evaluate((el) => el.scrollLeft)).toBe(start);
+
+  const box = (await strip.boundingBox())!;
+  const y = box.y + box.height / 2;
+  await page.mouse.move(box.x + box.width * 0.8, y);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.3, y, { steps: 8 });
+  await page.mouse.up();
+  expect(await strip.evaluate((el) => el.scrollLeft)).toBeGreaterThan(start + 100);
 });

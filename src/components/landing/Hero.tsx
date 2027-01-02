@@ -5,31 +5,29 @@ import dashboard from "../../../public/showcase/erp/dashboard.jpg";
 import phoneBoard from "../../../public/showcase/erp/phone-board.jpg";
 import workOrder from "../../../public/showcase/erp/tablet-work-order.jpg";
 import { LINE_ID } from "@/lib/site";
-import { FACTORY_ERP_AI_DEMO } from "@/lib/factory-erp-ai";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import type { Locale } from "@/lib/i18n/config";
-import { Container, LineButton } from "@/components/ui";
+import { Container, GhostButton, LineButton } from "@/components/ui";
 import { Icon } from "@/components/Icon";
+import { BrandWordmark, Logo } from "@/components/Logo";
+import { Typewriter } from "@/components/Typewriter";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
-const COPY: Record<Locale, { demo: string; monitor: string; tablet: string; phone: string; note: string }> = {
+const COPY: Record<Locale, { monitor: string; tablet: string; phone: string; note: string }> = {
   th: {
-    demo: "ลองเดโม ERP",
     monitor: "หน้าภาพรวมธุรกิจของ LCS ERP + AI พร้อมสรุปงานประจำวัน",
     tablet: "ใบสั่งผลิตบนแท็บเล็ต แสดงขั้นตอน เครื่องจักร และความคืบหน้า",
     phone: "บอร์ดงานผลิตบนมือถือ",
     note: "หน้าจอจริงจากเดโม LCS ERP + AI · ข้อมูลตัวอย่าง",
   },
   en: {
-    demo: "Try the ERP demo",
     monitor: "LCS ERP + AI business overview with the daily summary",
     tablet: "A work order on a tablet with its steps, machines and progress",
     phone: "The production board on a phone",
     note: "Real screens from the LCS ERP + AI demo · sample data",
   },
   zh: {
-    demo: "试用 ERP 演示",
     monitor: "LCS ERP + AI 业务总览与每日摘要",
     tablet: "平板上的生产工单，显示工序、设备与进度",
     phone: "手机上的生产看板",
@@ -41,50 +39,71 @@ export function Hero() {
   const { t, locale } = useLocale();
   const copy = COPY[locale] ?? COPY.th;
 
-  return (
-    <section className="relative isolate overflow-hidden bg-white" data-analytics-region="hero">
-      {/* the blue field stops short of the screens, so they stand over its lower edge */}
-      <div aria-hidden className="absolute inset-x-0 top-0 bottom-[calc(9vw+3.25rem)] -z-10 bg-brand-600 lg:bottom-28" />
+  const phrases = [...t.hero.phrases];
 
-      <Container className="max-w-7xl! grid gap-10 pt-12 sm:pt-16 lg:grid-cols-2 lg:gap-5 lg:pt-20">
-        <div className="min-w-0 text-white lg:pb-52 lg:pt-6">
+  return (
+    <section className="relative isolate overflow-hidden" data-analytics-region="hero">
+      <div aria-hidden className="hero-backdrop absolute inset-0 -z-20" />
+      <div aria-hidden className="hero-dots absolute inset-0 -z-10" />
+
+      <Container className="grid gap-12 pt-10 sm:pt-14 lg:grid-cols-2 lg:items-center lg:gap-8 lg:pt-16">
+        <div className="min-w-0 lg:pr-10">
+          <div className="hero-in flex items-center gap-3" style={delay(0)}>
+            <Logo className="size-10 shrink-0" />
+            <div className="min-w-0">
+              <BrandWordmark className="text-base" />
+              <p className="text-sm text-slate-600">{t.hero.eyebrow}</p>
+            </div>
+          </div>
+
           <h1
-            className={`hero-in text-balance font-display font-bold leading-[1.12] tracking-tight ${
-              locale === "en" ? "text-[clamp(2.4rem,1.6rem+2.8vw,4rem)]" : "text-[clamp(2.6rem,1.5rem+4.4vw,5rem)]"
-            }`}
-            style={delay(0)}
+            className="hero-in mt-6 font-display text-[clamp(2.1rem,1.4rem+3vw,3.6rem)] font-extrabold leading-[1.14] tracking-tight text-ink"
+            style={delay(80)}
           >
-            {t.hero.lead}
-            {/* Thai joins the two words; English and Chinese need the gap before "ERP" */}
-            {locale === "th" ? "" : " "}
-            {t.hero.phrases[0]}
-            {t.hero.trail ? <span className={locale === "th" ? "block" : ""}> {t.hero.trail}</span> : null}
+            <span className="block">{t.hero.lead}</span>
+            <span className="block min-h-[1.14em] text-brand-600">
+              <Typewriter key={phrases.join("|")} phrases={phrases} />
+            </span>
+            {t.hero.trail ? <span className="block">{t.hero.trail}</span> : null}
           </h1>
-          <p className="hero-in mt-6 max-w-xl text-pretty text-lg leading-relaxed text-white/90" style={delay(80)}>
+
+          <p className="hero-in mt-6 max-w-xl text-pretty text-lg leading-relaxed text-slate-600" style={delay(160)}>
             {t.hero.body}
           </p>
-          <div className="hero-in mt-8 flex flex-col gap-3 sm:flex-row" style={delay(160)}>
-            <LineButton className="bg-white! text-ink! [&>svg:first-child]:text-[#06C755]" trackingSource="hero">
+
+          <div className="hero-in mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" style={delay(240)}>
+            <LineButton className="btn-sheen-auto w-full sm:w-auto" trackingSource="hero">
               {t.hero.ctaLine}
             </LineButton>
-            <a
-              href={FACTORY_ERP_AI_DEMO}
-              data-track-event="work_open"
-              data-track-source="hero"
-              data-track-item="erp-ai"
-              data-track-kind="demo"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 font-semibold text-white transition-colors hover:bg-brand-900 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/60"
-            >
-              {copy.demo}
+            <GhostButton href="/showcase" className="w-full sm:w-auto">
+              {t.hero.ctaGhost}
               <Icon name="arrow" className="size-4 transition-transform duration-300 ease-out-quart group-hover:translate-x-1" />
-            </a>
+            </GhostButton>
           </div>
-          <p className="hero-in mt-5 text-sm text-white/85" style={delay(220)}>
-            {t.hero.lineHint} <span className="font-semibold text-white">{LINE_ID}</span>
+
+          <p className="hero-in mt-4 text-sm text-slate-600" style={delay(280)}>
+            {t.hero.lineHint} <span className="font-semibold text-ink">{LINE_ID}</span>
           </p>
+
+          <dl
+            className="hero-in mt-8 hidden max-w-xl gap-x-6 gap-y-3 border-t border-line pt-5 sm:flex sm:flex-wrap"
+            style={delay(340)}
+          >
+            {t.why.stats.map((stat) => (
+              <div key={stat.k} className="flex items-start gap-2.5">
+                <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white">
+                  <Icon name="check" className="size-3" />
+                </span>
+                <div className="min-w-0">
+                  <dt className="text-sm font-semibold text-ink">{stat.k}</dt>
+                  <dd className="text-xs text-slate-600">{stat.v}</dd>
+                </div>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        <div data-hero-stage className="hero-stage relative -mr-[32%] sm:mr-0 lg:mr-[calc((80rem-100vw)/2-9vw)] lg:self-end">
+        <div data-hero-stage className="hero-stage relative -mr-[32%] sm:mr-0 lg:mr-[calc((72rem-100vw)/2-9vw)]">
           <div className="device device-monitor stage-in sm:ml-[8%] lg:ml-[6%]" style={delay(60)}>
             <Image src={dashboard} alt={copy.monitor} sizes="(min-width:1024px) 64vw, 125vw" loading="eager" fetchPriority="high" />
           </div>
@@ -96,8 +115,8 @@ export function Hero() {
           </div>
         </div>
       </Container>
-      <Container className="max-w-7xl!">
-        <p className="pb-6 pt-[calc(6vw+1.5rem)] text-sm text-slate-600 lg:pt-20 lg:text-right">{copy.note}</p>
+      <Container>
+        <p className="pb-8 pt-[calc(6vw+1.5rem)] text-sm text-slate-600 lg:pt-16 lg:text-right">{copy.note}</p>
       </Container>
     </section>
   );

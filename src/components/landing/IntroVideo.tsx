@@ -12,10 +12,10 @@ export function IntroVideo() {
   const base = `/video/limitcode-intro${SUFFIX[locale]}`;
 
   return (
-    <section id="intro-video" data-analytics-region="homepage_video" className="scroll-mt-20 bg-white pb-16 pt-16 sm:pb-24 sm:pt-24">
-      <Container className="max-w-7xl!">
+    <section id="intro-video" data-analytics-region="homepage_video" className="scroll-mt-20 py-12 sm:py-16">
+      <Container>
         <Reveal>
-          <SectionHeading title={t.video.title} body={t.video.body} className="max-w-3xl" />
+          <SectionHeading tag={t.video.tag} title={t.video.title} body={t.video.body} className="max-w-3xl" />
         </Reveal>
 
         <Reveal className="mt-10">

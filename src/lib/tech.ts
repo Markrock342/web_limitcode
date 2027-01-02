@@ -72,17 +72,22 @@ export const TECH: TechItem[] = [
   { name: "Codex", group: "Tools", icon: "", color: "FFFFFF", local: "/tech/codex.svg" },
   { name: "Claude Code", group: "Tools", icon: "", color: "D97757", local: "/tech/claude.svg" },
   // AI
+  // Model names checked against each vendor's docs on 2 January 2027
   { name: "OpenAI", group: "AI", icon: "", color: "FFFFFF", local: "/tech/openai.svg" },
-  { name: "GPT-6 Astra", group: "AI", icon: "", color: "10A37F", local: "/tech/gpt.svg" },
-  { name: "GPT-6.1 Sol", group: "AI", icon: "", color: "10A37F", local: "/tech/gpt.svg" },
-  { name: "Opus 5.5", group: "AI", icon: "", color: "D97757", local: "/tech/opus.svg" },
+  { name: "GPT-6.3 Astra", group: "AI", icon: "", color: "10A37F", local: "/tech/gpt.svg" },
+  { name: "GPT-6.2 Sol", group: "AI", icon: "", color: "10A37F", local: "/tech/gpt.svg" },
+  { name: "GPT-6 Luna", group: "AI", icon: "", color: "10A37F", local: "/tech/gpt.svg" },
+  { name: "Opus 5.6", group: "AI", icon: "", color: "D97757", local: "/tech/opus.svg" },
   { name: "Fable 5.2", group: "AI", icon: "", color: "A78BFA", local: "/tech/claude.svg" },
-  { name: "Sonnet 5.5", group: "AI", icon: "", color: "D97757", local: "/tech/claude.svg" },
+  { name: "Sonnet 5.6", group: "AI", icon: "", color: "D97757", local: "/tech/claude.svg" },
+  { name: "Haiku 5.5", group: "AI", icon: "", color: "D97757", local: "/tech/claude.svg" },
+  { name: "Gemini Carbon", group: "AI", icon: "", color: "8E75B2", local: "/tech/gemini.svg" },
+  { name: "Gemini Neon", group: "AI", icon: "", color: "8E75B2", local: "/tech/gemini.svg" },
+  { name: "Gemini Helium", group: "AI", icon: "", color: "8E75B2", local: "/tech/gemini.svg" },
   { name: "DeepSeek V4 Pro", group: "AI", icon: "", color: "4D6BFE", local: "/tech/deepseek.svg" },
   { name: "DeepSeek V4.1 Flash", group: "AI", icon: "", color: "4D6BFE", local: "/tech/deepseek.svg" },
   { name: "Composer 2.5", group: "AI", icon: "", color: "FFFFFF", local: "/tech/composer.svg" },
   { name: "Grok 4.7", group: "AI", icon: "", color: "FFFFFF", local: "/tech/grok.svg" },
-  { name: "Gemini 4 Hydrogen", group: "AI", icon: "", color: "8E75B2", local: "/tech/gemini.svg" },
 ];
 
 export const TECH_GROUPS: TechGroup[] = [
@@ -96,6 +101,66 @@ export const TECH_GROUPS: TechGroup[] = [
   "Tools",
   "AI",
 ];
+
+export const GROUP_STYLE: Record<
+  TechGroup,
+  { title: string; accent: string; glow: string; label: string }
+> = {
+  Languages: {
+    title: "ภาษา",
+    accent: "from-rose-400 to-pink-500",
+    glow: "bg-rose-400/20",
+    label: "text-rose-300",
+  },
+  Frontend: {
+    title: "Frontend",
+    accent: "from-cyan-400 to-sky-500",
+    glow: "bg-cyan-400/20",
+    label: "text-cyan-300",
+  },
+  Mobile: {
+    title: "Mobile",
+    accent: "from-violet-400 to-purple-500",
+    glow: "bg-violet-400/20",
+    label: "text-violet-300",
+  },
+  Backend: {
+    title: "Backend",
+    accent: "from-amber-400 to-orange-500",
+    glow: "bg-amber-400/20",
+    label: "text-amber-300",
+  },
+  Database: {
+    title: "Database",
+    accent: "from-blue-400 to-indigo-500",
+    glow: "bg-blue-400/20",
+    label: "text-blue-300",
+  },
+  Hosting: {
+    title: "Hosting",
+    accent: "from-slate-200 to-white",
+    glow: "bg-white/10",
+    label: "text-slate-200",
+  },
+  Integration: {
+    title: "Integration",
+    accent: "from-emerald-400 to-green-500",
+    glow: "bg-emerald-400/20",
+    label: "text-emerald-300",
+  },
+  Tools: {
+    title: "Tools",
+    accent: "from-fuchsia-400 to-pink-500",
+    glow: "bg-fuchsia-400/20",
+    label: "text-fuchsia-300",
+  },
+  AI: {
+    title: "AI",
+    accent: "from-teal-300 to-cyan-400",
+    glow: "bg-teal-400/20",
+    label: "text-teal-300",
+  },
+};
 
 /** Simple Icons CDN — brand SVG logos */
 export function techIconUrl(slug: string, color: string) {

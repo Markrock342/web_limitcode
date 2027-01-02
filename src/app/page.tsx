@@ -19,19 +19,19 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main className="bg-white">
+      <main className="bg-canvas">
         <Hero />
-        <Clients />
         <OrderFlow />
         <ErpAiSpotlight />
+        <Clients />
+        <PressCoverage />
+        <IntroVideo />
         <ShowcasePreview />
         <UseCases />
         <Services />
         <Pricing />
-        <Process />
         <WhyUs />
-        <PressCoverage />
-        <IntroVideo />
+        <Process />
         <TechStack />
         <Contact />
       </main>

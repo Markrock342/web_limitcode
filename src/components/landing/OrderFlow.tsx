@@ -28,8 +28,9 @@ const SCREENS: { shot: StaticImageData; fx: number; fy: number; zoom: number; ph
 ];
 
 type Step = { name: string; text: string; alt: string };
-const COPY: Record<Locale, { title: string; body: string; demo: string; steps: Step[] }> = {
+const COPY: Record<Locale, { tag: string; title: string; body: string; demo: string; steps: Step[] }> = {
   th: {
+    tag: "งานในโรงงาน",
     title: "ทุกแผนกทำงานต่อกัน ในระบบเดียว",
     body: "ฝ่ายขายเปิดออเดอร์ จัดซื้อ คลัง และฝ่ายผลิตทำงานต่อจากข้อมูลชุดเดียวกัน ไม่ต้องส่งไฟล์หรือพิมพ์ซ้ำ",
     demo: "ลองกดเองในเดโม",
@@ -43,6 +44,7 @@ const COPY: Record<Locale, { title: string; body: string; demo: string; steps: S
     ],
   },
   en: {
+    tag: "Across departments",
     title: "Work moves through every department in one system",
     body: "Sales opens the order, then purchasing, the warehouse and production carry on from the same data. No files to pass around, nothing typed twice.",
     demo: "Click through the demo",
@@ -56,6 +58,7 @@ const COPY: Record<Locale, { title: string; body: string; demo: string; steps: S
     ],
   },
   zh: {
+    tag: "跨部门协作",
     title: "业务流经每个部门，都在同一套系统里",
     body: "销售开单后，采购、仓库和生产用同一份数据继续处理，不用传文件，也不用重复录入。",
     demo: "在演示系统中试用",
@@ -92,8 +95,8 @@ export function OrderFlow() {
 
   return (
     <section id="order-flow" data-analytics-region="order_flow" className="scroll-mt-20 bg-white py-16 sm:py-24">
-      <Container className="max-w-7xl!">
-        <SectionHeading title={copy.title} body={copy.body} />
+      <Container>
+        <SectionHeading tag={copy.tag} title={copy.title} body={copy.body} />
 
         <div className="mt-12 lg:mt-0 lg:grid lg:grid-cols-[minmax(0,4fr)_minmax(0,9fr)] lg:gap-14">
           <ol
@@ -120,7 +123,7 @@ export function OrderFlow() {
             ))}
           </ol>
 
-          <div data-flow-stage className="hidden lg:mr-[clamp(-10rem,calc((80rem-100vw)/2+2rem),0rem)] lg:sticky lg:top-[calc(50vh+var(--header-h)/2-min(18vw,37vh))] lg:block lg:self-start">
+          <div data-flow-stage className="hidden lg:mr-[clamp(-10rem,calc((72rem-100vw)/2+2rem),0rem)] lg:sticky lg:top-[calc(50vh+var(--header-h)/2-min(18vw,37vh))] lg:block lg:self-start">
             <div className="device device-monitor">
               <div className="relative aspect-16/10 max-h-[70vh] w-full overflow-hidden rounded-[10px] bg-white">
                 {SCREENS.map(({ shot, fx, fy, zoom }, i) => (

@@ -173,6 +173,27 @@ body {
 }
 .animate-aurora { animation: aurora 18s ease-in-out infinite; }
 
+/* Spinning colour halo behind a featured image */
+@keyframes aura-spin {
+  to { transform: rotate(360deg); }
+}
+.aura-ring {
+  background: conic-gradient(from 0deg, #8b5cf6, #1479ef, #22d3ee, #d946ef, #8b5cf6);
+  filter: blur(34px);
+  animation: aura-spin 10s linear infinite;
+}
+
+/* Light running along a "before → after" connector */
+@keyframes flow-run {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.flow-line {
+  background-image: linear-gradient(90deg, transparent 0%, var(--flow, #8b5cf6) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: flow-run 2.4s linear infinite;
+}
+
 /* Button sheen — light sweep across primary CTAs */
 .btn-sheen {
   position: relative;
@@ -188,6 +209,12 @@ body {
   transition: transform 0.7s var(--ease-out-quart);
 }
 .btn-sheen:hover::after { transform: translateX(135%) skewX(-18deg); }
+@keyframes sheen-auto {
+  0% { transform: translateX(-135%) skewX(-18deg); }
+  16%, 100% { transform: translateX(135%) skewX(-18deg); }
+}
+.btn-sheen-auto::after { animation: sheen-auto 6.5s var(--ease-out-quart) 2.4s infinite; }
+
 /* Terminal caret */
 @keyframes caret-blink {
   0%, 48% { opacity: 1; }
@@ -308,9 +335,12 @@ body {
   }
   .animate-float-slow,
   .animate-aurora,
+  .aura-ring,
+  .flow-line,
   .animate-caret,
   .node-pulse,
-  .scan-line {
+  .scan-line,
+  .btn-sheen-auto::after {
     animation: none;
   }
   .status-run,
@@ -386,7 +416,19 @@ body {
   background: rgba(20, 121, 239, 0.22);
 }
 
-/* ── Homepage hero: brand-blue field, real ERP screens standing over its lower edge ── */
+/* ── Homepage hero ─────────────────────────────────────────── */
+.hero-backdrop {
+  background:
+    radial-gradient(60rem 36rem at 78% 30%, rgba(20, 121, 239, 0.16), transparent 62%),
+    radial-gradient(40rem 28rem at 8% 0%, rgba(116, 182, 255, 0.18), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, var(--color-canvas) 100%);
+}
+.hero-dots {
+  background-image: radial-gradient(rgba(10, 20, 48, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, black, transparent 75%);
+}
+/* ── Real ERP screens in the hero ── */
 .hero-stage { perspective: 2000px; }
 @keyframes stage-in {
   from { transform: translate3d(0, 46px, 0) rotateX(9deg); }
@@ -609,11 +651,11 @@ html[data-promo] {
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: var(--color-brand-600);
+  background: var(--color-ink);
   color: #fff;
   transition: background-color 0.25s var(--ease-out-quart), transform 0.25s var(--ease-out-quart);
 }
-.erp-ring-btn:hover { background: var(--color-brand-500); }
+.erp-ring-btn:hover { background: var(--color-brand-600); }
 .erp-ring-btn:active { transform: scale(0.94); }
 .erp-ring-btn:focus-visible {
   outline: 3px solid var(--color-brand-400);

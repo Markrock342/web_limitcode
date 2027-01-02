@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import { LINE_ID, LINE_URL, MESSENGER_URL } from "@/lib/site";
+import { Icon } from "./Icon";
 
 export function Container({
   children,
@@ -20,6 +21,29 @@ export function SectionTag({ children }: { children: React.ReactNode }) {
   return (
     <span className="inline-flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-700">
       <span aria-hidden className="h-px w-7 bg-brand-500" />
+      {children}
+    </span>
+  );
+}
+
+/** Pill label above section headings (shadcn/ui Badge pattern). */
+export function Badge({
+  children,
+  className = "",
+  tone = "brand",
+}: {
+  children: React.ReactNode;
+  className?: string;
+  tone?: "brand" | "dark";
+}) {
+  const toneClass =
+    tone === "dark"
+      ? "border-white/15 bg-white/10 text-white"
+      : "border-brand-200/80 bg-white text-brand-700 shadow-card";
+  return (
+    <span
+      className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold ${toneClass} ${className}`}
+    >
       {children}
     </span>
   );
@@ -60,14 +84,16 @@ export function Phrases({ text }: { text: string }) {
   ));
 }
 
-/** Standard section header: title, body. */
+/** Standard section header: badge, title, body. */
 export function SectionHeading({
+  tag,
   title,
   body,
   id,
   align = "left",
   className = "",
 }: {
+  tag: React.ReactNode;
   title: React.ReactNode;
   body?: React.ReactNode;
   id?: string;
@@ -76,14 +102,15 @@ export function SectionHeading({
 }) {
   const center = align === "center";
   return (
-    <div className={`${center ? "mx-auto text-center" : ""} max-w-3xl ${className}`}>
+    <div className={`${center ? "mx-auto text-center" : ""} max-w-2xl ${className}`}>
+      <Badge>{tag}</Badge>
       <h2
         id={id}
-        className="text-balance font-display text-[clamp(1.9rem,1.2rem+2.6vw,3.25rem)] font-bold leading-[1.18] tracking-tight text-ink"
+        className="mt-4 text-balance font-display text-[clamp(1.75rem,1.2rem+2vw,2.6rem)] font-bold leading-tight tracking-tight text-ink"
       >
         {typeof title === "string" ? <Phrases text={title} /> : title}
       </h2>
-      {body ? <p className="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-slate-600">{body}</p> : null}
+      {body ? <p className="mt-4 text-pretty text-lg leading-relaxed text-slate-600">{body}</p> : null}
     </div>
   );
 }
@@ -141,6 +168,12 @@ export function LineButton({
       <LineGlyph className="size-5 shrink-0" />
       {iconOnly ? null : <span className="min-w-0 text-center">{children}</span>}
       {showId && !iconOnly ? <span className="font-mono text-sm opacity-90">{LINE_ID}</span> : null}
+      {iconOnly ? null : (
+        <Icon
+          name="arrow"
+          className="hidden size-4 -translate-x-0.5 opacity-0 transition-all sm:block group-hover:translate-x-0 group-hover:opacity-100"
+        />
+      )}
     </a>
   );
 }
