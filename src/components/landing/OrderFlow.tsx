@@ -3,6 +3,12 @@
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import dashboard from "../../../public/showcase/erp/dashboard.jpg";
+import phoneDashboard from "../../../public/showcase/erp/phone-dashboard.jpg";
+import phoneProduction from "../../../public/showcase/erp/phone-production.jpg";
+import phonePurchase from "../../../public/showcase/erp/phone-purchase.jpg";
+import phoneQc from "../../../public/showcase/erp/phone-qc.jpg";
+import phoneSales from "../../../public/showcase/erp/phone-sales.jpg";
+import phoneStock from "../../../public/showcase/erp/phone-stock.jpg";
 import production from "../../../public/showcase/erp/production.jpg";
 import purchase from "../../../public/showcase/erp/purchase.jpg";
 import qc from "../../../public/showcase/erp/qc.jpg";
@@ -15,16 +21,16 @@ import { Icon } from "@/components/Icon";
 import { Container, SectionHeading } from "@/components/ui";
 
 /**
- * Screens in the order work moves through a factory. fx/fy is the point the camera pushes in on;
- * phones get their own point because a small screen can only show part of the page legibly.
+ * Screens in the order work moves through a factory, always shown whole.
+ * Phones get the ERP's own phone layout, because a desktop screen shrunk to 340px cannot be read.
  */
-const SCREENS: { shot: StaticImageData; fx: number; fy: number; zoom: number; phone: [number, number] }[] = [
-  { shot: sales, fx: 19, fy: 16, zoom: 1.4, phone: [14, 20] },
-  { shot: purchase, fx: 100, fy: 8, zoom: 1.065, phone: [14, 22] },
-  { shot: stock, fx: 100, fy: 84, zoom: 1.065, phone: [100, 72] },
-  { shot: production, fx: 100, fy: 40, zoom: 1.065, phone: [100, 42] },
-  { shot: qc, fx: 100, fy: 12, zoom: 1.065, phone: [100, 42] },
-  { shot: dashboard, fx: 20, fy: 30, zoom: 1.4, phone: [13, 42] },
+const SCREENS: { wide: StaticImageData; phone: StaticImageData }[] = [
+  { wide: sales, phone: phoneSales },
+  { wide: purchase, phone: phonePurchase },
+  { wide: stock, phone: phoneStock },
+  { wide: production, phone: phoneProduction },
+  { wide: qc, phone: phoneQc },
+  { wide: dashboard, phone: phoneDashboard },
 ];
 
 type Step = { name: string; text: string; alt: string };
@@ -110,23 +116,18 @@ export function OrderFlow() {
                   {step.name}
                 </h3>
                 <p className={`flow-step mt-3 max-w-md text-pretty text-lg leading-relaxed ${i === active ? "text-ink" : "text-slate-600"}`}>{step.text}</p>
-                <div className="shot-frame mt-6 lg:hidden">
-                  <Image
-                    src={SCREENS[i].shot}
-                    alt={step.alt}
-                    sizes="(min-width:1024px) 1px, 170vw"
-                    className="h-auto w-full scale-[1.75]"
-                    style={{ transformOrigin: SCREENS[i].phone.map((v) => `${v}%`).join(" ") }}
-                  />
+                <div className="device device-tablet mt-6 max-w-md md:max-w-none lg:hidden">
+                  <Image src={SCREENS[i].phone} alt={step.alt} sizes="(min-width:768px) 1px, 92vw" className="md:hidden!" />
+                  <Image src={SCREENS[i].wide} alt={step.alt} sizes="(min-width:1024px) 1px, (min-width:768px) 92vw, 1px" className="hidden! md:block! lg:hidden!" />
                 </div>
               </li>
             ))}
           </ol>
 
           <div data-flow-stage className="hidden lg:mr-[clamp(-10rem,calc((72rem-100vw)/2+2rem),0rem)] lg:sticky lg:top-[calc(50vh+var(--header-h)/2-min(18vw,37vh))] lg:block lg:self-start">
-            <div className="device device-monitor">
-              <div className="relative aspect-16/10 max-h-[70vh] w-full overflow-hidden rounded-[10px] bg-white">
-                {SCREENS.map(({ shot, fx, fy, zoom }, i) => (
+            <div className="device device-monitor max-w-[calc(112vh+22px)]">
+              <div className="relative aspect-16/10 w-full overflow-hidden rounded-[10px] bg-white">
+                {SCREENS.map(({ wide }, i) => (
                   <div
                     key={i}
                     data-flow-screen={i}
@@ -134,9 +135,8 @@ export function OrderFlow() {
                     data-active={i === active || undefined}
                     aria-hidden={i !== active}
                     className="flow-screen"
-                    style={{ "--fx": `${fx}%`, "--fy": `${fy}%`, "--zoom": zoom } as React.CSSProperties}
                   >
-                    <Image src={shot} alt={copy.steps[i].alt} sizes="(min-width:1024px) 80vw, 1px" className="h-auto w-full" />
+                    <Image src={wide} alt={copy.steps[i].alt} sizes="(min-width:1024px) 62vw, 1px" className="h-auto w-full" />
                   </div>
                 ))}
               </div>

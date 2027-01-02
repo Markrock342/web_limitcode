@@ -280,8 +280,8 @@ test("on a phone every step of the order walk-through carries its own screen", a
   await page.goto("/");
   const flow = page.locator("#order-flow");
   await expect(flow.locator("[data-flow-stage]")).toBeHidden();
-  await expect(flow.locator("[data-flow-step] img")).toHaveCount(6);
-  for (const shot of await flow.locator("[data-flow-step] img").all()) await expect(shot).toBeVisible();
+  await expect(flow.locator("[data-flow-step] img:visible")).toHaveCount(6);
+  for (const shot of await flow.locator("[data-flow-step] img:visible").all()) await expect(shot).toBeVisible();
 });
 
 test("the tech strip scrolls by itself", async ({ page }) => {
@@ -310,3 +310,25 @@ test("the tech strip can be dragged, and stays still on its own with reduced mot
   await page.mouse.up();
   expect(await strip.evaluate((el) => el.scrollLeft)).toBeGreaterThan(start + 100);
 });
+
+for (const width of [390, 900, 1440]) {
+  test(`the walk-through shows each ERP screen whole, not zoomed in, at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const steps = page.locator("#order-flow [data-flow-step]");
+    for (let i = 0; i < 6; i++) {
+      await steps.nth(i).evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+      const shot = width < 1024 ? steps.nth(i).locator("img:visible") : page.locator("#order-flow [data-flow-screen][data-active] img");
+      await expect(shot).toHaveCount(1);
+      await expect
+        .poll(() =>
+          shot.evaluate((img) => {
+            const inner = img.getBoundingClientRect();
+            const frame = img.parentElement!.getBoundingClientRect();
+            return Math.max(frame.left - inner.left, inner.right - frame.right, frame.top - inner.top, inner.bottom - frame.bottom);
+          }),
+        )
+        .toBeLessThanOrEqual(1);
+    }
+  });
+}
