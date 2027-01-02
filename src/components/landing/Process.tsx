@@ -10,10 +10,10 @@ export function Process() {
   const { t } = useLocale();
 
   return (
-    <section id="process" className="scroll-mt-20 py-16 sm:py-24">
-      <Container className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+    <section id="process" className="scroll-mt-20 bg-canvas py-16 sm:py-24">
+      <Container className="max-w-7xl! grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
         <Reveal className="lg:sticky lg:top-[calc(var(--header-h)+2.5rem)] lg:self-start">
-          <SectionHeading tag={t.process.tag} title={t.process.title} body={t.process.body} />
+          <SectionHeading title={t.process.title} body={t.process.body} />
         </Reveal>
 
         <ol className="process-track relative">

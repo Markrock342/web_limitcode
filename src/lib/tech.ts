@@ -97,66 +97,6 @@ export const TECH_GROUPS: TechGroup[] = [
   "AI",
 ];
 
-export const GROUP_STYLE: Record<
-  TechGroup,
-  { title: string; accent: string; glow: string; label: string }
-> = {
-  Languages: {
-    title: "ภาษา",
-    accent: "from-rose-400 to-pink-500",
-    glow: "bg-rose-400/20",
-    label: "text-rose-300",
-  },
-  Frontend: {
-    title: "Frontend",
-    accent: "from-cyan-400 to-sky-500",
-    glow: "bg-cyan-400/20",
-    label: "text-cyan-300",
-  },
-  Mobile: {
-    title: "Mobile",
-    accent: "from-violet-400 to-purple-500",
-    glow: "bg-violet-400/20",
-    label: "text-violet-300",
-  },
-  Backend: {
-    title: "Backend",
-    accent: "from-amber-400 to-orange-500",
-    glow: "bg-amber-400/20",
-    label: "text-amber-300",
-  },
-  Database: {
-    title: "Database",
-    accent: "from-blue-400 to-indigo-500",
-    glow: "bg-blue-400/20",
-    label: "text-blue-300",
-  },
-  Hosting: {
-    title: "Hosting",
-    accent: "from-slate-200 to-white",
-    glow: "bg-white/10",
-    label: "text-slate-200",
-  },
-  Integration: {
-    title: "Integration",
-    accent: "from-emerald-400 to-green-500",
-    glow: "bg-emerald-400/20",
-    label: "text-emerald-300",
-  },
-  Tools: {
-    title: "Tools",
-    accent: "from-fuchsia-400 to-pink-500",
-    glow: "bg-fuchsia-400/20",
-    label: "text-fuchsia-300",
-  },
-  AI: {
-    title: "AI",
-    accent: "from-teal-300 to-cyan-400",
-    glow: "bg-teal-400/20",
-    label: "text-teal-300",
-  },
-};
-
 /** Simple Icons CDN — brand SVG logos */
 export function techIconUrl(slug: string, color: string) {
   return `https://cdn.simpleicons.org/${slug}/${color}`;

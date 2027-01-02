@@ -198,7 +198,7 @@ export function ErpRing3D() {
                 aria-hidden={!isFront}
                 draggable={false}
                 data-track-event="work_open"
-                data-track-source="hero_ring"
+                data-track-source="showcase_ring"
                 data-track-item={demo.slug}
                 data-track-kind={kind === "live" ? "live" : "demo"}
                 className="erp-screen"
@@ -219,7 +219,6 @@ export function ErpRing3D() {
                     draggable={false}
                     sizes="(max-width:640px) 78vw, 560px"
                     className="object-cover object-top"
-                    priority={i < 3}
                   />
                 </span>
               </a>
@@ -236,26 +235,26 @@ export function ErpRing3D() {
 
         <div className="min-w-0 text-center" aria-live="polite">
           <p
-            className={`inline-flex items-center gap-1.5 text-xs font-semibold ${current?.kind === "live" ? "text-emerald-700" : "text-brand-700"}`}
+            className={`inline-flex items-center gap-1.5 text-xs font-semibold ${current?.kind === "live" ? "text-emerald-300" : "text-brand-300"}`}
           >
-            <span aria-hidden className={`size-1.5 rounded-full ${current?.kind === "live" ? "bg-emerald-500" : "bg-brand-500"}`} />
+            <span aria-hidden className={`size-1.5 rounded-full ${current?.kind === "live" ? "bg-emerald-400" : "bg-brand-400"}`} />
             {current?.kind === "live" ? copy.live : copy.erp}
           </p>
-          <p className="mt-1 truncate font-display text-lg font-bold text-ink sm:text-xl">{current?.demo.name}</p>
-          <p className="mt-0.5 truncate text-sm text-slate-600">{current?.demo.tagline}</p>
+          <p className="mt-1 truncate font-display text-lg font-bold text-white sm:text-xl">{current?.demo.name}</p>
+          <p className="mt-0.5 truncate text-sm text-white/75">{current?.demo.tagline}</p>
           <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
             <a
               href={currentHref}
               {...(currentHref.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               data-track-event="work_open"
-              data-track-source="hero_ring_caption"
+              data-track-source="showcase_ring_caption"
               data-track-item={current?.demo.slug}
-              className="inline-flex min-h-9 items-center gap-1 text-sm font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800"
+              className="inline-flex min-h-9 items-center gap-1 text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
             >
               {current?.kind === "live" ? copy.openLive : copy.openErp}
               <Icon name="arrow" className="size-3.5 -rotate-45" />
             </a>
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white/70">
               <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
                 <path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-1.5a1.5 1.5 0 0 1 3 0V12m0-.5a1.5 1.5 0 0 1 3 0V13m0-.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-4.8-2.4L5 15.5a1.6 1.6 0 0 1 2.4-2.1L8 14" strokeLinecap="round" strokeLinejoin="round" />
               </svg>

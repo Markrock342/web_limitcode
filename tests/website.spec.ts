@@ -247,3 +247,34 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
     }
   });
 }
+
+test("the hero shows the real ERP screens", async ({ page }) => {
+  await page.goto("/");
+  const stage = page.locator("[data-hero-stage]");
+  await expect(stage.locator("img").first()).toBeVisible();
+  await expect
+    .poll(() => stage.locator("img").evaluateAll((imgs) => imgs.every((img) => (img as HTMLImageElement).naturalWidth > 0)))
+    .toBe(true);
+});
+
+test("the order walk-through swaps the screen as each department scrolls past", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  const flow = page.locator("#order-flow");
+  const steps = flow.locator("[data-flow-step]");
+  await expect(steps).toHaveCount(6);
+  for (const index of [0, 3, 5, 1]) {
+    await steps.nth(index).evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect(flow.locator("[data-flow-screen][data-active]")).toHaveAttribute("data-flow-screen", String(index));
+    await expect(flow.locator("[data-flow-stage]")).toBeInViewport({ ratio: 0.9 });
+  }
+});
+
+test("on a phone every step of the order walk-through carries its own screen", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const flow = page.locator("#order-flow");
+  await expect(flow.locator("[data-flow-stage]")).toBeHidden();
+  await expect(flow.locator("[data-flow-step] img")).toHaveCount(6);
+  for (const shot of await flow.locator("[data-flow-step] img").all()) await expect(shot).toBeVisible();
+});

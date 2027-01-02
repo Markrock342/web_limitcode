@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
-import { IBM_Plex_Sans_Thai, Sora } from "next/font/google";
+import { Anuphan, IBM_Plex_Sans_Thai, Sora } from "next/font/google";
 import { JsonLd } from "@/components/JsonLd";
 import { LocaleProvider } from "@/components/i18n/LocaleProvider";
 import { AnalyticsTracker } from "@/components/AnalyticsTracker";
@@ -24,7 +24,14 @@ const thai = IBM_Plex_Sans_Thai({
 const display = Sora({
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
-  variable: "--font-display",
+  variable: "--font-sora",
+  display: "swap",
+});
+
+/** Thai headings: Sora has no Thai glyphs, so without this face every Thai heading used the visitor's system font. */
+const displayThai = Anuphan({
+  subsets: ["thai"],
+  variable: "--font-display-thai",
   display: "swap",
 });
 
@@ -52,7 +59,7 @@ export default async function RootLayout({
       lang={htmlLang(locale)}
       data-locale={locale}
       data-promo={isPromoActive() ? "" : undefined}
-      className={`${thai.variable} ${display.variable} h-full antialiased`}
+      className={`${thai.variable} ${display.variable} ${displayThai.variable} h-full antialiased`}
     >
       <head>
         {/* Chinese glyphs only: loading this render-blocking stylesheet for TH/EN delayed first paint by ~1s on mobile. */}

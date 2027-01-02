@@ -10,10 +10,10 @@ export function WhyUs() {
   const { t } = useLocale();
 
   return (
-    <section id="why" data-analytics-region="why_us" className="scroll-mt-20 py-16 sm:py-20">
-      <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-14">
+    <section id="why" data-analytics-region="why_us" className="scroll-mt-20 bg-white py-16 sm:py-24">
+      <Container className="max-w-7xl! grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-14">
         <Reveal className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
-          <SectionHeading tag={t.why.tag} title={t.why.title} body={t.why.body} />
+          <SectionHeading title={t.why.title} body={t.why.body} />
           <div className="mt-8 hidden lg:block">
             <LineButton trackingSource="why_us">{t.why.line}</LineButton>
           </div>
