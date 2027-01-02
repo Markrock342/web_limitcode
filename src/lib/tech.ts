@@ -72,21 +72,11 @@ export const TECH: TechItem[] = [
   { name: "Codex", group: "Tools", icon: "", color: "FFFFFF", local: "/tech/codex.svg" },
   { name: "Claude Code", group: "Tools", icon: "", color: "D97757", local: "/tech/claude.svg" },
   // AI
-  // Model names checked against each vendor's docs on 2 January 2027
-  { name: "OpenAI", group: "AI", icon: "", color: "FFFFFF", local: "/tech/openai.svg" },
+  // One flagship per vendor, checked against their docs on 3 January 2027
   { name: "GPT-6.3 Astra", group: "AI", icon: "", color: "10A37F", local: "/tech/gpt.svg" },
-  { name: "GPT-6.2 Sol", group: "AI", icon: "", color: "10A37F", local: "/tech/gpt.svg" },
-  { name: "GPT-6 Luna", group: "AI", icon: "", color: "10A37F", local: "/tech/gpt.svg" },
-  { name: "Opus 5.6", group: "AI", icon: "", color: "D97757", local: "/tech/opus.svg" },
   { name: "Fable 5.2", group: "AI", icon: "", color: "A78BFA", local: "/tech/claude.svg" },
-  { name: "Sonnet 5.6", group: "AI", icon: "", color: "D97757", local: "/tech/claude.svg" },
-  { name: "Haiku 5.5", group: "AI", icon: "", color: "D97757", local: "/tech/claude.svg" },
   { name: "Gemini Carbon", group: "AI", icon: "", color: "8E75B2", local: "/tech/gemini.svg" },
-  { name: "Gemini Neon", group: "AI", icon: "", color: "8E75B2", local: "/tech/gemini.svg" },
-  { name: "Gemini Helium", group: "AI", icon: "", color: "8E75B2", local: "/tech/gemini.svg" },
   { name: "DeepSeek V4 Pro", group: "AI", icon: "", color: "4D6BFE", local: "/tech/deepseek.svg" },
-  { name: "DeepSeek V4.1 Flash", group: "AI", icon: "", color: "4D6BFE", local: "/tech/deepseek.svg" },
-  { name: "Composer 2.5", group: "AI", icon: "", color: "FFFFFF", local: "/tech/composer.svg" },
   { name: "Grok 4.7", group: "AI", icon: "", color: "FFFFFF", local: "/tech/grok.svg" },
 ];
 

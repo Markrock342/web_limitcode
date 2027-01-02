@@ -181,17 +181,12 @@ test("LINE buttons keep the correct destination without sending a message", asyn
   }
 });
 
-test("AI tools list shows the current model names and drops the replaced ones", async ({ page }) => {
+test("AI tools list shows one flagship model per vendor", async ({ page }) => {
   await page.goto("/");
-  const list = page.locator("[data-tech-list]");
-  for (const name of ["GPT-6.3 Astra", "GPT-6.2 Sol", "Opus 5.6", "Sonnet 5.6", "Haiku 5.5", "Gemini Carbon"]) {
-    const label = list.getByText(name, { exact: true });
-    await label.scrollIntoViewIfNeeded();
-    await expect(label).toBeVisible();
-  }
-  for (const name of ["GPT-6.1 Sol", "Opus 5.5", "Sonnet 5.5", "Gemini 4 Hydrogen"]) {
-    await expect(page.getByText(name, { exact: true })).toHaveCount(0);
-  }
+  const models = page.locator('[data-tech-group="AI"] li');
+  await expect(models).toHaveText(["GPT-6.3 Astra", "Fable 5.2", "Gemini Carbon", "DeepSeek V4 Pro", "Grok 4.7"]);
+  await models.last().scrollIntoViewIfNeeded();
+  await expect(models.last()).toBeVisible();
 });
 
 test("visitor counter shows a formatted mocked number only on the homepage", async ({ page }) => {

@@ -53,7 +53,7 @@ export function TechStack() {
             const items = TECH.filter((item) => item.group === g);
             return (
               <Reveal key={g} delay={i * 50} className={g === PHONE_GROUPS[picked] ? "" : "hidden md:block"}>
-                <div className="group relative h-full p-1">
+                <div data-tech-group={g} className="group relative h-full p-1">
                   <div className={`mb-3 hidden h-0.5 md:block w-10 bg-gradient-to-r ${style.accent}`} />
                   <p className={`hidden text-[10px] font-bold md:block uppercase tracking-widest ${style.label}`}>
                     {t.tech.groups[g as TechGroup]}
