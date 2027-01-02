@@ -8,6 +8,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { isPromoActive, LINE_URL } from "@/lib/site";
 import { navCopy, navItems, sectionIdOf, type NavItem, type NavLink } from "@/lib/nav-menu";
 import { LineButton, MessengerButton } from "./ui";
+import { ChatFab, MenuSheet, TabBar } from "./MobileNav";
 import { BrandWordmark, Logo } from "./Logo";
 
 /** Desktop horizontal nav needs ~1280px; below that use the menu button. */
@@ -179,14 +180,22 @@ export function Navbar() {
   const [activeHref, setActiveHref] = useState("");
   const progressRef = useRef<HTMLDivElement | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
+  const sheetRef = useRef<HTMLDialogElement | null>(null);
   const promo = isPromoActive();
+
+  const openMenu = () => {
+    sheetRef.current?.showModal();
+    setOpen(true);
+  };
+  const closeMenu = () => sheetRef.current?.close();
 
   const nav = useMemo(() => navItems(locale), [locale]);
   /** Every in-page section reachable from the menu, for scroll-spy. */
   const sections = useMemo(() => {
     const hrefs = nav.flatMap((item) => [item.href, ...(item.children?.map((c) => c.href) ?? [])]);
     return [...new Set(hrefs)].flatMap((href) => {
-      const id = sectionIdOf(href);
+      // the work page has its own preview section on the homepage
+      const id = href === "/showcase" ? "showcase" : sectionIdOf(href);
       return id ? [{ href, id }] : [];
     });
   }, [nav]);
@@ -243,7 +252,7 @@ export function Navbar() {
   useEffect(() => {
     const mq = window.matchMedia(DESKTOP_NAV);
     const close = () => {
-      if (mq.matches) setOpen(false);
+      if (mq.matches) sheetRef.current?.close();
     };
     close();
     mq.addEventListener("change", close);
@@ -288,9 +297,9 @@ export function Navbar() {
           </a>
         )}
         <nav className="mx-auto flex h-16 w-full max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8">
-          <Link href="/" aria-label="LIMIT CODE STUDIO" className="relative z-20 flex shrink-0 items-center gap-2 sm:gap-2.5" onClick={() => setOpen(false)}>
-            <Logo className="size-8 sm:size-9" />
-            <BrandWordmark className="hidden text-[13px] min-[400px]:inline sm:text-[15px]" />
+          <Link href="/" aria-label="LIMIT CODE STUDIO" className="relative z-20 flex shrink-0 items-center gap-2 sm:gap-2.5" >
+            <Logo className="logo-float size-9" />
+            <BrandWordmark wave className="text-[15px]" />
           </Link>
 
           <div className="hidden min-w-0 flex-1 justify-center xl:flex">
@@ -331,10 +340,9 @@ export function Navbar() {
 
           <div className="relative z-20 ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
             <LanguageSwitcher size="compact" />
-            <MessengerButton iconOnly trackingSource="navbar">{copy.messenger}</MessengerButton>
-            <LineButton iconOnly className="xl:hidden" trackingSource="navbar">
-              {t.nav.line}
-            </LineButton>
+            <span className="hidden xl:inline-flex">
+              <MessengerButton iconOnly trackingSource="navbar">{copy.messenger}</MessengerButton>
+            </span>
             <span className="hidden xl:inline-flex">
               <LineButton size="sm" trackingSource="navbar">
                 {t.nav.line}
@@ -343,77 +351,67 @@ export function Navbar() {
             <button
               type="button"
               aria-label={t.nav.menu}
+              aria-haspopup="dialog"
               aria-expanded={open}
-              onClick={() => setOpen((v) => !v)}
-              className="inline-flex size-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 xl:hidden"
+              onClick={openMenu}
+              className="hidden size-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 md:inline-flex xl:hidden"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="size-5">
-                {open ? (
-                  <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
-                ) : (
-                  <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
-                )}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" className="size-5" aria-hidden>
+                <path d="M4 7h16M4 12h16M4 17h16" />
               </svg>
             </button>
           </div>
         </nav>
-
-        {open && (
-          <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-slate-200/70 bg-white xl:hidden">
-            <div data-testid="nav-mobile" className="mx-auto flex w-full max-w-7xl flex-col gap-1 px-5 py-4 sm:px-6">
-              {nav.map((item) =>
-                item.children ? (
-                  <div key={item.label} className="mt-2 first:mt-0">
-                    <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-slate-500">{item.label}</p>
-                    {item.children.map((child) => (
-                      <SmartLink
-                        key={child.href}
-                        link={child}
-                        pathname={pathname}
-                        ariaCurrent={isActiveLink(child.href) ? "location" : undefined}
-                        onNavigate={() => {
-                          setActiveHref(child.href);
-                          setOpen(false);
-                        }}
-                        className={`flex items-center gap-2 rounded-xl px-3 py-2.5 text-base font-medium transition-colors ${
-                          isActiveLink(child.href) ? "bg-brand-50 text-brand-700" : "text-slate-700 hover:bg-brand-50 hover:text-brand-700"
-                        }`}
-                      >
-                        {child.label}
-                        {child.isNew && <NewBadge large>{copy.newBadge}</NewBadge>}
-                      </SmartLink>
-                    ))}
-                  </div>
-                ) : (
-                  <SmartLink
-                    key={item.label}
-                    link={item}
-                    pathname={pathname}
-                    ariaCurrent={isActiveItem(item) ? "location" : undefined}
-                    onNavigate={() => {
-                      setActiveHref(item.href);
-                      setOpen(false);
-                    }}
-                    className={`flex items-center gap-2 rounded-xl px-3 py-3 text-base font-medium transition-colors ${
-                      isActiveItem(item) || item.isNew ? "bg-brand-50 text-brand-700" : "text-slate-700 hover:bg-brand-50 hover:text-brand-700"
-                    }`}
-                  >
-                    {item.label}
-                    {item.isNew && <NewBadge large>{copy.newBadge}</NewBadge>}
-                  </SmartLink>
-                ),
-              )}
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                <LineButton className="w-full" trackingSource="navbar-menu">
-                  {t.nav.line}
-                </LineButton>
-                <MessengerButton className="w-full" trackingSource="navbar-menu">{copy.messenger}</MessengerButton>
-              </div>
-            </div>
-          </div>
-        )}
       </header>
       <div aria-hidden className={`${promo ? "h-25" : "h-16"} shrink-0`} />
+      <TabBar pathname={pathname} activeHref={activeHref} menuOpen={open} onMenu={openMenu} onNavigate={setActiveHref} />
+      {pathname === "/contact" ? null : <ChatFab pathname={pathname} messengerLabel={copy.messenger} />}
+      <MenuSheet dialogRef={sheetRef} onClose={() => setOpen(false)}>
+        <div data-testid="nav-mobile" className="flex flex-col gap-1">
+          {nav.map((item) =>
+            item.children ? (
+              <div key={item.label} className="mt-2 first:mt-0">
+                <p className="px-3 pb-1 pt-2 text-sm font-semibold text-slate-500">{item.label}</p>
+                {item.children.map((child) => (
+                  <SmartLink
+                    key={child.href}
+                    link={child}
+                    pathname={pathname}
+                    ariaCurrent={isActiveLink(child.href) ? "location" : undefined}
+                    onNavigate={() => {
+                      setActiveHref(child.href);
+                      closeMenu();
+                    }}
+                    className={`flex items-center gap-2 rounded-xl min-h-12 px-3 py-2.5 text-base font-medium transition-colors ${
+                      isActiveLink(child.href) ? "bg-brand-50 text-brand-700" : "text-slate-700 hover:bg-brand-50 hover:text-brand-700"
+                    }`}
+                  >
+                    {child.label}
+                    {child.isNew && <NewBadge large>{copy.newBadge}</NewBadge>}
+                  </SmartLink>
+                ))}
+              </div>
+            ) : (
+              <SmartLink
+                key={item.label}
+                link={item}
+                pathname={pathname}
+                ariaCurrent={isActiveItem(item) ? "location" : undefined}
+                onNavigate={() => {
+                  setActiveHref(item.href);
+                  closeMenu();
+                }}
+                className={`flex items-center gap-2 rounded-xl px-3 py-3 text-base font-medium transition-colors ${
+                  isActiveItem(item) || item.isNew ? "bg-brand-50 text-brand-700" : "text-slate-700 hover:bg-brand-50 hover:text-brand-700"
+                }`}
+              >
+                {item.label}
+                {item.isNew && <NewBadge large>{copy.newBadge}</NewBadge>}
+              </SmartLink>
+            ),
+          )}
+        </div>
+      </MenuSheet>
     </>
   );
 }

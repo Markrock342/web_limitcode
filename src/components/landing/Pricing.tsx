@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icon";
+import { PhoneTabs } from "@/components/PhoneTabs";
 import { Container, LineButton } from "@/components/ui";
 import type { IconName } from "@/lib/site";
 
@@ -15,6 +17,7 @@ const PLANS = [
 
 export function Pricing() {
   const { t } = useLocale();
+  const [picked, setPicked] = useState(0);
 
   return (
     <section
@@ -40,7 +43,16 @@ export function Pricing() {
           <p className="mt-4 text-pretty text-lg leading-relaxed text-white/70">{t.pricing.body}</p>
         </Reveal>
 
-        <Reveal className="mt-12">
+        <PhoneTabs
+          tone="dark"
+          label={t.pricing.columns.scope}
+          items={PLANS.map((plan) => t.pricing.packages[plan.id].title)}
+          active={picked}
+          onSelect={setPicked}
+          className="mt-8"
+        />
+
+        <Reveal className="mt-5 md:mt-12">
           <div className="border-y border-white/20">
             <div className="hidden grid-cols-[1.15fr_1.35fr_0.9fr] gap-8 border-b border-white/10 py-4 text-xs font-semibold text-white/50 lg:grid">
               <span>{t.pricing.columns.scope}</span>
@@ -48,14 +60,14 @@ export function Pricing() {
               <span className="text-right">{t.pricing.estimate}</span>
             </div>
 
-            {PLANS.map((plan) => {
+            {PLANS.map((plan, i) => {
               const copy = t.pricing.packages[plan.id];
               const featured = plan.id === "booking";
 
               return (
                 <article
                   key={plan.id}
-                  className="relative grid gap-6 border-b border-white/10 py-8 lg:grid-cols-[1.15fr_1.35fr_0.9fr] lg:gap-8"
+                  className={`relative gap-6 border-b border-white/10 py-7 md:grid md:py-8 lg:grid-cols-[1.15fr_1.35fr_0.9fr] lg:gap-8 ${i === picked ? "grid" : "hidden"}`}
                 >
                   <div>
                     <div className="flex flex-wrap items-center gap-3">
@@ -82,9 +94,9 @@ export function Pricing() {
                     ))}
                   </ul>
 
-                  <div className="lg:text-right">
+                  <div className="order-first md:order-none lg:text-right">
                     <p className="text-xs font-medium text-white/50 lg:hidden">{t.pricing.estimate}</p>
-                    <p className="mt-1 whitespace-nowrap font-display text-[1.75rem] font-extrabold leading-tight tracking-tight text-white lg:mt-0 lg:text-[1.45rem] xl:text-[1.6rem]">
+                    <p className="mt-1 whitespace-nowrap font-display text-[2.1rem] font-extrabold md:text-[1.75rem] leading-tight tracking-tight text-white lg:mt-0 lg:text-[1.45rem] xl:text-[1.6rem]">
                       {copy.range}
                     </p>
                     <p className="mt-1 text-xs text-white/50">{t.pricing.currency}</p>

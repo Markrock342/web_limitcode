@@ -43,30 +43,125 @@ test("news navigation from the footer works without a duplicate hash", async ({ 
   await expect(page.locator("#news-heading")).toBeInViewport();
 });
 
-test("navbar has six top-level items, dropdowns reveal every section, and Messenger is one tap away", async ({ page }) => {
+test("desktop navbar has six top-level items, dropdowns reveal every section, and Messenger is one tap away", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   const header = page.locator("header").first();
   await expect(header.locator(`a[href="${MESSENGER_URL}"]`).first()).toBeVisible();
-  const menu = header.getByRole("button", { name: dictionaries.th.nav.menu, exact: true });
-  if (await menu.isVisible()) {
-    await menu.click();
-    const mobile = page.getByTestId("nav-mobile");
-    for (const item of navItems("th")) {
-      for (const link of item.children ?? [item]) await expect(mobile.getByRole("link", { name: link.label, exact: false }).first()).toBeVisible();
-    }
-    await expect(mobile.locator(`a[href="${MESSENGER_URL}"]`)).toBeVisible();
-  } else {
-    const desktop = page.getByTestId("nav-desktop");
-    await expect(desktop.locator(":scope > li")).toHaveCount(6);
-    const services = navItems("th")[1];
-    const trigger = desktop.getByRole("button", { name: services.label });
-    await trigger.click();
-    await expect(trigger).toHaveAttribute("aria-expanded", "true");
-    for (const child of services.children ?? []) await expect(desktop.getByRole("link", { name: child.label }).first()).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(trigger).toHaveAttribute("aria-expanded", "false");
-  }
+  const desktop = page.getByTestId("nav-desktop");
+  await expect(desktop.locator(":scope > li")).toHaveCount(6);
+  const services = navItems("th")[1];
+  const trigger = desktop.getByRole("button", { name: services.label });
+  await trigger.click();
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  for (const child of services.children ?? []) await expect(desktop.getByRole("link", { name: child.label }).first()).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await expect(page.getByTestId("tabbar")).toBeHidden();
+  await expect(page.getByTestId("chat-fab")).toBeHidden();
 });
+
+test("on a phone the bottom bar, chat buttons and menu sheet are within thumb reach", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const bar = page.getByTestId("tabbar");
+  await expect(bar).toBeInViewport({ ratio: 1 });
+  await expect(bar.locator("a, button")).toHaveCount(5);
+
+  const fab = page.getByTestId("chat-fab");
+  for (const url of [LINE_URL, MESSENGER_URL]) {
+    const button = fab.locator(`a[href="${url}"]`);
+    await expect(button).toBeInViewport({ ratio: 1 });
+    const box = (await button.boundingBox())!;
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+    expect(box.y).toBeGreaterThan(844 / 2);
+    expect(box.y + box.height).toBeLessThan((await bar.boundingBox())!.y);
+  }
+
+  await bar.getByRole("button", { name: dictionaries.th.nav.menu, exact: true }).click();
+  const sheet = page.getByRole("dialog");
+  await expect(sheet).toBeVisible();
+  for (const item of navItems("th")) {
+    for (const link of item.children ?? [item]) await expect(sheet.getByRole("link", { name: link.label, exact: false }).first()).toBeVisible();
+  }
+  await page.keyboard.press("Escape");
+  await expect(sheet).toBeHidden();
+
+  await bar.getByRole("button", { name: dictionaries.th.nav.menu, exact: true }).click();
+  await sheet.getByRole("link", { name: "ขั้นตอนการทำงาน" }).click();
+  await expect(sheet).toBeHidden();
+  await expect(page.locator("#process h2")).toBeInViewport();
+});
+
+test("reading down tucks Messenger away and keeps LINE, scrolling up brings both back", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const fab = page.getByTestId("chat-fab");
+  const line = fab.locator(`a[href="${LINE_URL}"]`);
+  const messenger = fab.locator(`a[href="${MESSENGER_URL}"]`);
+  await expect(messenger).toBeVisible();
+  // the page only reacts to scrolling once it has hydrated, so scroll again until it does
+  await expect(async () => {
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await page.waitForTimeout(50);
+    await page.evaluate(() => window.scrollTo({ top: 1400, behavior: "instant" }));
+    await expect(messenger).toBeHidden({ timeout: 800 });
+  }).toPass();
+  await expect(line).toBeVisible();
+  await page.evaluate(() => window.scrollTo({ top: 1100, behavior: "instant" }));
+  await expect(messenger).toBeVisible();
+});
+
+test("the chat buttons step aside where the page has its own contact links", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.locator("footer").evaluate((el) => el.scrollIntoView({ block: "end", behavior: "instant" }));
+  await expect(page.getByTestId("chat-fab")).toBeHidden();
+  const last = await page.locator("footer").evaluate((el) => el.getBoundingClientRect().bottom);
+  expect(last).toBeLessThanOrEqual((await page.getByTestId("tabbar").boundingBox())!.y + 1);
+});
+
+test("the contact page, which is all contact buttons, has no floating ones on top", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/contact");
+  await expect(page.getByTestId("tabbar")).toBeVisible();
+  await expect(page.getByTestId("chat-fab")).toHaveCount(0);
+});
+
+test("on a phone departments and price packages are picked from tabs", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const flow = page.locator("#order-flow");
+  await flow.scrollIntoViewIfNeeded();
+  await flow.getByRole("button", { name: "ผลิต", exact: true }).click();
+  await expect(flow.locator('[data-flow-step="3"]')).toBeInViewport({ ratio: 0.6 });
+  await expect(flow.getByRole("button", { name: "ผลิต", exact: true })).toHaveAttribute("aria-pressed", "true");
+
+  const pricing = page.locator("#pricing");
+  await expect(pricing.locator("article:visible")).toHaveCount(1);
+  await pricing.getByRole("button", { name: dictionaries.th.pricing.packages.website.title, exact: true }).click();
+  await expect(pricing.locator("article:visible")).toHaveCount(1);
+  await expect(pricing.locator("article:visible")).toContainText(dictionaries.th.pricing.packages.website.range);
+});
+
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test(`the navbar name ${reducedMotion === "reduce" ? "stays still" : "moves like a wave"} with prefers-reduced-motion: ${reducedMotion}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto("/");
+    const link = page.locator("header").first().getByRole("link", { name: "LIMIT CODE STUDIO" });
+    await expect(link).toBeVisible();
+    const heights = () => link.locator("[data-wave]").evaluateAll((els) => els.map((el) => new DOMMatrix(getComputedStyle(el).transform).f.toFixed(2)));
+    const first = await heights();
+    expect(first.length).toBe(15);
+    await page.waitForTimeout(500);
+    const second = await heights();
+    if (reducedMotion === "reduce") expect(second).toEqual(first);
+    else {
+      expect(second).not.toEqual(first);
+      expect(new Set(second).size).toBeGreaterThan(3);
+    }
+  });
+}
 
 for (const locale of ["en", "zh"] as const) {
   test(`language switch to ${locale} translates news and persists after reload`, async ({ page }) => {
@@ -91,12 +186,12 @@ test("LINE buttons keep the correct destination without sending a message", asyn
   }
 });
 
-test("AI tools list shows the verified GPT-6.1 Sol label", async ({ page }) => {
+test("AI tools list shows one flagship model per vendor", async ({ page }) => {
   await page.goto("/");
-  const label = page.locator("li").getByText("GPT-6.1 Sol", { exact: true });
-  await label.scrollIntoViewIfNeeded();
-  await expect(label).toBeVisible();
-  await expect(page.getByText("GPT-6 Sol", { exact: true })).toHaveCount(0);
+  const models = page.locator('[data-tech-group="AI"] li');
+  await expect(models).toHaveText(["GPT-6.3 Astra", "Fable 5.2", "Gemini Carbon", "DeepSeek V4 Pro", "Grok 4.7"]);
+  await models.last().scrollIntoViewIfNeeded();
+  await expect(models.last()).toBeVisible();
 });
 
 test("visitor counter shows a formatted mocked number only on the homepage", async ({ page }) => {
@@ -244,6 +339,88 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
     await page.goto("/contact");
     for (const text of [CONTACT.phoneDisplay, CONTACT.email, CONTACT.salesEmail, "Facebook Page", "Messenger"]) {
       await expect.poll(() => paintedOpacity(page.locator("main").getByText(text, { exact: true })), { message: text }).toBe(1);
+    }
+  });
+}
+
+test("the hero shows the real ERP screens", async ({ page }) => {
+  await page.goto("/");
+  // phones get their own pair of phone screens instead of the monitor scene
+  const stage = page.locator("[data-hero-stage]:visible, [data-hero-phones]:visible");
+  await expect(stage).toHaveCount(1);
+  await expect(stage.locator("img").first()).toBeVisible();
+  await expect
+    .poll(() => stage.locator("img").evaluateAll((imgs) => imgs.every((img) => (img as HTMLImageElement).naturalWidth > 0)))
+    .toBe(true);
+});
+
+test("the order walk-through swaps the screen as each department scrolls past", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  const flow = page.locator("#order-flow");
+  const steps = flow.locator("[data-flow-step]");
+  await expect(steps).toHaveCount(6);
+  for (const index of [0, 3, 5, 1]) {
+    await steps.nth(index).evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect(flow.locator("[data-flow-screen][data-active]")).toHaveAttribute("data-flow-screen", String(index));
+    await expect(flow.locator("[data-flow-stage]")).toBeInViewport({ ratio: 0.9 });
+  }
+});
+
+test("on a phone every step of the order walk-through carries its own screen", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const flow = page.locator("#order-flow");
+  await expect(flow.locator("[data-flow-stage]")).toBeHidden();
+  await expect(flow.locator("[data-flow-step] img:visible")).toHaveCount(6);
+  for (const shot of await flow.locator("[data-flow-step] img:visible").all()) await expect(shot).toBeVisible();
+});
+
+test("the tech strip scrolls by itself", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const strip = page.locator("[data-tech-strip]");
+  await strip.scrollIntoViewIfNeeded();
+  await page.mouse.move(0, 0);
+  const start = await strip.evaluate((el) => el.scrollLeft);
+  await expect.poll(() => strip.evaluate((el) => el.scrollLeft)).toBeGreaterThan(start + 40);
+});
+
+test("the tech strip can be dragged, and stays still on its own with reduced motion", async ({ page }) => {
+  await page.goto("/");
+  const strip = page.locator("[data-tech-strip]");
+  await strip.scrollIntoViewIfNeeded();
+  const start = await strip.evaluate((el) => el.scrollLeft);
+  await page.waitForTimeout(600);
+  expect(await strip.evaluate((el) => el.scrollLeft)).toBe(start);
+
+  const box = (await strip.boundingBox())!;
+  const y = box.y + box.height / 2;
+  await page.mouse.move(box.x + box.width * 0.8, y);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.3, y, { steps: 8 });
+  await page.mouse.up();
+  expect(await strip.evaluate((el) => el.scrollLeft)).toBeGreaterThan(start + 100);
+});
+
+for (const width of [390, 900, 1440]) {
+  test(`the walk-through shows each ERP screen whole, not zoomed in, at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const steps = page.locator("#order-flow [data-flow-step]");
+    for (let i = 0; i < 6; i++) {
+      await steps.nth(i).evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+      const shot = width < 1024 ? steps.nth(i).locator("img:visible") : page.locator("#order-flow [data-flow-screen][data-active] img");
+      await expect(shot).toHaveCount(1);
+      await expect
+        .poll(() =>
+          shot.evaluate((img) => {
+            const inner = img.getBoundingClientRect();
+            const frame = img.parentElement!.getBoundingClientRect();
+            return Math.max(frame.left - inner.left, inner.right - frame.right, frame.top - inner.top, inner.bottom - frame.bottom);
+          }),
+        )
+        .toBeLessThanOrEqual(1);
     }
   });
 }

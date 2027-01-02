@@ -45,15 +45,14 @@ export function UseCases() {
             return (
               <Reveal as="li" key={u.id} delay={i * 70} variant={i % 2 === 0 ? "left" : "right"}>
                 <div
-                  className={`group grid items-center gap-4 border-b border-slate-200 px-2 py-7 transition-colors duration-300 lg:grid-cols-[4.5rem_1fr_7rem_1fr] lg:gap-6 lg:py-8 ${accent.wash}`}
+                  className={`group grid grid-cols-[3rem_1fr] items-start gap-x-3 gap-y-3 border-b border-slate-200 py-5 md:px-2 md:py-7 lg:items-center transition-colors duration-300 lg:grid-cols-[4.5rem_1fr_7rem_1fr] lg:gap-6 lg:py-8 ${accent.wash}`}
                 >
-                  <span className={`bg-gradient-to-br ${accent.text} bg-clip-text font-display text-4xl font-extrabold leading-none text-transparent lg:text-5xl`}>
+                  <span className={`bg-gradient-to-br ${accent.text} bg-clip-text font-display text-3xl font-extrabold md:text-4xl leading-none text-transparent lg:text-5xl`}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
 
                   <div>
-                    <p className="text-xs font-semibold text-slate-500 lg:hidden">{t.useCases.before}</p>
-                    <h3 className="font-display text-xl font-bold text-ink">{copy.title}</h3>
+                                        <h3 className="font-display text-xl font-bold text-ink">{copy.title}</h3>
                     <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600">{copy.pain}</p>
                   </div>
 
@@ -64,13 +63,13 @@ export function UseCases() {
                     <Icon name="arrow" className={`size-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 ${accent.fix}`} />
                   </div>
 
-                  <div className="flex items-start gap-3">
+                  <div className="col-start-2 flex items-center gap-3 lg:col-start-auto lg:items-start">
                     <span className={`inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${accent.chip} text-white shadow-lg transition-transform duration-300 group-hover:scale-110`}>
                       <Icon name={u.icon} className="size-5" />
                     </span>
                     <div>
-                      <p className="text-xs font-semibold text-slate-500 lg:hidden">{t.useCases.after}</p>
-                      <p className={`text-lg font-semibold leading-snug ${accent.fix}`}>{copy.fix}</p>
+                      <p className="sr-only lg:hidden">{t.useCases.after}</p>
+                      <p className={`text-base font-semibold leading-snug md:text-lg ${accent.fix}`}>{copy.fix}</p>
                     </div>
                   </div>
                 </div>

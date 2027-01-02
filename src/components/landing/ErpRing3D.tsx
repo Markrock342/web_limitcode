@@ -198,7 +198,7 @@ export function ErpRing3D() {
                 aria-hidden={!isFront}
                 draggable={false}
                 data-track-event="work_open"
-                data-track-source="hero_ring"
+                data-track-source="showcase_ring"
                 data-track-item={demo.slug}
                 data-track-kind={kind === "live" ? "live" : "demo"}
                 className="erp-screen"
@@ -219,7 +219,6 @@ export function ErpRing3D() {
                     draggable={false}
                     sizes="(max-width:640px) 78vw, 560px"
                     className="object-cover object-top"
-                    priority={i < 3}
                   />
                 </span>
               </a>
@@ -248,7 +247,7 @@ export function ErpRing3D() {
               href={currentHref}
               {...(currentHref.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               data-track-event="work_open"
-              data-track-source="hero_ring_caption"
+              data-track-source="showcase_ring_caption"
               data-track-item={current?.demo.slug}
               className="inline-flex min-h-9 items-center gap-1 text-sm font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800"
             >

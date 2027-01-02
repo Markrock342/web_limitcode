@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { LINE_ID, LINE_URL, MESSENGER_URL } from "@/lib/site";
 import { Icon } from "./Icon";
@@ -69,6 +70,20 @@ export function Card({
   );
 }
 
+/**
+ * Thai has no spaces between words, so a browser may break a heading in the middle of a phrase.
+ * Keeping each space-separated phrase together makes lines break where a reader would pause.
+ */
+export function Phrases({ text }: { text: string }) {
+  if (!/[\u0E00-\u0E7F]/.test(text)) return text;
+  return text.split(" ").map((phrase, i) => (
+    <Fragment key={i}>
+      {i ? " " : null}
+      <span className="inline-block">{phrase}</span>
+    </Fragment>
+  ));
+}
+
 /** Standard section header: badge, title, body. */
 export function SectionHeading({
   tag,
@@ -93,7 +108,7 @@ export function SectionHeading({
         id={id}
         className="mt-4 text-balance font-display text-[clamp(1.75rem,1.2rem+2vw,2.6rem)] font-bold leading-tight tracking-tight text-ink"
       >
-        {title}
+        {typeof title === "string" ? <Phrases text={title} /> : title}
       </h2>
       {body ? <p className="mt-4 text-pretty text-lg leading-relaxed text-slate-600">{body}</p> : null}
     </div>

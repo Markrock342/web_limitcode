@@ -27,13 +27,13 @@ export function Services() {
 
         <ErpServiceTeaser />
 
-        <div className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8">
+        <div className="mt-10 grid gap-x-10 gap-y-7 md:mt-12 md:gap-y-12 md:grid-cols-2 lg:grid-cols-4 lg:gap-x-8">
           {SERVICES.map((s, i) => {
             const copy = t.services.items[s.id as keyof typeof t.services.items];
             const accent = ACCENTS[i % ACCENTS.length];
             return (
               <Reveal key={s.id} delay={i * 80} className="h-full">
-                <div className="group relative h-full pt-6">
+                <div className="group relative grid h-full grid-cols-[3rem_1fr] gap-x-4 pt-6 md:block">
                   <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-slate-200" />
                   <span
                     aria-hidden
@@ -44,9 +44,9 @@ export function Services() {
                   >
                     <Icon name={s.icon} className="size-6" />
                   </span>
-                  <h3 className="mt-5 font-display text-xl font-bold text-ink">{copy.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{copy.desc}</p>
-                  <ul className="mt-5 grid gap-2">
+                  <h3 className="self-center font-display md:mt-5 text-xl font-bold text-ink">{copy.title}</h3>
+                  <p className="col-start-2 mt-1 text-[15px] leading-relaxed text-slate-600 md:mt-2 md:text-sm">{copy.desc}</p>
+                  <ul className="col-start-2 mt-3 flex flex-wrap gap-x-4 gap-y-1.5 md:mt-5 md:grid md:gap-2">
                     {copy.points.map((p) => (
                       <li key={p} className="flex items-center gap-2.5 text-sm font-medium text-slate-700">
                         <span aria-hidden className={`size-1.5 shrink-0 rounded-full ${accent.dot}`} />

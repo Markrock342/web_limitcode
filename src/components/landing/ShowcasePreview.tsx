@@ -7,6 +7,7 @@ import { useLocale } from "@/components/i18n/LocaleProvider";
 import { Container, LineButton, SectionHeading } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icon";
+import { ErpRing3D } from "@/components/landing/ErpRing3D";
 import { CASE_STUDY_SLUGS, caseStudyLabels, caseStudyPath } from "@/lib/case-studies";
 
 const LIVE_ORDER = ["sirikanchana", "nursego", "horasard"];
@@ -22,11 +23,18 @@ export function ShowcasePreview() {
   const featuredCount = FEATURED_LIVE.length + FEATURED_DEMOS.length;
 
   return (
-    <section id="showcase" data-analytics-region="homepage_showcase" className="scroll-mt-20 py-16 sm:py-20">
+    <section id="showcase" data-analytics-region="homepage_showcase" className="relative isolate scroll-mt-20 overflow-hidden py-16 sm:py-20">
+      <div aria-hidden className="hero-backdrop absolute inset-x-0 top-0 -z-20 h-[52rem]" />
+      <div aria-hidden className="hero-dots absolute inset-x-0 top-0 -z-10 h-[52rem]" />
       <Container>
         <Reveal>
           <SectionHeading tag={t.showcase.tag} title={t.showcase.title} body={t.showcase.body} className="max-w-3xl" />
         </Reveal>
+      </Container>
+
+      <ErpRing3D />
+
+      <Container>
 
         <div className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <Reveal>
@@ -45,9 +53,9 @@ export function ShowcasePreview() {
           </Reveal>
         </div>
 
-        <div className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-3">
+        <div className="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-2 sm:-mx-6 sm:px-6 md:mx-0 md:mt-10 md:grid md:overflow-visible md:p-0 md:gap-x-8 md:gap-y-14 md:grid-cols-3">
           {FEATURED_LIVE.map((work, index) => (
-            <Reveal key={work.slug} delay={index * 70} className="h-full">
+            <Reveal key={work.slug} delay={index * 70} className="h-full w-[82%] shrink-0 snap-center md:w-auto">
               <LiveWorkCard work={work} label={t.showcase.liveBadge} openLabel={t.showcase.openLive} builtLabel={t.showcase.built} alt={t.showcase.previewAlt} />
             </Reveal>
           ))}
@@ -63,9 +71,9 @@ export function ShowcasePreview() {
           </Reveal>
         </div>
 
-        <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-2 sm:-mx-6 sm:px-6 md:mx-0 md:mt-10 md:grid md:overflow-visible md:p-0 md:gap-x-8 md:gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           {FEATURED_DEMOS.map((demo, index) => (
-            <Reveal key={demo.slug} delay={index * 60} className="h-full">
+            <Reveal key={demo.slug} delay={index * 60} className="h-full w-[82%] shrink-0 snap-center md:w-auto">
               <DemoWorkCard demo={demo} label={t.showcase.demoBadge} openLabel={t.showcase.openDemo} alt={t.showcase.previewAlt} />
             </Reveal>
           ))}
