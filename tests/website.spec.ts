@@ -100,8 +100,13 @@ test("reading down tucks Messenger away and keeps LINE, scrolling up brings both
   const line = fab.locator(`a[href="${LINE_URL}"]`);
   const messenger = fab.locator(`a[href="${MESSENGER_URL}"]`);
   await expect(messenger).toBeVisible();
-  await page.evaluate(() => window.scrollTo({ top: 1400, behavior: "instant" }));
-  await expect(messenger).toBeHidden();
+  // the page only reacts to scrolling once it has hydrated, so scroll again until it does
+  await expect(async () => {
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await page.waitForTimeout(50);
+    await page.evaluate(() => window.scrollTo({ top: 1400, behavior: "instant" }));
+    await expect(messenger).toBeHidden({ timeout: 800 });
+  }).toPass();
   await expect(line).toBeVisible();
   await page.evaluate(() => window.scrollTo({ top: 1100, behavior: "instant" }));
   await expect(messenger).toBeVisible();
