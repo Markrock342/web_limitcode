@@ -24,7 +24,7 @@ const NAME = [
   { word: "STUDIO", tone: "" },
 ];
 
-/** The studio name. With `wave`, one swell travels through the letters as if they floated on water. */
+/** The studio name. With `wave`, it rests and every few seconds a single wave passes through the letters. */
 export function BrandWordmark({ className = "text-lg", wave = false }: { className?: string; wave?: boolean }) {
   const base = `whitespace-nowrap font-display font-bold tracking-tight text-ink ${className}`;
   if (!wave) {

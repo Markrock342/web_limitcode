@@ -144,24 +144,40 @@ test("on a phone departments and price packages are picked from tabs", async ({ 
   await expect(pricing.locator("article:visible")).toContainText(dictionaries.th.pricing.packages.website.range);
 });
 
-for (const reducedMotion of ["no-preference", "reduce"] as const) {
-  test(`the navbar name ${reducedMotion === "reduce" ? "stays still" : "moves like a wave"} with prefers-reduced-motion: ${reducedMotion}`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion });
-    await page.goto("/");
-    const link = page.locator("header").first().getByRole("link", { name: "LIMIT CODE STUDIO" });
-    await expect(link).toBeVisible();
-    const heights = () => link.locator("[data-wave]").evaluateAll((els) => els.map((el) => new DOMMatrix(getComputedStyle(el).transform).f.toFixed(2)));
-    const first = await heights();
-    expect(first.length).toBe(15);
-    await page.waitForTimeout(500);
-    const second = await heights();
-    if (reducedMotion === "reduce") expect(second).toEqual(first);
-    else {
-      expect(second).not.toEqual(first);
-      expect(new Set(second).size).toBeGreaterThan(3);
-    }
-  });
-}
+test("the navbar name rests, lets one wave pass from left to right, then rests again", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const letters = page.locator("header [data-wave]");
+  await expect(letters).toHaveCount(15);
+  // hold the animation at a given moment and list the letters that have left the baseline
+  const movedAt = (ms: number) =>
+    letters.evaluateAll((els, time) => {
+      for (const animation of els.flatMap((el) => el.getAnimations())) {
+        animation.pause();
+        animation.currentTime = time;
+      }
+      return els.flatMap((el, i) => (Math.abs(new DOMMatrix(getComputedStyle(el).transform).f) > 0.5 ? [i] : []));
+    }, ms);
+
+  expect(await movedAt(0)).toEqual([]);
+  expect(await movedAt(1000)).toEqual([]);
+  const early = await movedAt(1500);
+  const late = await movedAt(2200);
+  for (const moved of [early, late]) {
+    expect(moved.length).toBeGreaterThan(1);
+    expect(moved.length).toBeLessThan(15);
+  }
+  expect(Math.min(...late)).toBeGreaterThan(Math.min(...early));
+  expect(Math.max(...late)).toBeGreaterThan(Math.max(...early));
+  for (const rest of [3200, 4500, 6000]) expect(await movedAt(rest)).toEqual([]);
+});
+
+test("the navbar name never moves with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator("header").first().getByRole("link", { name: "LIMIT CODE STUDIO" })).toBeVisible();
+  expect(await page.locator("header [data-wave]").evaluateAll((els) => els.flatMap((el) => el.getAnimations()).length)).toBe(0);
+});
 
 for (const locale of ["en", "zh"] as const) {
   test(`language switch to ${locale} translates news and persists after reload`, async ({ page }) => {

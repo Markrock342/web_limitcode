@@ -298,7 +298,7 @@ export function Navbar() {
         )}
         <nav className="mx-auto flex h-16 w-full max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8">
           <Link href="/" aria-label="LIMIT CODE STUDIO" className="relative z-20 flex shrink-0 items-center gap-2 sm:gap-2.5" >
-            <Logo className="logo-float size-9" />
+            <Logo className="size-9" />
             <BrandWordmark wave className="text-[15px]" />
           </Link>
 
