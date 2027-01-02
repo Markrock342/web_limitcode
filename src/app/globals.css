@@ -428,28 +428,22 @@ body {
   background-size: 24px 24px;
   mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, black, transparent 75%);
 }
-/* ── The studio name floats on water: each letter rides the same swell a moment after the one before ── */
-@keyframes wave-ride {
-  0%, 100% { transform: translateY(0.13em) rotate(-3deg); }
-  25% { transform: translateY(0) rotate(-5deg); }
-  50% { transform: translateY(-0.15em) rotate(3deg); }
-  75% { transform: translateY(0) rotate(5deg); }
+/* ── The studio name: still at first, then one wave runs through the letters and they settle again ── */
+@keyframes wave-pass {
+  0% { transform: none; animation-timing-function: cubic-bezier(0.33, 0, 0.3, 1); }
+  5% { transform: translateY(-0.42em); animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1); }
+  10% { transform: translateY(0.1em); animation-timing-function: ease-out; }
+  14%, 100% { transform: none; }
 }
 .wave { display: inline-flex; gap: 0.28em; }
 .wave > span { display: inline-flex; }
 [data-wave] {
   display: inline-block;
-  transform-origin: 50% 100%;
-  animation: wave-ride 3.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
-  animation-delay: calc(var(--i) * 0.16s - 3.2s);
+  animation: wave-pass 5s infinite;
+  animation-delay: calc(1.2s + var(--i) * 0.06s);
 }
-@keyframes logo-float {
-  0%, 100% { transform: translateY(1.5px) rotate(-4deg); }
-  50% { transform: translateY(-1.5px) rotate(4deg); }
-}
-.logo-float { animation: logo-float 3.2s cubic-bezier(0.37, 0, 0.63, 1) -3.5s infinite; }
 @media (prefers-reduced-motion: reduce) {
-  [data-wave], .logo-float { animation: none; }
+  [data-wave] { animation: none; }
 }
 
 /* ── Phone navigation ── */
